@@ -29,35 +29,53 @@ font-family:'Hind Siliguri',Poppins,sans-serif;
 button,input,select{font:inherit}
 button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 
-/* FLINKO LOGO BADGE */
+/* TIGHT CONNECTED FLINKO LOGO (F LOGO + linko) */
 .flinko-logo-wrap{
-display:inline-flex;align-items:center;gap:10px;
+display:inline-flex;align-items:center;gap:0;vertical-align:middle;
+border:none;outline:none;background:transparent;box-shadow:none;
 }
-.flinko-logo-icon{
-width:34px;height:34px;border-radius:11px;
-display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
-background:radial-gradient(circle at 25% 20%,#b64cff38,transparent 60%),radial-gradient(circle at 80% 80%,#18e69d2b,transparent 60%),#0b0714;
-border:1px solid #9d6cff66;
-box-shadow:0 0 16px #9b5cff44,0 0 18px #17e29c24,inset 0 1px 0 #ffffff22;
+.flinko-logo-box{
+position:relative;width:46px;height:46px;flex-shrink:0;
+display:inline-flex;align-items:center;justify-content:center;
+border:none;outline:none;background:transparent;box-shadow:none;
+margin-right:-3px;
 }
-.flinko-logo-icon svg{
-width:26px;height:26px;display:block;
-filter:drop-shadow(0 0 6px #7c5cff66) drop-shadow(0 0 6px #1ae09b44);
+.flinko-logo-box img.flinko-logo-img{
+width:100%;height:100%;object-fit:contain;display:block;
+border:none;outline:none;box-shadow:none;border-radius:0;
+mix-blend-mode:screen;
+filter:contrast(1.1) brightness(1.06) drop-shadow(0 0 12px #8a4dff66) drop-shadow(0 0 14px #19df9e44);
+}
+.flinko-logo-box svg.flinko-logo-fallback{
+width:100%;height:100%;display:block;
+filter:drop-shadow(0 0 10px #8a4dff77) drop-shadow(0 0 12px #19df9e55);
+}
+.flinko-wordmark{
+font-family:Poppins,sans-serif;font-weight:800;letter-spacing:-0.6px;line-height:1;
+background:linear-gradient(95deg,#c752ff 0%,#6c7bff 48%,#1ce3a6 100%);
+-webkit-background-clip:text;background-clip:text;color:transparent;
+filter:drop-shadow(0 0 10px #7d5cff44) drop-shadow(0 0 12px #19df9e33);
 }
 .brand .flinko-logo-wrap{
-justify-content:center;
+justify-content:center;gap:0;
 }
-.brand .flinko-logo-icon{
-width:42px;height:42px;border-radius:13px;
+.brand .flinko-logo-box{
+width:62px;height:62px;margin-right:-4px;
 }
-.brand .flinko-logo-icon svg{
-width:32px;height:32px;
+.brand .flinko-wordmark{
+font-size:36px;
 }
-.auth-loading-brand .flinko-logo-icon{
-width:38px;height:38px;border-radius:12px;
+.auth-loading-brand .flinko-logo-box{
+width:54px;height:54px;margin-right:-3px;
 }
-.auth-loading-brand .flinko-logo-icon svg{
-width:29px;height:29px;
+.auth-loading-brand .flinko-wordmark{
+font-size:30px;
+}
+header .logo .flinko-logo-box{
+width:44px;height:44px;margin-right:-2px;
+}
+header .logo .flinko-wordmark{
+font-size:23px;
 }
 
 /* AUTH PAGE REFRESH PROTECTION */
@@ -151,8 +169,7 @@ min-height:100vh;display:flex;flex-direction:column;
 justify-content:center;padding:45px 18px 25px;
 }
 .brand{text-align:center;margin-bottom:35px}
-.brand h1{font:800 29px Poppins;letter-spacing:-1px;text-shadow:0 5px 25px #8b55ff55}
-.brand h1 span{color:#b18aff}
+.brand h1{font:800 29px Poppins;letter-spacing:-1px}
 .brand p{color:#929bb2;font-size:12px;margin-top:8px}
 .login-card{
 background:radial-gradient(circle at 50% 0%,#8652e52a,transparent 55%),linear-gradient(145deg,#1a2340,#0d1428);
@@ -241,8 +258,7 @@ header{
 display:flex;align-items:center;justify-content:space-between;
 margin:2px 0 15px;padding:10px 2px 14px;
 }
-.logo{font:800 17px Poppins;letter-spacing:.2px;text-shadow:0 0 18px #9b5cff44}
-.logo span{color:var(--gold)}
+.logo{font:800 17px Poppins;letter-spacing:.2px}
 .page{display:none;animation:fade .2s ease}
 .page.active{display:block}
 @keyframes fade{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}
@@ -418,25 +434,29 @@ max-width:90%;text-align:center;box-shadow:0 8px 30px #0008;
 
 <body>
 
-<!-- SHARED FLINKO LOGO TEMPLATE -->
-<template id="flinkoLogoIconTpl">
-<span class="flinko-logo-icon" aria-hidden="true">
-<svg viewBox="0 0 64 64" fill="none">
+<!-- SHARED FLINKO LOGO TEMPLATE (6695_2.jpg AS F + CONNECTED linko) -->
+<template id="flinkoLogoTpl">
+<span class="flinko-logo-wrap">
+<span class="flinko-logo-box" aria-hidden="true">
+<img class="flinko-logo-img" src="6695_2.jpg" alt="" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+<svg class="flinko-logo-fallback" style="display:none" viewBox="0 0 64 64" fill="none">
 <defs>
-<linearGradient id="flTopGrad" x1="14" y1="12" x2="54" y2="28" gradientUnits="userSpaceOnUse">
-<stop offset="0%" stop-color="#c34dff"/>
-<stop offset="52%" stop-color="#6e68ff"/>
-<stop offset="100%" stop-color="#19d4ff"/>
+<linearGradient id="flTop6695" x1="16" y1="14" x2="52" y2="29" gradientUnits="userSpaceOnUse">
+<stop offset="0%" stop-color="#c44dff"/>
+<stop offset="52%" stop-color="#6c6aff"/>
+<stop offset="100%" stop-color="#18d8ff"/>
 </linearGradient>
-<linearGradient id="flBotGrad" x1="22" y1="28" x2="44" y2="54" gradientUnits="userSpaceOnUse">
-<stop offset="0%" stop-color="#22d3ff"/>
+<linearGradient id="flBot6695" x1="22" y1="29" x2="42" y2="54" gradientUnits="userSpaceOnUse">
+<stop offset="0%" stop-color="#20d6ff"/>
 <stop offset="55%" stop-color="#14e2a6"/>
-<stop offset="100%" stop-color="#29ff7a"/>
+<stop offset="100%" stop-color="#2bff7a"/>
 </linearGradient>
 </defs>
-<path d="M18 43L25 21C26.5 16.5 30.8 14 35.6 14H49L47.5 19H54.5L47.5 28.5L46.5 23.5H35.8C33.4 23.5 31.3 25 30.5 27.3L26.2 39.5L18 43Z" fill="url(#flTopGrad)" stroke="#d9b8ff" stroke-width="1.2" stroke-linejoin="round"/>
-<path d="M26 39L30.5 27.5C31.4 25.2 33.6 23.8 36 23.8H44.5L42.5 31.5H34.5L32.8 36.5H40.5L24.5 53.5L28 40.5L26 39Z" fill="url(#flBotGrad)" stroke="#9affdc" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M19 42L26 20C27.4 16 31.4 13.5 35.8 13.5H48L46.7 18.5H54L47 28L46 23H35.5C33.3 23 31.3 24.4 30.6 26.5L26.5 38.5L19 42Z" fill="url(#flTop6695)" stroke="#d8b8ff" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M26.5 38.5L30.8 26.8C31.6 24.6 33.6 23.2 36 23.2H44L42.2 30.8H34.5L33 35.8H40.5L25 53L28.3 40L26.5 38.5Z" fill="url(#flBot6695)" stroke="#9affdc" stroke-width="1.1" stroke-linejoin="round"/>
 </svg>
+</span>
+<span class="flinko-wordmark">linko</span>
 </span>
 </template>
 
@@ -464,7 +484,7 @@ max-width:90%;text-align:center;box-shadow:0 8px 30px #0008;
 </div>
 
 <div id="authLoading">
-<div class="auth-loading-brand" style="font-size:25px;font-weight:800"><span class="flinko-logo-wrap"><span class="js-logo-slot"></span><span>FLINKO</span></span></div>
+<div class="auth-loading-brand"><span class="js-logo-slot"></span></div>
 <div class="auth-spinner"></div>
 <p style="font-size:12px;color:#c5b4d9;margin-top:14px">Loading your account...</p>
 </div>
@@ -472,7 +492,7 @@ max-width:90%;text-align:center;box-shadow:0 8px 30px #0008;
 <!-- LOGIN -->
 <div id="loginScreen" class="screen">
 <div class="brand">
-<h1><span class="flinko-logo-wrap"><span class="js-logo-slot"></span><span>FLINKO</span></span></h1>
+<h1><span class="js-logo-slot"></span></h1>
 <p>Your social journey starts here</p>
 </div>
 
@@ -557,7 +577,7 @@ Continue with Google
 <!-- APP -->
 <div id="appScreen" class="app-shell" style="display:none">
 <header>
-<div class="logo"><span class="flinko-logo-wrap"><span class="js-logo-slot"></span><span>FLINKO</span></span></div>
+<div class="logo"><span class="js-logo-slot"></span></div>
 </header>
 
 <!-- EMPTY DASHBOARD -->
@@ -685,9 +705,9 @@ Continue with Google
 <div id="toast" class="toast"></div>
 
 <script>
-/* MOUNT SHARED FLINKO LOGO ICON */
-(function mountFlinkoLogos(){
-const tpl=document.getElementById('flinkoLogoIconTpl');
+/* MOUNT FLINKO LOGO */
+(function mountFlinkoLogo(){
+const tpl=document.getElementById('flinkoLogoTpl');
 if(!tpl)return;
 document.querySelectorAll('.js-logo-slot').forEach(slot=>{
 slot.replaceChildren(tpl.content.cloneNode(true));
@@ -795,7 +815,7 @@ const translations={
 'চালিয়ে যান':'Continue',
 'আপনার ইমেইল ঠিকানা লিখুন':'Enter your Email Address',
 'আপনার Email Address':'Your Email Address',
-'আপনার Wallet Balance':'Your Wallet Balance',
+'আপনার Wallet Balance':'Your Total Wallet Balance',
 'আপনার মোট Wallet Balance':'Your Total Wallet Balance',
 'আজকের আয়':"Today's Earnings",
 'সম্পন্ন কাজ':'Completed Tasks',
