@@ -260,29 +260,119 @@ border-color:#ffd56c;
 box-shadow:0 0 0 3px #ffce5a20;
 }
 
-/* SELECT CARDS MATCHED TO APP GLASS THEME */
-select.wizard-input,
-select.field{
-appearance:none;-webkit-appearance:none;
-background:linear-gradient(165deg,rgba(145,30,52,0.34),rgba(34,34,38,0.68)),rgba(28,22,28,0.9);
+/* CUSTOM APP-MATCHED PICKER TRIGGER & POPUP CARDS */
+.native-select-hidden{
+position:absolute !important;
+opacity:0 !important;
+pointer-events:none !important;
+width:1px !important;
+height:1px !important;
+margin:0 !important;
+padding:0 !important;
+}
+.custom-picker-btn{
+display:flex;align-items:center;justify-content:space-between;gap:8px;
+width:100%;height:50px;margin-top:6px;padding:12px 13px;
+border-radius:14px;text-align:left;
+background:linear-gradient(165deg,rgba(145,30,52,0.34),rgba(34,34,38,0.72));
 backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
 border:1px solid rgba(195,95,115,0.36);
-color:#f5eaed;font-weight:600;
+color:#f5eaed;font-weight:600;font-size:14px;
 box-shadow:0 8px 20px rgba(0,0,0,0.45),inset 0 1px 0 rgba(255,255,255,0.12);
-background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23ffd45a' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"),linear-gradient(165deg,rgba(145,30,52,0.34),rgba(34,34,38,0.68));
-background-repeat:no-repeat,no-repeat;
-background-position:right 11px center,center;
-background-size:16px 16px,100% 100%;
-padding-right:30px;
+transition:.18s ease;
 }
-select.wizard-input:focus,
-select.field:focus{
+.step-grid-3 .custom-picker-btn{
+margin-top:0;padding:10px 10px;font-size:13px;gap:4px;
+}
+.field + .custom-picker-btn{
+margin-top:7px;
+}
+.custom-picker-btn span{
+overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.custom-picker-btn.is-placeholder span{
+color:#c4b3b9;font-weight:500;
+}
+.custom-picker-btn svg{
+width:16px;height:16px;flex-shrink:0;color:#ffd45a;
+}
+.custom-picker-btn:focus-visible,
+.custom-picker-btn.open{
+outline:none;
 border-color:#ffd56c;
 box-shadow:0 0 0 3px rgba(255,212,90,0.22),0 10px 24px rgba(0,0,0,0.55);
 }
-select.wizard-input option,
-select.field option{
-background:#22161d;color:#f5eaed;
+
+.picker-modal-backdrop{
+position:fixed;inset:0;z-index:11500;
+display:none;align-items:center;justify-content:center;padding:18px;
+background:rgba(0,0,0,0.74);
+backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.picker-modal-backdrop.open{
+display:flex;animation:fade .16s ease;
+}
+.picker-modal-card{
+width:100%;max-width:360px;max-height:76vh;
+display:flex;flex-direction:column;overflow:hidden;
+border-radius:24px;
+border:1px solid rgba(195,95,115,0.42);
+background:linear-gradient(165deg,rgba(145,30,52,0.40) 0%,rgba(54,24,34,0.78) 45%,rgba(24,24,28,0.92) 100%);
+backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+box-shadow:0 22px 55px rgba(0,0,0,0.85),inset 0 1px 0 rgba(255,255,255,0.14);
+}
+.picker-modal-header{
+display:flex;align-items:center;justify-content:space-between;gap:10px;
+padding:15px 18px;
+border-bottom:1px solid rgba(195,95,115,0.28);
+background:rgba(255,255,255,0.03);
+}
+.picker-modal-title{
+font-size:16px;font-weight:700;color:#ffd45a;
+}
+.picker-modal-close{
+width:32px;height:32px;border-radius:50%;
+border:1px solid rgba(195,95,115,0.36);
+background:rgba(255,255,255,0.08);color:#f5eaed;
+display:flex;align-items:center;justify-content:center;
+font-size:15px;font-weight:700;flex-shrink:0;
+}
+.picker-options-list{
+overflow-y:auto;padding:10px 12px 14px;
+display:flex;flex-direction:column;gap:8px;
+}
+.picker-option-card{
+width:100%;padding:12px 14px;border-radius:16px;
+display:flex;align-items:center;justify-content:space-between;gap:12px;
+text-align:left;font-size:15px;font-weight:600;color:#f5eaed;
+background:linear-gradient(165deg,rgba(145,30,52,0.24),rgba(34,34,38,0.66));
+border:1px solid rgba(195,95,115,0.28);
+transition:.16s ease;
+}
+.picker-option-card:active{
+transform:scale(.985);
+}
+.picker-option-card.selected{
+background:linear-gradient(165deg,rgba(165,36,62,0.48),rgba(48,32,38,0.82));
+border-color:#ffd45a;
+color:#fff2c2;
+box-shadow:0 6px 18px rgba(0,0,0,0.45),inset 0 1px 0 rgba(255,212,90,0.28);
+}
+.picker-radio{
+width:20px;height:20px;border-radius:50%;flex-shrink:0;
+border:2px solid rgba(245,234,237,0.62);
+background:transparent;
+display:flex;align-items:center;justify-content:center;
+transition:.16s ease;
+}
+.picker-option-card.selected .picker-radio{
+border-color:#ffd45a;
+box-shadow:0 0 10px rgba(255,212,90,0.35);
+}
+.picker-option-card.selected .picker-radio::after{
+content:"";
+width:10px;height:10px;border-radius:50%;
+background:linear-gradient(120deg,#ffe17a,#ffb82e);
 }
 
 /* PASAPASI BACK & NEXT BUTTON ROW */
@@ -592,6 +682,17 @@ max-width:90%;text-align:center;box-shadow:0 8px 30px #000a;
 </div>
 </div>
 
+<!-- CUSTOM PICKER MODAL MATCHED TO APP GLASS THEME -->
+<div id="customPickerModal" class="picker-modal-backdrop" onclick="handlePickerBackdropClick(event)">
+<div class="picker-modal-card" role="dialog" aria-modal="true" aria-labelledby="pickerModalTitle">
+<div class="picker-modal-header">
+<span id="pickerModalTitle" class="picker-modal-title">Select</span>
+<button type="button" class="picker-modal-close" id="pickerModalClose" onclick="closeCustomPicker()" aria-label="Close">✕</button>
+</div>
+<div id="pickerOptionsList" class="picker-options-list"></div>
+</div>
+</div>
+
 <div id="authLoading">
 <div class="auth-loading-brand"><span class="js-logo-slot"></span></div>
 <div class="auth-spinner"></div>
@@ -599,7 +700,7 @@ max-width:90%;text-align:center;box-shadow:0 8px 30px #000a;
 </div>
 
 <!-- LOGIN & MULTI-STEP REGISTER -->
-<div id="loginScreen" class="screen">
+<div id="loginScreen" class="screen" style="display:none">
 <div class="brand" id="authBrandHeader">
 <h1><span class="js-logo-slot"></span></h1>
 </div>
@@ -944,17 +1045,27 @@ max-width:90%;text-align:center;box-shadow:0 8px 30px #000a;
 <div id="toast" class="toast"></div>
 
 <script>
+function withTimeout(promise,ms=5000){
+return Promise.race([
+promise,
+new Promise((_,reject)=>setTimeout(()=>reject(new Error('Request timeout')),ms))
+]);
+}
+
 /* MOUNT FLINKO LOGO */
 (function mountFlinkoLogo(){
+try{
 const tpl=document.getElementById('flinkoLogoTpl');
 if(!tpl)return;
 document.querySelectorAll('.js-logo-slot').forEach(slot=>{
 slot.replaceChildren(tpl.content.cloneNode(true));
 });
+}catch(e){console.error('Logo mount error:',e)}
 })();
 
 /* POPULATE DOB DAY & YEAR OPTIONS */
 (function populateDobSelects(){
+try{
 const daySel=document.getElementById('dobDay');
 const yearSel=document.getElementById('dobYear');
 if(daySel){
@@ -975,6 +1086,144 @@ opt.textContent=String(y);
 yearSel.appendChild(opt);
 }
 }
+}catch(e){console.error('DOB populate error:',e)}
+})();
+
+/* CUSTOM APP-MATCHED PICKER FOR SELECT ELEMENTS */
+const PICKER_CONFIG={
+dobDay:{titleBn:'দিন নির্বাচন করুন',titleEn:'Select Day'},
+dobMonth:{titleBn:'মাস নির্বাচন করুন',titleEn:'Select Month'},
+dobYear:{titleBn:'বছর নির্বাচন করুন',titleEn:'Select Year'},
+registerGender:{titleBn:'লিঙ্গ নির্বাচন করুন',titleEn:'Select Gender'},
+payMethod:{titleBn:'পেমেন্ট মাধ্যম নির্বাচন করুন',titleEn:'Select Payment Method'}
+};
+const pickerTriggers=new Map();
+let activePickerSelectId=null;
+
+function getSelectOptionLabel(option){
+if(!option)return '';
+const raw=String(option.textContent||'').trim();
+return currentLanguage==='en'?translateText(raw):restoreBangla(raw);
+}
+
+function syncCustomPickerTrigger(selectId){
+const select=document.getElementById(selectId);
+const trigger=pickerTriggers.get(selectId);
+if(!select||!trigger)return;
+
+const selectedOpt=select.options[select.selectedIndex];
+const value=select.value||'';
+const label=selectedOpt?getSelectOptionLabel(selectedOpt):'';
+const labelSpan=trigger.querySelector('span');
+if(labelSpan)labelSpan.textContent=label;
+trigger.classList.toggle('is-placeholder',!value);
+}
+
+function syncAllCustomPickers(){
+Object.keys(PICKER_CONFIG).forEach(syncCustomPickerTrigger);
+}
+
+function openCustomPicker(selectId){
+const select=document.getElementById(selectId);
+const modal=document.getElementById('customPickerModal');
+const list=document.getElementById('pickerOptionsList');
+const titleEl=document.getElementById('pickerModalTitle');
+if(!select||!modal||!list||!titleEl)return;
+
+activePickerSelectId=selectId;
+const cfg=PICKER_CONFIG[selectId]||{};
+titleEl.textContent=currentLanguage==='en'?(cfg.titleEn||'Select'):(cfg.titleBn||'নির্বাচন করুন');
+
+list.innerHTML='';
+Array.from(select.options).forEach(opt=>{
+const btn=document.createElement('button');
+btn.type='button';
+const isSelected=opt.value===select.value;
+btn.className='picker-option-card'+(isSelected?' selected':'');
+
+const txt=document.createElement('span');
+txt.textContent=getSelectOptionLabel(opt);
+
+const radio=document.createElement('span');
+radio.className='picker-radio';
+radio.setAttribute('aria-hidden','true');
+
+btn.append(txt,radio);
+btn.onclick=()=>{
+select.value=opt.value;
+syncCustomPickerTrigger(selectId);
+if(selectId==='dobDay'||selectId==='dobMonth'||selectId==='dobYear'){
+syncDobFromParts();
+}else{
+saveAuthDraft('register');
+}
+closeCustomPicker();
+};
+list.appendChild(btn);
+});
+
+const trigger=pickerTriggers.get(selectId);
+if(trigger)trigger.classList.add('open');
+
+modal.classList.add('open');
+const selectedCard=list.querySelector('.picker-option-card.selected');
+if(selectedCard)selectedCard.scrollIntoView({block:'center'});
+}
+
+function closeCustomPicker(){
+const modal=document.getElementById('customPickerModal');
+if(modal)modal.classList.remove('open');
+if(activePickerSelectId){
+const trigger=pickerTriggers.get(activePickerSelectId);
+if(trigger)trigger.classList.remove('open');
+activePickerSelectId=null;
+}
+}
+
+function handlePickerBackdropClick(event){
+if(event.target&&event.target.id==='customPickerModal'){
+closeCustomPicker();
+}
+}
+
+document.addEventListener('keydown',event=>{
+if(event.key==='Escape'&&activePickerSelectId)closeCustomPicker();
+});
+
+(function initCustomPickers(){
+try{
+Object.keys(PICKER_CONFIG).forEach(selectId=>{
+const select=document.getElementById(selectId);
+if(!select)return;
+
+const trigger=document.createElement('button');
+trigger.type='button';
+trigger.className='custom-picker-btn';
+trigger.id=selectId+'PickerBtn';
+trigger.setAttribute('aria-haspopup','listbox');
+
+const span=document.createElement('span');
+const chevron=document.createElementNS('http://www.w3.org/2000/svg','svg');
+chevron.setAttribute('viewBox','0 0 24 24');
+chevron.setAttribute('fill','none');
+chevron.setAttribute('stroke','currentColor');
+chevron.setAttribute('stroke-width','2.3');
+chevron.setAttribute('stroke-linecap','round');
+chevron.setAttribute('stroke-linejoin','round');
+chevron.innerHTML='<path d="m6 9 6 6 6-6"></path>';
+
+trigger.append(span,chevron);
+trigger.addEventListener('click',()=>openCustomPicker(selectId));
+
+select.classList.add('native-select-hidden');
+select.setAttribute('tabindex','-1');
+select.setAttribute('aria-hidden','true');
+select.insertAdjacentElement('afterend',trigger);
+pickerTriggers.set(selectId,trigger);
+
+syncCustomPickerTrigger(selectId);
+});
+}catch(e){console.error('Custom picker init error:',e)}
 })();
 
 function syncDobFromParts(){
@@ -999,11 +1248,8 @@ ySel.value=parts[0]||'';
 mSel.value=parts[1]||'';
 dSel.value=parts[2]||'';
 }
+syncAllCustomPickers();
 }
-
-document.getElementById('dobDay')?.addEventListener('change',syncDobFromParts);
-document.getElementById('dobMonth')?.addEventListener('change',syncDobFromParts);
-document.getElementById('dobYear')?.addEventListener('change',syncDobFromParts);
 
 const ADMIN_EMAIL = 'rakib782007@gmail.com';
 
@@ -1018,16 +1264,18 @@ document.body.classList.toggle('auth-refresh-locked',enabled);
 }
 
 function saveAuthPage(page){
-sessionStorage.setItem(AUTH_PAGE_KEY,page);
+try{sessionStorage.setItem(AUTH_PAGE_KEY,page)}catch(e){}
 }
 
 function saveRegStep(step){
-sessionStorage.setItem(AUTH_REG_STEP_KEY,String(step));
+try{sessionStorage.setItem(AUTH_REG_STEP_KEY,String(step))}catch(e){}
 }
 
 function getSavedRegStep(){
+try{
 const s=Number(sessionStorage.getItem(AUTH_REG_STEP_KEY)||'1');
 return (s>=1&&s<=5)?s:1;
+}catch(e){return 1}
 }
 
 /* AUTH INPUT REFRESH SAVE SYSTEM */
@@ -1066,11 +1314,14 @@ input.value=(id==='registerFirstName'||id==='registerLastName')?filterNameCharac
 if(page==='register'){
 restoreDobPartsFromHidden();
 }
+syncAllCustomPickers();
 }
 
 function clearAuthDrafts(){
+try{
 sessionStorage.removeItem(AUTH_DRAFT_KEY);
 sessionStorage.removeItem(AUTH_REG_STEP_KEY);
+}catch(e){}
 }
 
 function clearAuthFormInputs(page){
@@ -1087,6 +1338,7 @@ if(dSel)dSel.value='';
 if(mSel)mSel.value='';
 if(ySel)ySel.value='';
 }
+syncAllCustomPickers();
 }
 
 function clearAllAuthInputs(){
@@ -1111,11 +1363,15 @@ input.addEventListener('change',()=>saveAuthDraft(page));
 });
 
 /* LANGUAGE SYSTEM - DEFAULT TO ENGLISH ON FIRST VISIT */
-let currentLanguage = localStorage.getItem('flinko_language');
-if (!currentLanguage) {
-    currentLanguage = 'en';
-    localStorage.setItem('flinko_language', 'en');
+let currentLanguage = 'en';
+try{
+const storedLang = localStorage.getItem('flinko_language');
+if (storedLang === 'bn' || storedLang === 'en') {
+currentLanguage = storedLang;
+} else {
+localStorage.setItem('flinko_language', 'en');
 }
+}catch(e){}
 let pendingLanguage=null;
 
 const translations={
@@ -1339,14 +1595,15 @@ function translateText(value){return getTranslation(value,'en')}
 function restoreBangla(value){return getTranslation(value,'bn')}
 
 function applyLanguage(){
+try{
 document.documentElement.lang=currentLanguage;
-document.getElementById('langBn').classList.toggle('active',currentLanguage==='bn');
-document.getElementById('langEn').classList.toggle('active',currentLanguage==='en');
+document.getElementById('langBn')?.classList.toggle('active',currentLanguage==='bn');
+document.getElementById('langEn')?.classList.toggle('active',currentLanguage==='en');
 
 const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
 let node;
 while(node=walker.nextNode()){
-if(node.parentElement.closest('script,style,.language-selector,#languageConfirm'))continue;
+if(!node.parentElement||node.parentElement.closest('script,style,.language-selector,#languageConfirm,#customPickerModal'))continue;
 if(!originalTextNodes.has(node))originalTextNodes.set(node,node.nodeValue);
 const original=originalTextNodes.get(node);
 node.nodeValue=currentLanguage==='en'?translateText(original):restoreBangla(original);
@@ -1366,7 +1623,9 @@ el.setAttribute(attr,currentLanguage==='en'?translateText(original):restoreBangl
 const continueBtn=document.getElementById('forgotContinueBtn');
 if(continueBtn)continueBtn.textContent=currentLanguage==='en'?'Send Reset Link':'রিসেট লিংক পাঠান';
 
+syncAllCustomPickers();
 applyConfirmLanguage();
+}catch(e){console.error('Language apply error:',e)}
 }
 
 function requestLanguage(lang){
@@ -1380,6 +1639,7 @@ function applyConfirmLanguage(){
 const title=document.getElementById('confirmTitle');
 const message=document.getElementById('confirmMessage');
 const buttons=document.querySelectorAll('.language-confirm-actions button');
+if(!title||!message||buttons.length<2)return;
 title.textContent=currentLanguage==='en'?'Change Language':'ভাষা পরিবর্তন';
 message.textContent=currentLanguage==='en'
 ?'Would you like to change the app language?'
@@ -1396,7 +1656,7 @@ document.getElementById('languageConfirm').style.display='none';
 function confirmLanguage(){
 if(!pendingLanguage)return;
 currentLanguage=pendingLanguage;
-localStorage.setItem('flinko_language',currentLanguage);
+try{localStorage.setItem('flinko_language',currentLanguage)}catch(e){}
 pendingLanguage=null;
 document.getElementById('languageConfirm').style.display='none';
 displayAuthForm(currentAuthPage);
@@ -1414,11 +1674,15 @@ const firebaseConfig = {
   measurementId: "G-QYQNZHDC8Y"
 };
 
-const userApp = firebase.initializeApp(firebaseConfig, "FLINKO_USER_ISOLATED_APP");
-const auth = userApp.auth();
-const db = userApp.firestore();
-
+let userApp=null, auth=null, db=null;
+try{
+userApp = firebase.initializeApp(firebaseConfig, "FLINKO_USER_ISOLATED_APP");
+auth = userApp.auth();
+db = userApp.firestore();
 auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(err => console.error(err));
+}catch(e){
+console.error('Firebase init error:',e);
+}
 
 let currentUser=null;
 let currentAppPage='homePage';
@@ -1485,6 +1749,7 @@ return 'info';
 /* NORMAL APP TOAST */
 function toast(message,type){
 const t=document.getElementById('toast');
+if(!t)return;
 const alertType=type||detectAlertType(message);
 t.classList.remove('toast-error','toast-success','toast-warning','toast-info');
 t.classList.add('toast-'+alertType);
@@ -1523,6 +1788,7 @@ let authStatusTimer=null;
 
 function authStatus(message,type='info'){
 const s=document.getElementById('status');
+if(!s)return;
 clearTimeout(authStatusTimer);
 
 if(!message){
@@ -1758,13 +2024,13 @@ displayAuthForm('login');
 function showRegisterForm(){
 if(currentAuthPage==='register')return;
 saveRegStep(1);
-history.pushState({flinkoAuthPage:'register'},'',location.href);
+try{history.pushState({flinkoAuthPage:'register'},'',location.href)}catch(e){}
 displayAuthForm('register');
 }
 
 function showForgotForm(){
 if(currentAuthPage==='forgot')return;
-history.pushState({flinkoAuthPage:'forgot'},'',location.href);
+try{history.pushState({flinkoAuthPage:'forgot'},'',location.href)}catch(e){}
 displayAuthForm('forgot');
 }
 
@@ -1781,7 +2047,7 @@ displayAuthForm(page);
 
 /* BLOCK ADMIN / MODERATOR ACCOUNTS IN USER APP */
 async function checkAndBlockAdminLogin(userObj){
-if(!userObj||!userObj.email)return false;
+if(!userObj||!userObj.email||!auth||!db)return false;
 const email=String(userObj.email).toLowerCase();
 
 if(email===ADMIN_EMAIL){
@@ -1791,7 +2057,7 @@ return true;
 }
 
 try{
-const snap=await db.collection('admins').where('email','==',email).get();
+const snap=await withTimeout(db.collection('admins').where('email','==',email).get(),3500);
 if(!snap.empty){
 await auth.signOut();
 authStatus('🚫 Admin/Moderator accounts are not allowed in the User App!','error');
@@ -1968,7 +2234,9 @@ else if(id==='profilePage')navName='me';
 const nav=document.querySelector('.nav-btn[data-nav="'+navName+'"]');
 if(nav)nav.classList.add('active');
 
-if(savePage&&currentUser)sessionStorage.setItem('flinko_page_'+currentUser.uid,id);
+if(savePage&&currentUser){
+try{sessionStorage.setItem('flinko_page_'+currentUser.uid,id)}catch(e){}
+}
 window.scrollTo(0,0);
 if(id==='historyPage')loadHistory();
 if(id==='tasksPage')loadTasks();
@@ -1980,63 +2248,74 @@ document.getElementById('walletBalance2').textContent=amount;
 }
 }
 
+function showLoginScreenSafe(){
+const loading=document.getElementById('authLoading');
+const login=document.getElementById('loginScreen');
+const app=document.getElementById('appScreen');
+const nav=document.getElementById('bottomNav');
+
+currentUser=null;
+document.body.classList.remove('in-dashboard');
+if(loading)loading.style.display='none';
+if(app)app.style.display='none';
+if(nav)nav.style.display='none';
+if(login)login.style.display='flex';
+setAuthRefreshProtection(true);
+restoreAuthPage();
+}
+
 /* FIREBASE AUTH + RESTORE PAGE */
+if(auth){
 auth.onAuthStateChanged(async user=>{
 const loading=document.getElementById('authLoading');
 const login=document.getElementById('loginScreen');
 const app=document.getElementById('appScreen');
 const nav=document.getElementById('bottomNav');
 
+try{
 if(!user){
-currentUser=null;
-document.body.classList.remove('in-dashboard');
-loading.style.display='none';
-login.style.display='flex';
-app.style.display='none';
-nav.style.display='none';
-setAuthRefreshProtection(true);
-restoreAuthPage();
+showLoginScreenSafe();
 return;
 }
 
 const isAdmin = await checkAndBlockAdminLogin(user);
 if(isAdmin){
-currentUser=null;
-document.body.classList.remove('in-dashboard');
-loading.style.display='none';
-login.style.display='flex';
-app.style.display='none';
-nav.style.display='none';
-setAuthRefreshProtection(true);
-restoreAuthPage();
+showLoginScreenSafe();
 return;
 }
 
 setAuthRefreshProtection(false);
-sessionStorage.removeItem(AUTH_PAGE_KEY);
+try{sessionStorage.removeItem(AUTH_PAGE_KEY)}catch(e){}
 clearAllAuthInputs();
 clearAuthDrafts();
 
-loading.style.display='flex';
-login.style.display='none';
-app.style.display='none';
-nav.style.display='none';
+if(loading)loading.style.display='flex';
+if(login)login.style.display='none';
+if(app)app.style.display='none';
+if(nav)nav.style.display='none';
 currentUser=user;
 
+let dbOk=true;
 try{
 const ref=db.collection('users').doc(user.uid);
-const snap=await ref.get();
+const snap=await withTimeout(ref.get(),4500);
 
 if(!snap.exists){
-await ref.set({
+await withTimeout(ref.set({
 name:user.displayName||user.email?.split('@')[0]||'User',
 email:user.email,photoURL:'',balance:0,
 createdAt:firebase.firestore.FieldValue.serverTimestamp()
-});
+}),4500);
 }
 
-const fresh=await ref.get();
+const fresh=await withTimeout(ref.get(),4500);
 userData=fresh.data()||{balance:0};
+}catch(dbErr){
+dbOk=false;
+console.error('User doc error:',dbErr);
+userData=userData||{balance:0};
+}
+
 renderUserData();
 
 const finalName=userData.name||user.displayName||user.email?.split('@')[0]||'User';
@@ -2046,46 +2325,62 @@ document.getElementById('profileName').textContent=finalName;
 document.getElementById('profileEmail').textContent=user.email||'';
 document.getElementById('profileUid').textContent=user.uid;
 document.getElementById('accountType').textContent='Email & Password';
-
 document.getElementById('refCode').value=user.uid.slice(0,8).toUpperCase();
 
-await loadSettings();
-await loadTodayStats();
+await Promise.all([loadSettings(),loadTodayStats()]);
 
-const savedPage=sessionStorage.getItem('flinko_page_'+user.uid);
+let savedPage='homePage';
+try{savedPage=sessionStorage.getItem('flinko_page_'+user.uid)||'homePage'}catch(e){}
 const allowedPages=['homePage','tasksPage','walletPage','referralPage','profilePage','bonusPage','adsPage','withdrawPage','historyPage'];
 const restorePage=allowedPages.includes(savedPage)?savedPage:'homePage';
 
 document.body.classList.add('in-dashboard');
-app.style.display='block';
-nav.style.display='grid';
+if(app)app.style.display='block';
+if(nav)nav.style.display='grid';
 applyLanguage();
 openPage(restorePage,false);
-loading.style.display='none';
+if(loading)loading.style.display='none';
 
-}catch(e){
-console.error(e);
-document.body.classList.add('in-dashboard');
-app.style.display='block';
-nav.style.display='grid';
-openPage('homePage',false);
-loading.style.display='none';
+if(!dbOk){
 toast('ডেটাবেস সংযোগে সমস্যা হয়েছে','error');
 }
+}catch(e){
+console.error('Auth state handler error:',e);
+if(currentUser){
+document.body.classList.add('in-dashboard');
+if(app)app.style.display='block';
+if(nav)nav.style.display='grid';
+if(login)login.style.display='none';
+if(loading)loading.style.display='none';
+openPage('homePage',false);
+}else{
+showLoginScreenSafe();
+}
+}
 });
+}else{
+showLoginScreenSafe();
+}
 
 /* INITIAL AUTH PAGE RESTORE */
 function restoreAuthPage(){
+try{
 const saved=sessionStorage.getItem(AUTH_PAGE_KEY);
 const page=['register','forgot'].includes(saved)?saved:'login';
 
 clearAllAuthInputs();
+try{
 history.replaceState({flinkoAuthPage:'login'},'',location.href);
 if(page!=='login')history.pushState({flinkoAuthPage:page},'',location.href);
+}catch(e){}
 displayAuthForm(page);
 restoreAuthDraft(page);
 if(page==='register'){
 resetRegWizardState(getSavedRegStep());
+}
+}catch(e){
+console.error('Restore auth page error:',e);
+displayAuthForm('login');
 }
 }
 
@@ -2097,23 +2392,27 @@ document.getElementById('walletBalance2').textContent=amount;
 }
 
 async function loadSettings(){
+if(!db)return;
 try{
-const s=await db.collection('appConfig').doc('public').get();
+const s=await withTimeout(db.collection('appConfig').doc('public').get(),4000);
 if(s.exists)appSettings={...appSettings,...s.data()};
 }catch(e){
 console.error('Settings read error',e);
-toast('Admin-এর Bonus Settings পড়া যায়নি','error');
 }
 document.getElementById('bonusAmount').textContent=Number(appSettings.dailyBonus??10).toFixed(2);
 document.getElementById('adReward').textContent=Number(appSettings.adReward??0).toFixed(2);
 }
 
 async function loadTodayStats(){
+if(!db||!currentUser)return;
 try{
 const start=new Date();
 start.setHours(0,0,0,0);
-const q=await db.collection('users').doc(currentUser.uid).collection('transactions')
-.where('createdAt','>=',firebase.firestore.Timestamp.fromDate(start)).get();
+const q=await withTimeout(
+db.collection('users').doc(currentUser.uid).collection('transactions')
+.where('createdAt','>=',firebase.firestore.Timestamp.fromDate(start)).get(),
+4000
+);
 
 let total=0,count=0;
 q.forEach(d=>{
@@ -2130,9 +2429,9 @@ document.getElementById('taskCount').textContent=count;
 
 /* REFRESH CURRENT APP DATA */
 async function refreshCurrentPageData(){
-if(!currentUser)return;
+if(!currentUser||!db)return;
 try{
-const fresh=await db.collection('users').doc(currentUser.uid).get();
+const fresh=await withTimeout(db.collection('users').doc(currentUser.uid).get(),4500);
 if(fresh.exists){
 userData=fresh.data()||userData;
 renderUserData();
@@ -2150,8 +2449,8 @@ toast('ডেটাবেস সংযোগে সমস্যা হয়েছ�
 }
 }
 
-/* PULL TO REFRESH GESTURE */
-(function initPullToRefresh(){
+/* PULL TO REFRESH & AUTH REFRESH GUARD */
+(function initTouchHandlers(){
 const ptr=document.getElementById('ptrIndicator');
 const circle=document.getElementById('ptrCircle');
 const appShell=document.getElementById('appScreen');
@@ -2165,18 +2464,20 @@ let refreshing=false;
 let pullDistance=0;
 
 function canPull(){
-if(refreshing)return false;
+if(refreshing||!ptr||!circle||!appShell)return false;
 if(!currentUser)return false;
 if(document.body.classList.contains('auth-refresh-locked'))return false;
 if(appShell.style.display==='none')return false;
-if(document.getElementById('languageConfirm').style.display==='flex')return false;
+if(document.getElementById('languageConfirm')?.style.display==='flex')return false;
+if(document.getElementById('customPickerModal')?.classList.contains('open'))return false;
 return window.scrollY<=0;
 }
 
 document.addEventListener('touchstart',e=>{
-if(!canPull()||e.touches.length!==1)return;
+if(e.touches.length!==1)return;
 startY=e.touches[0].clientY;
 startX=e.touches[0].clientX;
+if(!canPull())return;
 pulling=true;
 pullDistance=0;
 appShell.style.transition='none';
@@ -2184,17 +2485,26 @@ ptr.style.transition='opacity .1s ease';
 },{passive:true});
 
 document.addEventListener('touchmove',e=>{
-if(!pulling||e.touches.length!==1)return;
+if(e.touches.length!==1)return;
+const currentY=e.touches[0].clientY;
+const currentX=e.touches[0].clientX;
+const moveY=currentY-startY;
+const moveX=currentX-startX;
+
+if(document.body.classList.contains('auth-refresh-locked')){
+if(window.scrollY<=0&&moveY>8&&Math.abs(moveY)>Math.abs(moveX)&&e.cancelable){
+e.preventDefault();
+}
+return;
+}
+
+if(!pulling)return;
 if(window.scrollY>0){
 pulling=false;
 return;
 }
-const currentY=e.touches[0].clientY;
-const currentX=e.touches[0].clientX;
-const dy=currentY-startY;
-const dx=currentX-startX;
 
-if(dy<=0){
+if(moveY<=0){
 pullDistance=0;
 ptr.style.opacity='0';
 ptr.style.top='-65px';
@@ -2202,9 +2512,9 @@ appShell.style.transform='translateY(0px)';
 return;
 }
 
-if(Math.abs(dy)>Math.abs(dx)){
+if(Math.abs(moveY)>Math.abs(moveX)){
 if(e.cancelable)e.preventDefault();
-pullDistance=Math.min(dy*0.48,135);
+pullDistance=Math.min(moveY*0.48,135);
 const progress=Math.min(pullDistance/threshold,1);
 const topPos=Math.min(-55+pullDistance*0.88,24);
 
@@ -2252,7 +2562,7 @@ pullDistance=0;
 
 /* DAILY BONUS */
 async function claimBonus(){
-if(!currentUser)return;
+if(!currentUser||!db)return;
 const btn=document.getElementById('claimBonusBtn');
 btn.disabled=true;
 
@@ -2321,7 +2631,7 @@ toast(e.message||'বোনাস যোগ হয়নি। Firestore Rules প�
 
 /* WITHDRAW */
 async function submitWithdraw(){
-if(!currentUser)return;
+if(!currentUser||!db)return;
 const method=document.getElementById('payMethod').value;
 const number=document.getElementById('payNumber').value.trim();
 const amount=Number(document.getElementById('withdrawAmount').value);
@@ -2374,6 +2684,11 @@ toast('Referral code কপি হয়েছে','success');
 async function loadTasks(){
 const box=document.getElementById('taskList');
 box.innerHTML='<div class="empty">Loading tasks...</div>';
+if(!db){
+box.innerHTML='<div class="empty">Could not load tasks. Check Firestore Rules / Admin setup.</div>';
+applyLanguage();
+return;
+}
 
 try{
 const s=await db.collection('tasks').where('active','==',true).get();
@@ -2421,6 +2736,7 @@ applyLanguage();
 
 /* TASK SUBMISSION */
 async function submitTask(taskId,task){
+if(!currentUser||!db)return;
 try{
 await db.collection('taskSubmissions').add({
 uid:currentUser.uid,email:currentUser.email,taskId,
@@ -2438,6 +2754,11 @@ toast('Submission failed. Check Firestore Rules','error');
 async function loadHistory(){
 const box=document.getElementById('historyList');
 box.innerHTML='<div class="empty">Loading history...</div>';
+if(!currentUser||!db){
+box.innerHTML='<div class="empty">Update Firestore Rules to view history.</div>';
+applyLanguage();
+return;
+}
 
 try{
 const [tx,claims,withdrawals]=await Promise.all([
@@ -2507,34 +2828,15 @@ applyLanguage();
 
 /* LOGOUT */
 async function logout(){
-if(currentUser)sessionStorage.removeItem('flinko_page_'+currentUser.uid);
-sessionStorage.removeItem(AUTH_PAGE_KEY);
+if(currentUser){
+try{sessionStorage.removeItem('flinko_page_'+currentUser.uid)}catch(e){}
+}
+try{sessionStorage.removeItem(AUTH_PAGE_KEY)}catch(e){}
 clearAllAuthInputs();
 clearAuthDrafts();
-await auth.signOut();
+if(auth)await auth.signOut();
 toast('Logged out successfully','success');
 }
-
-/* AUTH REFRESH PROTECTION */
-let authTouchStartY=0;
-let authTouchStartX=0;
-
-document.addEventListener('touchstart',function(event){
-if(!document.body.classList.contains('auth-refresh-locked'))return;
-if(event.touches.length!==1)return;
-authTouchStartY=event.touches[0].clientY;
-authTouchStartX=event.touches[0].clientX;
-},{passive:true});
-
-document.addEventListener('touchmove',function(event){
-if(!document.body.classList.contains('auth-refresh-locked'))return;
-if(event.touches.length!==1)return;
-const currentY=event.touches[0].clientY;
-const currentX=event.touches[0].clientX;
-const moveY=currentY-authTouchStartY;
-const moveX=currentX-authTouchStartX;
-if(window.scrollY<=0&&moveY>8&&Math.abs(moveY)>Math.abs(moveX))event.preventDefault();
-},{passive:false});
 
 /* INITIAL LANGUAGE */
 applyLanguage();
