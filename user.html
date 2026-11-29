@@ -590,7 +590,7 @@ color:#f5eaed;padding:16px 8px;font-weight:700
 /* PROFILE */
 #profilePhoto{border:3px solid #ffd36a;box-shadow:0 0 0 5px #ffcf4b22,0 0 24px #ffbd4e55}
 
-/* 6831.JPG STYLE GLASSMORPHISM MEDIUM CAPSULE BAR (ICONS ONLY) */
+/* GLASSMORPHISM MEDIUM CAPSULE BAR (ICONS ONLY) */
 .bottom-nav{
 position:fixed;left:50%;bottom:12px;transform:translateX(-50%);
 width:min(440px,calc(100% - 32px));height:54px;min-height:54px;
@@ -628,6 +628,14 @@ box-shadow:inset 0 1px 0 rgba(255,205,216,0.32),0 3px 10px rgba(0,0,0,0.42);
 .nav-btn.active b{
 color:#ffffff;filter:drop-shadow(0 0 6px rgba(255,255,255,0.35))
 }
+.nav-btn[data-nav="short"] b svg{
+width:25px;height:25px;
+transition:transform .2s ease,filter .2s ease;
+}
+.nav-btn[data-nav="short"].active b svg{
+transform:scale(1.05);
+filter:drop-shadow(0 0 8px rgba(255,140,165,0.55)) drop-shadow(0 0 10px rgba(189,117,255,0.32));
+}
 .nav-btn:active{transform:scale(.94)}
 
 /* NORMAL APP TOAST */
@@ -649,6 +657,7 @@ max-width:90%;text-align:center;box-shadow:0 8px 30px #000a;
 .bottom-nav{width:calc(100% - 26px);height:50px;min-height:50px;padding:3px 6px}
 .nav-btn{min-height:40px;height:40px}
 .nav-btn b svg{width:20px;height:20px}
+.nav-btn[data-nav="short"] b svg{width:23px;height:23px}
 .step-dot{width:36px;height:36px;font-size:15px}
 .step-grid-3{grid-template-columns:1fr 1.2fr 1.2fr;gap:6px}
 }
@@ -968,12 +977,30 @@ max-width:90%;text-align:center;box-shadow:0 8px 30px #000a;
 <div class="logo"><span class="js-logo-slot"></span></div>
 </header>
 
-<!-- EMPTY DASHBOARD -->
+<!-- HOME DASHBOARD -->
 <main id="homePage" class="page active">
 <span id="balance" style="display:none">0.00</span>
 <span id="todayEarn" style="display:none">0.00</span>
 <span id="taskCount" style="display:none">0</span>
 <div id="recentActivity" style="display:none"></div>
+</main>
+
+<!-- SHORT -->
+<main id="shortPage" class="page">
+<div class="topline"><button class="back" onclick="openPage('homePage')">←</button><h2>Short</h2></div>
+<div class="card"><div class="empty">No shorts yet.</div></div>
+</main>
+
+<!-- UPLOAD -->
+<main id="uploadPage" class="page">
+<div class="topline"><button class="back" onclick="openPage('homePage')">←</button><h2>Upload</h2></div>
+<div class="card"><div class="empty">Upload options will appear here.</div></div>
+</main>
+
+<!-- FRIEND -->
+<main id="friendPage" class="page">
+<div class="topline"><button class="back" onclick="openPage('homePage')">←</button><h2>Friend</h2></div>
+<div class="card"><div class="empty">No friends list yet.</div></div>
 </main>
 
 <main id="tasksPage" class="page">
@@ -1077,19 +1104,39 @@ max-width:90%;text-align:center;box-shadow:0 8px 30px #000a;
 </div>
 
 <nav class="bottom-nav" id="bottomNav" style="display:none">
-<button class="nav-btn active" data-nav="home" onclick="openPage('homePage')">
+<button class="nav-btn active" data-nav="home" onclick="openPage('homePage')" aria-label="Home">
 <b><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7"></path><path d="M5 9v12h14V9"></path><path d="M9 21v-7h6v7"></path></svg></b><span>Home</span>
 </button>
-<button class="nav-btn" data-nav="tasks" onclick="openPage('tasksPage')">
-<b><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="18" rx="2"></rect><path d="M9 4V2h6v2"></path><path d="M8 10h8M8 14h8M8 18h5"></path></svg></b><span>Tasks</span>
+<button class="nav-btn" data-nav="short" onclick="openPage('shortPage')" aria-label="Short">
+<b>
+<svg viewBox="0 0 28 28" width="26" height="26" fill="none" aria-hidden="true">
+<defs>
+<linearGradient id="shortClapperGrad" x1="4" y1="4" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+<stop offset="0%" stop-color="#ffd45a"/>
+<stop offset="52%" stop-color="#ff7b93"/>
+<stop offset="100%" stop-color="#bd75ff"/>
+</linearGradient>
+<linearGradient id="shortPlayGrad" x1="11" y1="12" x2="18.5" y2="18.5" gradientUnits="userSpaceOnUse">
+<stop offset="0%" stop-color="#ffffff"/>
+<stop offset="100%" stop-color="#ffd45a"/>
+</linearGradient>
+</defs>
+<g transform="rotate(-11 14 14)">
+<path d="M6.2 10.5H21.8C22.9 10.5 23.8 11.4 23.8 12.5V20.5C23.8 22.2 22.4 23.6 20.7 23.6H7.3C5.6 23.6 4.2 22.2 4.2 20.5V12.5C4.2 11.4 5.1 10.5 6.2 10.5Z" stroke="url(#shortClapperGrad)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4.6 10.6L5.7 6.8C6.1 5.5 7.4 4.7 8.7 5.1L20.4 8.2C21.7 8.5 22.5 9.8 22.1 11.1L21.9 11.8" stroke="url(#shortClapperGrad)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.6 5.5L11.5 10.5M14.6 6.8L16.5 10.5" stroke="url(#shortClapperGrad)" stroke-width="1.9" stroke-linecap="round"/>
+<path d="M12.3 14.3L16.8 17.1L12.3 19.9V14.3Z" fill="url(#shortPlayGrad)" stroke="url(#shortPlayGrad)" stroke-width="1.1" stroke-linejoin="round"/>
+</g>
+</svg>
+</b><span>Short</span>
 </button>
-<button class="nav-btn" data-nav="wallet" onclick="openPage('walletPage')">
-<b><svg viewBox="0 0 24 24" width="29" height="27" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4H21v16H5.5A2.5 2.5 0 0 1 3 17.5z"></path><path d="M3 7h15"></path><path d="M16 11h5v5h-5a2.5 2.5 0 0 1 0-5z"></path><path d="M18 13.5h.01"></path></svg></b><span>Wallet</span>
+<button class="nav-btn" data-nav="upload" onclick="openPage('uploadPage')" aria-label="Upload">
+<b><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v8M8 12h8"></path></svg></b><span>Upload</span>
 </button>
-<button class="nav-btn" data-nav="refer" onclick="openPage('referralPage')">
-<b><svg viewBox="0 0 24 24" width="29" height="27" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M20 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></b><span>Refer</span>
+<button class="nav-btn" data-nav="friend" onclick="openPage('friendPage')" aria-label="Friend">
+<b><svg viewBox="0 0 24 24" width="29" height="27" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M20 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></b><span>Friend</span>
 </button>
-<button class="nav-btn" data-nav="me" onclick="openPage('profilePage')">
+<button class="nav-btn" data-nav="me" onclick="openPage('profilePage')" aria-label="Me">
 <b><svg viewBox="0 0 24 24" width="29" height="29" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 20.5c.7-4.1 3.4-6.5 7.5-6.5s6.8 2.4 7.5 6.5"></path><path d="M7.5 19.5h9"></path></svg></b><span>Me</span>
 </button>
 </nav>
@@ -1798,6 +1845,9 @@ const translations={
 'পাসওয়ার্ড তৈরি করুন':'Create Password',
 'পাসওয়ার্ড নিশ্চিত করুন':'Confirm Password',
 'Home':'Home',
+'Short':'Short',
+'Upload':'Upload',
+'Friend':'Friend',
 'Wallet':'Wallet',
 'Refer':'Refer',
 'Me':'Me',
@@ -2554,7 +2604,10 @@ page.classList.add('active');
 document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
 
 let navName='home';
-if(id==='tasksPage')navName='tasks';
+if(id==='shortPage')navName='short';
+else if(id==='uploadPage')navName='upload';
+else if(id==='friendPage')navName='friend';
+else if(id==='tasksPage')navName='tasks';
 else if(id==='walletPage'||id==='withdrawPage'||id==='historyPage')navName='wallet';
 else if(id==='referralPage')navName='refer';
 else if(id==='profilePage')navName='me';
@@ -2665,7 +2718,7 @@ await Promise.all([loadSettings(),loadTodayStats()]);
 
 let savedPage='homePage';
 try{savedPage=sessionStorage.getItem('flinko_page_'+user.uid)||'homePage'}catch(e){}
-const allowedPages=['homePage','tasksPage','walletPage','referralPage','profilePage','bonusPage','adsPage','withdrawPage','historyPage'];
+const allowedPages=['homePage','shortPage','uploadPage','friendPage','tasksPage','walletPage','referralPage','profilePage','bonusPage','adsPage','withdrawPage','historyPage'];
 const restorePage=allowedPages.includes(savedPage)?savedPage:'homePage';
 
 document.body.classList.add('in-dashboard');
