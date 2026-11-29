@@ -2303,7 +2303,6 @@ clearAuthFormInputs('register');
 }else if(currentAuthPage){
 clearAuthFormInputs(currentAuthPage);
 }
-try{history.replaceState({flinkoAuthPage:'login',flinkoBaseLogin:true},'',location.href)}catch(e){}
 displayAuthForm('login',true);
 }
 
@@ -2356,20 +2355,15 @@ authStatus('');
 return;
 }
 clearAuthFormInputs('register');
-try{history.replaceState({flinkoAuthPage:'login',flinkoBaseLogin:true},'',location.href)}catch(e){}
 displayAuthForm('login',true);
 return;
 }
 
-if(currentAuthPage){
-clearAuthFormInputs(currentAuthPage);
+if(currentAuthPage==='forgot'){
+clearAuthFormInputs('forgot');
+displayAuthForm('login',true);
+return;
 }
-
-let page='login';
-if(event.state&&['login','register','forgot'].includes(event.state.flinkoAuthPage)){
-page=event.state.flinkoAuthPage;
-}
-displayAuthForm(page,true);
 });
 
 /* BLOCK ADMIN / MODERATOR ACCOUNTS IN USER APP */
@@ -2701,9 +2695,6 @@ try{
 const saved=sessionStorage.getItem(AUTH_PAGE_KEY);
 const page=['register','forgot'].includes(saved)?saved:'login';
 
-try{
-history.replaceState({flinkoAuthPage:'login',flinkoBaseLogin:true},'',location.href);
-}catch(e){}
 displayAuthForm(page,true);
 restoreAuthDraft(page);
 if(page==='register'){
