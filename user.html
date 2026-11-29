@@ -1929,6 +1929,7 @@ let currentUser=null;
 let currentAppPage='homePage';
 let appSettings={dailyBonus:10,adReward:0,minWithdraw:0};
 let userData={balance:0};
+let hasHandledInitialAuthState=false;
 
 /* NAME VALIDATION */
 const NAME_ALLOWED_REGEX=/^[A-Za-z\u0981-\u0983\u0985-\u09B9\u09BC\u09BE-\u09CD\u09CE\u09D7\u09DC-\u09DF\u09E0-\u09E3\u09F0-\u09F1 ]+$/u;
@@ -2580,6 +2581,7 @@ const loading=document.getElementById('authLoading');
 const login=document.getElementById('loginScreen');
 const app=document.getElementById('appScreen');
 const nav=document.getElementById('bottomNav');
+const alreadyOnLogin=Boolean(login&&login.style.display==='flex'&&!currentUser);
 
 currentUser=null;
 document.body.classList.remove('in-dashboard');
@@ -2588,7 +2590,9 @@ if(app)app.style.display='none';
 if(nav)nav.style.display='none';
 if(login)login.style.display='flex';
 setAuthRefreshProtection(true);
+if(!alreadyOnLogin){
 restoreAuthPage();
+}
 }
 
 /* FIREBASE AUTH + RESTORE PAGE */
@@ -2601,16 +2605,19 @@ const nav=document.getElementById('bottomNav');
 
 try{
 if(!user){
+hasHandledInitialAuthState=true;
 showLoginScreenSafe();
 return;
 }
 
 const isAdmin = await checkAndBlockAdminLogin(user);
 if(isAdmin){
+hasHandledInitialAuthState=true;
 showLoginScreenSafe();
 return;
 }
 
+hasHandledInitialAuthState=true;
 setAuthRefreshProtection(false);
 try{sessionStorage.removeItem(AUTH_PAGE_KEY)}catch(e){}
 clearAllAuthInputs();
