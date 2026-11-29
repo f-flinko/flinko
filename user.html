@@ -636,6 +636,14 @@ transition:transform .2s ease,filter .2s ease;
 transform:scale(1.05);
 filter:drop-shadow(0 0 8px rgba(255,140,165,0.55)) drop-shadow(0 0 10px rgba(189,117,255,0.32));
 }
+.nav-btn[data-nav="upload"] b svg{
+width:25px;height:25px;
+transition:transform .2s ease,filter .2s ease;
+}
+.nav-btn[data-nav="upload"].active b svg{
+transform:scale(1.05);
+filter:drop-shadow(0 0 8px rgba(255,140,165,0.55)) drop-shadow(0 0 10px rgba(189,117,255,0.32));
+}
 .nav-btn:active{transform:scale(.94)}
 
 /* NORMAL APP TOAST */
@@ -658,6 +666,7 @@ max-width:90%;text-align:center;box-shadow:0 8px 30px #000a;
 .nav-btn{min-height:40px;height:40px}
 .nav-btn b svg{width:20px;height:20px}
 .nav-btn[data-nav="short"] b svg{width:23px;height:23px}
+.nav-btn[data-nav="upload"] b svg{width:23px;height:23px}
 .step-dot{width:36px;height:36px;font-size:15px}
 .step-grid-3{grid-template-columns:1fr 1.2fr 1.2fr;gap:6px}
 }
@@ -1131,7 +1140,23 @@ max-width:90%;text-align:center;box-shadow:0 8px 30px #000a;
 </b><span>Short</span>
 </button>
 <button class="nav-btn" data-nav="upload" onclick="openPage('uploadPage')" aria-label="Upload">
-<b><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v8M8 12h8"></path></svg></b><span>Upload</span>
+<b>
+<svg viewBox="0 0 28 28" width="26" height="26" fill="none" aria-hidden="true">
+<defs>
+<linearGradient id="uploadRingGrad" x1="4" y1="4" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+<stop offset="0%" stop-color="#ffd45a"/>
+<stop offset="52%" stop-color="#ff7b93"/>
+<stop offset="100%" stop-color="#bd75ff"/>
+</linearGradient>
+<linearGradient id="uploadPlusGrad" x1="10" y1="10" x2="18.5" y2="18.5" gradientUnits="userSpaceOnUse">
+<stop offset="0%" stop-color="#ffffff"/>
+<stop offset="100%" stop-color="#ffd45a"/>
+</linearGradient>
+</defs>
+<circle cx="14" cy="14" r="9.4" stroke="url(#uploadRingGrad)" stroke-width="2.15"/>
+<path d="M14 9.7V18.3M9.7 14H18.3" stroke="url(#uploadPlusGrad)" stroke-width="2.25" stroke-linecap="round"/>
+</svg>
+</b><span>Upload</span>
 </button>
 <button class="nav-btn" data-nav="friend" onclick="openPage('friendPage')" aria-label="Friend">
 <b><svg viewBox="0 0 24 24" width="29" height="27" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M20 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></b><span>Friend</span>
