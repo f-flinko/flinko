@@ -569,24 +569,6 @@ background:linear-gradient(165deg,rgba(155,32,55,0.45),rgba(38,38,42,0.7));
 color:#ffe9ed;border-radius:15px;margin-top:16px
 }
 
-/* WALLET */
-.wallet-summary{
-padding:20px;border:1px solid rgba(195,95,115,0.38);border-radius:22px;
-background:linear-gradient(165deg,rgba(155,32,55,0.34),rgba(34,34,38,0.62));
-backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-text-align:center;box-shadow:0 10px 25px #000c,inset 0 1px 0 rgba(255,255,255,0.14)
-}
-.wallet-summary small{color:#e8d4da}
-.wallet-summary h2{font:800 32px Poppins;color:#ffd45a;margin:7px 0}
-.wallet-menu{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.wallet-menu button{
-border:1px solid rgba(195,95,115,0.32);border-radius:17px;
-background:linear-gradient(165deg,rgba(145,30,52,0.28),rgba(34,34,38,0.58));
-backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-color:#f5eaed;padding:16px 8px;font-weight:700
-}
-.wallet-menu button b{display:block;font-size:25px;margin-bottom:5px}
-
 /* PROFILE */
 #profilePhoto{border:3px solid #ffd36a;box-shadow:0 0 0 5px #ffcf4b22,0 0 24px #ffbd4e55}
 
@@ -1015,10 +997,6 @@ max-width:90%;text-align:center;box-shadow:0 8px 30px #000a;
 
 <!-- HOME DASHBOARD -->
 <main id="homePage" class="page active">
-<span id="balance" style="display:none">0.00</span>
-<span id="todayEarn" style="display:none">0.00</span>
-<span id="taskCount" style="display:none">0</span>
-<div id="recentActivity" style="display:none"></div>
 </main>
 
 <!-- SHORT -->
@@ -1039,43 +1017,6 @@ max-width:90%;text-align:center;box-shadow:0 8px 30px #000a;
 <div class="card"><div class="empty">No friends list yet.</div></div>
 </main>
 
-<main id="tasksPage" class="page">
-<div class="topline"><button class="back" onclick="openPage('homePage')">←</button><h2>📋 Tasks</h2></div>
-<p class="page-desc">Tasks provided by the admin will appear here.</p>
-<div id="taskList" class="card"><div class="empty">Loading tasks...</div></div>
-</main>
-
-<main id="walletPage" class="page">
-<div class="topline"><button class="back" onclick="openPage('homePage')">←</button><h2>👛 My Wallet</h2></div>
-<div class="wallet-summary">
-<small>Your Total Wallet Balance</small>
-<h2>৳ <span id="walletBalance">0.00</span></h2>
-<span class="pill">Flinko Wallet</span>
-</div>
-<div class="wallet-menu">
-<button onclick="openPage('withdrawPage')"><b>💸</b>Withdraw</button>
-<button onclick="openPage('historyPage')"><b>📜</b>History</button>
-</div>
-<div class="card" style="margin-top:14px">
-<h3>Wallet Information</h3>
-<p class="page-desc">You can see your earnings and withdrawal records here.</p>
-<div class="row"><span class="muted">Available Balance</span><strong>৳ <span id="walletBalance2">0.00</span></strong></div>
-<button class="action" onclick="openPage('withdrawPage')">Withdraw Money ➜</button>
-<button class="action" style="background:linear-gradient(120deg,#b77aff,#7534c7);color:white;border-color:#e0baff" onclick="openPage('historyPage')">View Transaction History</button>
-</div>
-</main>
-
-<main id="referralPage" class="page">
-<div class="topline"><button class="back" onclick="openPage('homePage')">←</button><h2>👥 Referral</h2></div>
-<div class="card">
-<p class="page-desc">Invite your friends.</p>
-<label>Your Referral Code</label>
-<input class="field" id="refCode" readonly>
-<button class="action" onclick="copyReferral()">Copy Code</button>
-<div class="notice">Referral tracking will be added securely in a future update.</div>
-</div>
-</main>
-
 <main id="profilePage" class="page">
 <div class="topline"><button class="back" onclick="openPage('homePage')">←</button><h2>⚙️ Settings</h2></div>
 <div class="card">
@@ -1089,53 +1030,6 @@ max-width:90%;text-align:center;box-shadow:0 8px 30px #000a;
 <div class="list-item"><div class="row"><strong>App Version</strong><span class="muted">Flinko</span></div></div>
 <button class="logout" onclick="logout()">Log Out</button>
 </div>
-</main>
-
-<main id="bonusPage" class="page">
-<div class="topline"><button class="back" onclick="openPage('homePage')">←</button><h2>🎁 Daily Bonus</h2></div>
-<div class="card">
-<p class="page-desc">You can claim the bonus once every day.</p>
-<h2 style="font:700 34px Poppins;margin:12px 0;color:#ffd45a">৳ <span id="bonusAmount">10.00</span></h2>
-<span class="pill">Once per day</span>
-<button class="action" id="claimBonusBtn" onclick="claimBonus()">Claim Today’s Bonus</button>
-<p class="notice">The bonus will be added directly to your wallet after claiming.</p>
-</div>
-</main>
-
-<main id="adsPage" class="page">
-<div class="topline"><button class="back" onclick="openPage('homePage')">←</button><h2>▶️ Watch Ads</h2></div>
-<div class="card">
-<h3>Earn by watching ads</h3>
-<p class="page-desc">Ads and rewards will be available here after an ad network is connected.</p>
-<div class="row"><span class="muted">Reward per advertisement</span><strong>৳ <span id="adReward">0.00</span></strong></div>
-<button class="action" disabled>Advertisements are not active yet</button>
-</div>
-</main>
-
-<main id="withdrawPage" class="page">
-<div class="topline"><button class="back" onclick="openPage('walletPage')">←</button><h2>💸 Withdraw</h2></div>
-<div class="card">
-<p class="page-desc">Submit a withdrawal request. The admin will verify and process it.</p>
-<label for="payMethodPickerBtn">Payment Method</label>
-<select class="field native-select-hidden" id="payMethod" tabindex="-1">
-<option value="bKash">bKash</option><option value="Nagad">Nagad</option><option value="Rocket">Rocket</option>
-</select>
-<button type="button" class="custom-picker-btn" id="payMethodPickerBtn" aria-haspopup="listbox" onclick="openCustomPicker('payMethod')">
-<span>bKash</span>
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
-</button>
-<label>Account Number</label>
-<input class="field" id="payNumber" inputmode="numeric" placeholder="01XXXXXXXXX" maxlength="11">
-<label>Amount</label>
-<input class="field" id="withdrawAmount" type="number" min="1" step="1" placeholder="Amount">
-<button class="action" onclick="submitWithdraw()">Submit Withdrawal Request</button>
-<p class="notice">Your withdrawal request will remain pending until verified by the admin.</p>
-</div>
-</main>
-
-<main id="historyPage" class="page">
-<div class="topline"><button class="back" onclick="openPage('walletPage')">←</button><h2>📜 History</h2></div>
-<div class="card" id="historyList"><div class="empty">Loading history...</div></div>
 </main>
 </div>
 
@@ -1331,13 +1225,12 @@ updateDobDayOptions(false);
 }catch(e){console.error('DOB populate error:',e)}
 })();
 
-/* CUSTOM APP-MATCHED PICKER FOR ALL SELECT ELEMENTS (DAY, MONTH, YEAR, GENDER, PAYMENT METHOD) */
+/* CUSTOM APP-MATCHED PICKER FOR SELECT ELEMENTS (DAY, MONTH, YEAR, GENDER) */
 const PICKER_CONFIG={
 dobDay:{titleBn:'দিন নির্বাচন করুন',titleEn:'Select Day'},
 dobMonth:{titleBn:'মাস নির্বাচন করুন',titleEn:'Select Month'},
 dobYear:{titleBn:'বছর নির্বাচন করুন',titleEn:'Select Year'},
-registerGender:{titleBn:'লিঙ্গ নির্বাচন করুন',titleEn:'Select Gender'},
-payMethod:{titleBn:'পেমেন্ট মাধ্যম নির্বাচন করুন',titleEn:'Select Payment Method'}
+registerGender:{titleBn:'লিঙ্গ নির্বাচন করুন',titleEn:'Select Gender'}
 };
 const pickerTriggers=new Map();
 let activePickerSelectId=null;
@@ -1768,37 +1661,6 @@ const translations={
 'চালিয়ে যান':'Continue',
 'আপনার ইমেইল ঠিকানা লিখুন':'Enter your Email Address',
 'আপনার Email Address':'Your Email Address',
-'আপনার Wallet Balance':'Your Total Wallet Balance',
-'আপনার মোট Wallet Balance':'Your Total Wallet Balance',
-'আজকের আয়':"Today's Earnings",
-'সম্পন্ন কাজ':'Completed Tasks',
-'আজকের বোনাস ক্লেইম':'Claim Today’s Bonus',
-'প্রতিদিন একবার বোনাস ক্লেইম করতে পারবেন।':'You can claim the bonus once every day.',
-'প্রতিদিন ১ বার':'Once per day',
-'Claim করলেই বোনাস সরাসরি Wallet Balance-এ যোগ হবে.':'The bonus will be added directly to your wallet after claiming.',
-'বিজ্ঞাপন দেখে আয়':'Earn by watching ads',
-'অ্যাড নেটওয়ার্ক যুক্ত হলে এখানে বিজ্ঞাপন দেখা ও রিওয়ার্ড পাওয়া যাবে।':'Ads and rewards will be available here after an ad network is connected.',
-'প্রতি বিজ্ঞাপনের রিওয়ার্ড':'Reward per advertisement',
-'বিজ্ঞাপন এখনো চালু হয়নি':'Advertisements are not active yet',
-'বন্ধুদের আমন্ত্রণ জানান।':'Invite your friends.',
-'আপনার Referral Code':'Your Referral Code',
-'কোড কপি করুন':'Copy Code',
-'Referral tracking পরবর্তী ধাপে নিরাপদভাবে যুক্ত হবে।':'Referral tracking will be added securely in a future update.',
-'উত্তোলনের আবেদন জমা দিন। Admin যাচাই করে প্রসেস করবেন।':'Submit a withdrawal request. The admin will verify and process it.',
-'পেমেন্ট মাধ্যম':'Payment Method',
-'অ্যাকাউন্ট নম্বর':'Account Number',
-'টাকার পরিমাণ':'Amount',
-'উত্তোলনের আবেদন জমা দিন':'Submit Withdrawal Request',
-'উত্তোলনের আবেদন':'Submit Withdrawal Request',
-'Admin যাচাই না করা পর্যন্ত উত্তোলনের আবেদন Pending থাকবে।':'Your withdrawal request will remain pending until verified by the admin.',
-'হিসাব লোড হচ্ছে...':'Loading history...',
-'এখনো কোনো হিসাব নেই।':'No transactions yet.',
-'এখনো কোনো কাজ যোগ করা হয়নি।':'No tasks have been added yet.',
-'কাজ লোড হচ্ছে...':'Loading tasks...',
-'Admin-এর দেওয়া কাজগুলো এখানে দেখা যাবে।':'Tasks provided by the admin will appear here.',
-'আপনার আয় এবং উত্তোলনের হিসাব এখানে দেখতে পারবেন।':'You can see your earnings and withdrawal records here.',
-'বন্ধুদের আমন্ত্রণ জানান এবং আপনার আয় বাড়ান!':'Invite friends and increase your earnings!',
-'সাম্প্রতিক হিসাব দেখতে History খুলুন।':'Open History to see recent activity.',
 
 /* WIZARD LABELS & HEADINGS */
 'ধাপ ১: ব্যক্তিগত তথ্য':'Step 1: Personal Information',
@@ -1891,44 +1753,9 @@ const translations={
 'রিসেট লিংক পাঠানো হয়েছে। ইমেইল ইনবক্স দেখুন।':'Reset link sent. Check your Email inbox.',
 'এই ইমেইল দিয়ে কোনো অ্যাকাউন্ট পাওয়া যায়নি। প্রথমে অ্যাকাউন্ট তৈরি করুন।':'No account was found with this email. Please create an account first.',
 'ডেটাবেস সংযোগে সমস্যা হয়েছে':'Database connection problem',
-'বোনাস যোগ হয়নি। Firestore Rules পরীক্ষা করুন':'Bonus not added. Check Firestore Rules.',
-'অনুগ্রহ করে সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন।':'Enter a valid 11-digit mobile number.',
-'অনুগ্রহ করে সঠিক টাকার পরিমাণ দিন।':'Enter a valid amount.',
-'আপনার পর্যাপ্ত ব্যালেন্স নেই।':'Insufficient balance.',
-'উত্তোলনের আবেদন জমা হয়েছে':'Withdrawal request submitted.',
-'আবেদন জমা হয়নি: Firestore Rules পরীক্ষা করুন':'Request failed. Check Firestore Rules.',
-'Referral code কপি হয়েছে':'Referral code copied.',
-'Task submission জমা হয়েছে':'Task submission submitted.',
-'জমা হয়নি: Firestore Rules পরীক্ষা করুন':'Submission failed. Check Firestore Rules.',
-'History দেখতে Firestore Rules আপডেট করতে হবে।':'Update Firestore Rules to view history.',
-'Tasks লোড করা যায়নি। Firestore Rules / Admin setup বাকি।':'Could not load tasks. Check Firestore Rules / Admin setup.',
-'ন্যূনতম উত্তোলন ৳':'Minimum withdrawal ৳',
 'অ্যাকাউন্ট তৈরি করা যায়নি। আবার চেষ্টা করুন।':'Could not create account. Try again.',
 'Login করা যায়নি। আবার চেষ্টা করুন।':'Login failed. Please try again.',
 'রিসেট লিংক পাঠানো যায়নি। আবার চেষ্টা করুন।':'Could not send reset link. Try again.',
-'আজকের বোনাস ইতিমধ্যে নেওয়া হয়েছে':'Today’s bonus has already been claimed',
-'Admin-এর Bonus Settings পড়া যায়নি':'Could not load admin bonus settings',
-'Quick Access':'Quick Access',
-'Daily Bonus':'Daily Bonus',
-'Daily Reward':'Daily Reward',
-'Watch Ads':'Watch Ads',
-'Watch & Earn':'Watch & Earn',
-'Tasks':'Tasks',
-'Complete Tasks':'Complete Tasks',
-'Referral':'Referral',
-'Invite Friends':'Invite Friends',
-'Withdraw':'Withdraw',
-'Cash Out':'Cash Out',
-'History':'History',
-'Transaction':'Transaction',
-'Refer Your Friends':'Refer Your Friends',
-'Recent Activity':'Recent Activity',
-'View All ➜':'View All ➜',
-'My Wallet':'My Wallet',
-'Wallet Information':'Wallet Information',
-'Available Balance':'Available Balance',
-'Withdraw Money ➜':'Withdraw Money ➜',
-'View Transaction History':'View Transaction History',
 'Settings':'Settings',
 'User ID':'User ID',
 'Account':'Account',
@@ -1948,20 +1775,10 @@ const translations={
 'Short':'Short',
 'Upload':'Upload',
 'Friend':'Friend',
-'Wallet':'Wallet',
-'Refer':'Refer',
 'Me':'Me',
-'Play • Earn • Withdraw':'Play • Earn • Withdraw',
 'আপনার অ্যাকাউন্ট লোড হচ্ছে...':'Loading your account...',
 'পাসওয়ার্ড লুকান':'Hide password',
 'পাসওয়ার্ড দেখুন':'Show password',
-'আবেদন':'Apply',
-'রিওয়ার্ড: ৳':'Reward: ৳',
-'daily_bonus':'Daily Bonus',
-'approved':'Approved',
-'pending':'Pending',
-'Task':'Task',
-'transaction':'Transaction',
 'রিফ্রেশ সম্পন্ন হয়েছে':'Refreshed'
 };
 
@@ -2077,8 +1894,7 @@ console.error('Firebase init error:',e);
 
 let currentUser=null;
 let currentAppPage='homePage';
-let appSettings={dailyBonus:10,adReward:0,minWithdraw:0};
-let userData={balance:0};
+let userData={};
 let hasHandledInitialAuthState=false;
 
 /* NAME VALIDATION */
@@ -2118,14 +1934,6 @@ text.includes('Refreshed')
 )return 'success';
 
 if(
-text.includes('ইতোমধ্যে নেওয়া হয়েছে')||text.includes('ন্যূনতম উত্তোলন')||
-text.includes('পর্যাপ্ত ব্যালেন্স নেই')||text.includes('সঠিক ১১ সংখ্যার')||
-text.includes('সঠিক টাকার পরিমাণ')||text.includes('already been claimed')||
-text.includes('Minimum withdrawal')||text.includes('Insufficient balance')||
-text.includes('valid 11-digit')||text.includes('valid amount')
-)return 'warning';
-
-if(
 text.includes('ভুল')||text.includes('সঠিক নয়')||
 text.includes('সমস্যা')||text.includes('হয়নি')||
 text.includes('যায়নি')||text.includes('পাওয়া যায়নি')||
@@ -2149,11 +1957,6 @@ t.textContent=currentLanguage==='en'?translateText(message):restoreBangla(messag
 t.style.display='block';
 clearTimeout(window.toastTimer);
 window.toastTimer=setTimeout(()=>t.style.display='none',3000);
-}
-
-function todayKey(){
-const d=new Date();
-return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 }
 
 /* PASSWORD SHOW / HIDE */
@@ -2624,7 +2427,6 @@ dob:dob,
 gender:gender,
 email:email,
 photoURL:'',
-balance:0,
 createdAt:firebase.firestore.FieldValue.serverTimestamp()
 },{merge:true});
 
@@ -2707,9 +2509,6 @@ let navName='home';
 if(id==='shortPage')navName='short';
 else if(id==='uploadPage')navName='upload';
 else if(id==='friendPage')navName='friend';
-else if(id==='tasksPage')navName='tasks';
-else if(id==='walletPage'||id==='withdrawPage'||id==='historyPage')navName='wallet';
-else if(id==='referralPage')navName='refer';
 else if(id==='profilePage')navName='me';
 
 const nav=document.querySelector('.nav-btn[data-nav="'+navName+'"]');
@@ -2719,14 +2518,6 @@ if(savePage&&currentUser){
 try{sessionStorage.setItem('flinko_page_'+currentUser.uid,id)}catch(e){}
 }
 window.scrollTo(0,0);
-if(id==='historyPage')loadHistory();
-if(id==='tasksPage')loadTasks();
-
-if(id==='walletPage'){
-const amount=Number(userData.balance||0).toFixed(2);
-document.getElementById('walletBalance').textContent=amount;
-document.getElementById('walletBalance2').textContent=amount;
-}
 }
 
 function showLoginScreenSafe(){
@@ -2790,20 +2581,18 @@ const snap=await withTimeout(ref.get(),4500);
 if(!snap.exists){
 await withTimeout(ref.set({
 name:user.displayName||user.email?.split('@')[0]||'User',
-email:user.email,photoURL:'',balance:0,
+email:user.email,photoURL:'',
 createdAt:firebase.firestore.FieldValue.serverTimestamp()
 }),4500);
 }
 
 const fresh=await withTimeout(ref.get(),4500);
-userData=fresh.data()||{balance:0};
+userData=fresh.data()||{};
 }catch(dbErr){
 dbOk=false;
 console.error('User doc error:',dbErr);
-userData=userData||{balance:0};
+userData=userData||{};
 }
-
-renderUserData();
 
 const finalName=userData.name||user.displayName||user.email?.split('@')[0]||'User';
 
@@ -2812,13 +2601,10 @@ document.getElementById('profileName').textContent=finalName;
 document.getElementById('profileEmail').textContent=user.email||'';
 document.getElementById('profileUid').textContent=user.uid;
 document.getElementById('accountType').textContent='Email & Password';
-document.getElementById('refCode').value=user.uid.slice(0,8).toUpperCase();
-
-await Promise.all([loadSettings(),loadTodayStats()]);
 
 let savedPage='homePage';
 try{savedPage=sessionStorage.getItem('flinko_page_'+user.uid)||'homePage'}catch(e){}
-const allowedPages=['homePage','shortPage','uploadPage','friendPage','tasksPage','walletPage','referralPage','profilePage','bonusPage','adsPage','withdrawPage','historyPage'];
+const allowedPages=['homePage','shortPage','uploadPage','friendPage','profilePage'];
 const restorePage=allowedPages.includes(savedPage)?savedPage:'homePage';
 
 document.body.classList.add('in-dashboard');
@@ -2866,49 +2652,6 @@ displayAuthForm('login',true);
 }
 }
 
-function renderUserData(){
-const amount=Number(userData.balance||0).toFixed(2);
-document.getElementById('balance').textContent=amount;
-document.getElementById('walletBalance').textContent=amount;
-document.getElementById('walletBalance2').textContent=amount;
-}
-
-async function loadSettings(){
-if(!db)return;
-try{
-const s=await withTimeout(db.collection('appConfig').doc('public').get(),4000);
-if(s.exists)appSettings={...appSettings,...s.data()};
-}catch(e){
-console.error('Settings read error',e);
-}
-document.getElementById('bonusAmount').textContent=Number(appSettings.dailyBonus??10).toFixed(2);
-document.getElementById('adReward').textContent=Number(appSettings.adReward??0).toFixed(2);
-}
-
-async function loadTodayStats(){
-if(!db||!currentUser)return;
-try{
-const start=new Date();
-start.setHours(0,0,0,0);
-const q=await withTimeout(
-db.collection('users').doc(currentUser.uid).collection('transactions')
-.where('createdAt','>=',firebase.firestore.Timestamp.fromDate(start)).get(),
-4000
-);
-
-let total=0,count=0;
-q.forEach(d=>{
-const x=d.data();
-if(x.status==='approved'&&Number(x.amount)>0){
-total+=Number(x.amount);
-if(x.type==='task')count++;
-}
-});
-document.getElementById('todayEarn').textContent=total.toFixed(2);
-document.getElementById('taskCount').textContent=count;
-}catch(e){console.log('Stats:',e.message)}
-}
-
 /* REFRESH CURRENT APP DATA */
 async function refreshCurrentPageData(){
 if(!currentUser||!db)return;
@@ -2916,14 +2659,10 @@ try{
 const fresh=await withTimeout(db.collection('users').doc(currentUser.uid).get(),4500);
 if(fresh.exists){
 userData=fresh.data()||userData;
-renderUserData();
+const finalName=userData.name||currentUser.displayName||currentUser.email?.split('@')[0]||'User';
+document.getElementById('profilePhoto').src=userData.photoURL||'https://via.placeholder.com/100';
+document.getElementById('profileName').textContent=finalName;
 }
-await Promise.all([
-loadSettings(),
-loadTodayStats(),
-currentAppPage==='tasksPage'?loadTasks():Promise.resolve(),
-currentAppPage==='historyPage'?loadHistory():Promise.resolve()
-]);
 toast('রিফ্রেশ সম্পন্ন হয়েছে','success');
 }catch(e){
 console.error('Refresh error:',e);
@@ -3043,272 +2782,6 @@ circle.style.strokeDashoffset=String(maxCircumference);
 pullDistance=0;
 });
 })();
-
-/* DAILY BONUS */
-async function claimBonus(){
-if(!currentUser||!db)return;
-const btn=document.getElementById('claimBonusBtn');
-btn.disabled=true;
-
-try{
-const uid=currentUser.uid;
-const today=todayKey();
-const amount=Number(appSettings.dailyBonus);
-if(!Number.isFinite(amount)||amount<=0)throw new Error('Admin-এর Bonus amount সঠিক নয়');
-
-const userRef=db.collection('users').doc(uid);
-const claimRef=db.collection('bonusClaims').doc(uid+''+today);
-const historyRef=userRef.collection('transactions').doc('bonus'+today);
-
-await db.runTransaction(async transaction=>{
-const [userSnap,claimSnap,configSnap]=await Promise.all([
-transaction.get(userRef),
-transaction.get(claimRef),
-transaction.get(db.collection('appConfig').doc('public'))
-]);
-
-if(!userSnap.exists)throw new Error('User account পাওয়া যায়নি');
-if(claimSnap.exists)throw new Error('আজকের বোনাস ইতিমধ্যে নেওয়া হয়েছে');
-if(!configSnap.exists)throw new Error('Admin Bonus Settings পাওয়া যায়নি');
-
-const liveAmount=Number(configSnap.data().dailyBonus);
-if(!Number.isFinite(liveAmount)||liveAmount<=0)throw new Error('Admin Bonus amount সঠিক নয়');
-
-const oldBalance=Number(userSnap.data().balance||0);
-
-transaction.create(claimRef,{
-uid:uid,email:currentUser.email||'',name:currentUser.displayName||userData.name||'User',
-amount:liveAmount,date:today,status:'approved',
-createdAt:firebase.firestore.FieldValue.serverTimestamp()
-});
-
-transaction.update(userRef,{
-balance:oldBalance+liveAmount,
-totalEarned:firebase.firestore.FieldValue.increment(liveAmount),
-lastBonusDate:today,lastBonusClaimId:uid+'_'+today
-});
-
-transaction.set(historyRef,{
-type:'daily_bonus',amount:liveAmount,status:'approved',date:today,
-createdAt:firebase.firestore.FieldValue.serverTimestamp()
-});
-});
-
-const updated=await userRef.get();
-userData=updated.data()||userData;
-renderUserData();
-await loadTodayStats();
-
-toast(currentLanguage==='en'
-?'Congratulations! ৳'+amount.toFixed(2)+' added to your wallet.'
-:'অভিনন্দন! ৳'+amount.toFixed(2)+' আপনার Wallet-এ যোগ হয়েছে।','success');
-
-}catch(e){
-console.error('Daily bonus claim:',e);
-if(e.message&&e.message.toLowerCase().includes('already')){
-toast('আজকের বোনাস ইতিমধ্যে নেওয়া হয়েছে','warning');
-}else{
-toast(e.message||'বোনাস যোগ হয়নি। Firestore Rules পরীক্ষা করুন','error');
-}
-}finally{btn.disabled=false}
-}
-
-/* WITHDRAW */
-async function submitWithdraw(){
-if(!currentUser||!db)return;
-const method=document.getElementById('payMethod').value;
-const number=document.getElementById('payNumber').value.trim();
-const amount=Number(document.getElementById('withdrawAmount').value);
-
-if(!/^01[0-9]{9}$/.test(number)){
-toast('অনুগ্রহ করে সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন।','warning');
-return;
-}
-if(!Number.isFinite(amount)||amount<=0){
-toast('অনুগ্রহ করে সঠিক টাকার পরিমাণ দিন।','warning');
-return;
-}
-if(amount<Number(appSettings.minWithdraw||0)){
-toast('ন্যূনতম উত্তোলন ৳'+appSettings.minWithdraw,'warning');
-return;
-}
-if(amount>Number(userData.balance||0)){
-toast('আপনার পর্যাপ্ত ব্যালেন্স নেই।','warning');
-return;
-}
-
-try{
-await db.collection('withdrawRequests').add({
-uid:currentUser.uid,email:currentUser.email,method,number,amount,
-status:'pending',createdAt:firebase.firestore.FieldValue.serverTimestamp()
-});
-toast('উত্তোলনের আবেদন জমা হয়েছে','success');
-document.getElementById('payNumber').value='';
-document.getElementById('withdrawAmount').value='';
-}catch(e){
-console.error(e);
-toast('আবেদন জমা হয়নি: Firestore Rules পরীক্ষা করুন','error');
-}
-}
-
-/* REFERRAL */
-async function copyReferral(){
-const code=document.getElementById('refCode').value;
-try{
-await navigator.clipboard.writeText(code);
-toast('Referral code কপি হয়েছে','success');
-}catch(e){
-document.getElementById('refCode').select();
-document.execCommand('copy');
-toast('Referral code কপি হয়েছে','success');
-}
-}
-
-/* TASKS */
-async function loadTasks(){
-const box=document.getElementById('taskList');
-box.innerHTML='<div class="empty">Loading tasks...</div>';
-if(!db){
-box.innerHTML='<div class="empty">Could not load tasks. Check Firestore Rules / Admin setup.</div>';
-applyLanguage();
-return;
-}
-
-try{
-const s=await db.collection('tasks').where('active','==',true).get();
-if(s.empty){
-box.innerHTML='<div class="empty">No tasks have been added yet.</div>';
-applyLanguage();
-return;
-}
-
-box.innerHTML='';
-s.forEach(doc=>{
-const d=doc.data();
-const item=document.createElement('div');
-item.className='list-item';
-
-const title=document.createElement('strong');
-title.textContent=d.title||'Task';
-
-const desc=document.createElement('p');
-desc.className='muted';
-desc.textContent=d.description||'';
-
-const meta=document.createElement('div');
-meta.className='row';
-meta.style.marginTop='8px';
-
-const reward=document.createElement('span');
-reward.textContent='Reward: ৳'+Number(d.reward||0).toFixed(2);
-
-const btn=document.createElement('button');
-btn.className='back';
-btn.textContent='Apply';
-btn.onclick=()=>submitTask(doc.id,d);
-
-meta.append(reward,btn);
-item.append(title,desc,meta);
-box.append(item);
-});
-applyLanguage();
-}catch(e){
-box.innerHTML='<div class="empty">Could not load tasks. Check Firestore Rules / Admin setup.</div>';
-applyLanguage();
-}
-}
-
-/* TASK SUBMISSION */
-async function submitTask(taskId,task){
-if(!currentUser||!db)return;
-try{
-await db.collection('taskSubmissions').add({
-uid:currentUser.uid,email:currentUser.email,taskId,
-title:task.title||'Task',reward:Number(task.reward||0),
-status:'pending',createdAt:firebase.firestore.FieldValue.serverTimestamp()
-});
-toast('Task submission submitted.','success');
-}catch(e){
-console.error(e);
-toast('Submission failed. Check Firestore Rules','error');
-}
-}
-
-/* HISTORY */
-async function loadHistory(){
-const box=document.getElementById('historyList');
-box.innerHTML='<div class="empty">Loading history...</div>';
-if(!currentUser||!db){
-box.innerHTML='<div class="empty">Update Firestore Rules to view history.</div>';
-applyLanguage();
-return;
-}
-
-try{
-const [tx,claims,withdrawals]=await Promise.all([
-db.collection('users').doc(currentUser.uid).collection('transactions').limit(30).get(),
-db.collection('bonusClaims').where('uid','==',currentUser.uid).limit(20).get(),
-db.collection('withdrawRequests').where('uid','==',currentUser.uid).limit(20).get()
-]);
-
-const rows=[];
-const transactionIds=new Set();
-
-tx.forEach(d=>{
-const data=d.data();
-rows.push({...data,kind:data.type||'transaction'});
-if(data.type==='daily_bonus')transactionIds.add(d.id);
-});
-
-claims.forEach(d=>{
-const data=d.data();
-const date=data.date||'';
-const bonusId='bonus'+date;
-if(!transactionIds.has(bonusId))rows.push({...data,kind:'Daily Bonus'});
-});
-
-withdrawals.forEach(d=>rows.push({...d.data(),kind:'Withdraw'}));
-
-rows.sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));
-
-if(!rows.length){
-box.innerHTML='<div class="empty">No transactions yet.</div>';
-applyLanguage();
-return;
-}
-
-box.innerHTML='';
-rows.slice(0,40).forEach(r=>{
-const el=document.createElement('div');
-el.className='list-item';
-
-const top=document.createElement('div');
-top.className='row';
-
-const name=document.createElement('strong');
-name.textContent=r.kind;
-
-const status=document.createElement('span');
-status.className='pill';
-status.textContent=r.status||'approved';
-
-top.append(name,status);
-
-const detail=document.createElement('p');
-detail.className='muted';
-detail.style.marginTop='5px';
-detail.textContent='৳'+Number(r.amount||r.reward||0).toFixed(2);
-
-el.append(top,detail);
-box.append(el);
-});
-applyLanguage();
-}catch(e){
-console.error(e);
-box.innerHTML='<div class="empty">Update Firestore Rules to view history.</div>';
-applyLanguage();
-}
-}
 
 /* LOGOUT */
 async function logout(){
