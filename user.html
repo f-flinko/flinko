@@ -1488,7 +1488,13 @@ const saved=drafts[page]||{};
 (AUTH_PAGE_INPUTS[page]||[]).forEach(id=>{
 const input=document.getElementById(id);
 if(input&&typeof saved[id]==='string'){
-input.value=(id==='registerFirstName'||id==='registerLastName')?filterNameCharacters(saved[id]):saved[id];
+if(id==='registerFirstName'||id==='registerLastName'){
+input.value=filterNameCharacters(saved[id]);
+}else if(isEmailInputId(id)){
+input.value=filterEmailCharacters(saved[id]);
+}else{
+input.value=saved[id];
+}
 }
 });
 if(page==='register'){
@@ -1541,6 +1547,32 @@ function clearAllAuthInputs(){
 Object.keys(AUTH_PAGE_INPUTS).forEach(clearAuthFormInputs);
 }
 
+/* EMAIL CHARACTER FILTER (ENGLISH LETTERS, 0-9, DOT & @ ONLY) */
+const EMAIL_INPUT_IDS=new Set(['loginEmail','registerEmail','forgotEmail']);
+const EMAIL_FILTER_REGEX=/[^A-Za-z0-9.@]/g;
+
+function isEmailInputId(id){
+return EMAIL_INPUT_IDS.has(id);
+}
+
+function filterEmailCharacters(value){
+return String(value||'').replace(EMAIL_FILTER_REGEX,'');
+}
+
+function sanitizeInputWithCursor(input,filterFn){
+if(!input)return;
+const raw=input.value;
+const filtered=filterFn(raw);
+if(raw===filtered)return;
+
+const selStart=typeof input.selectionStart==='number'?input.selectionStart:raw.length;
+const removedBeforeCursor=filterFn(raw.slice(0,selStart)).length;
+input.value=filtered;
+try{
+input.setSelectionRange(removedBeforeCursor,removedBeforeCursor);
+}catch(e){}
+}
+
 Object.keys(AUTH_PAGE_INPUTS).forEach(page=>{
 AUTH_PAGE_INPUTS[page].forEach(id=>{
 if(id==='registerDob')return;
@@ -1548,12 +1580,18 @@ const input=document.getElementById(id);
 if(input){
 input.addEventListener('input',()=>{
 if(id==='registerFirstName'||id==='registerLastName'){
-const filtered=filterNameCharacters(input.value);
-if(input.value!==filtered)input.value=filtered;
+sanitizeInputWithCursor(input,filterNameCharacters);
+}else if(isEmailInputId(id)){
+sanitizeInputWithCursor(input,filterEmailCharacters);
 }
 saveAuthDraft(page);
 });
-input.addEventListener('change',()=>saveAuthDraft(page));
+input.addEventListener('change',()=>{
+if(isEmailInputId(id)){
+sanitizeInputWithCursor(input,filterEmailCharacters);
+}
+saveAuthDraft(page);
+});
 }
 });
 });
@@ -2033,7 +2071,7 @@ const gender=document.getElementById('registerGender').value.trim();
 return Boolean(dob && gender);
 }
 if(step===3){
-const email=document.getElementById('registerEmail').value.trim().toLowerCase();
+const email=filterEmailCharacters(document.getElementById('registerEmail').value).trim().toLowerCase();
 return Boolean(email && validEmail(email) && email.endsWith('@gmail.com') && email!==ADMIN_EMAIL);
 }
 if(step===4){
@@ -2081,7 +2119,7 @@ const fn=document.getElementById('registerFirstName').value.trim().normalize('NF
 const ln=document.getElementById('registerLastName').value.trim().normalize('NFC');
 const dob=document.getElementById('registerDob').value.trim();
 const gender=document.getElementById('registerGender').value.trim();
-const email=document.getElementById('registerEmail').value.trim().toLowerCase();
+const email=filterEmailCharacters(document.getElementById('registerEmail').value).trim().toLowerCase();
 const pw=document.getElementById('registerPassword').value;
 
 document.getElementById('revValName').textContent=(fn+' '+ln).trim()||'-';
@@ -2135,7 +2173,9 @@ return true;
 }
 
 if(step===3){
-const email=document.getElementById('registerEmail').value.trim().toLowerCase();
+const emailInput=document.getElementById('registerEmail');
+sanitizeInputWithCursor(emailInput,filterEmailCharacters);
+const email=emailInput.value.trim().toLowerCase();
 if(!email){authStatus('অনুগ্রহ করে আপনার ইমেইল ঠিকানা লিখুন।','error');return false;}
 if(!validEmail(email)||!email.endsWith('@gmail.com')){
 authStatus('সঠিক ইমেইল ঠিকানা লিখুন। ইমেইল অবশ্যই @gmail.com দিয়ে শেষ হতে হবে।','error');
@@ -2358,7 +2398,9 @@ return false;
 
 /* EMAIL LOGIN */
 async function emailLogin(){
-const email=document.getElementById('loginEmail').value.trim().toLowerCase();
+const emailInput=document.getElementById('loginEmail');
+sanitizeInputWithCursor(emailInput,filterEmailCharacters);
+const email=emailInput.value.trim().toLowerCase();
 const password=document.getElementById('loginPassword').value;
 const btn=document.querySelector('#loginForm .auth-main-btn');
 
@@ -2417,7 +2459,9 @@ const lastName=document.getElementById('registerLastName').value.trim().normaliz
 const name=(firstName+' '+lastName).trim();
 const dob=document.getElementById('registerDob').value.trim();
 const gender=document.getElementById('registerGender').value.trim();
-const email=document.getElementById('registerEmail').value.trim().toLowerCase();
+const emailInput=document.getElementById('registerEmail');
+sanitizeInputWithCursor(emailInput,filterEmailCharacters);
+const email=emailInput.value.trim().toLowerCase();
 const password=document.getElementById('registerPassword').value;
 const btn=document.getElementById('createAccountSubmitBtn');
 
@@ -2461,7 +2505,9 @@ authStatus(msg,'error');
 
 /* FORGOT PASSWORD */
 async function resetPassword(){
-const email=document.getElementById('forgotEmail').value.trim().toLowerCase();
+const emailInput=document.getElementById('forgotEmail');
+sanitizeInputWithCursor(emailInput,filterEmailCharacters);
+const email=emailInput.value.trim().toLowerCase();
 const btn=document.querySelector('#forgotForm .auth-main-btn');
 
 if(!email){
