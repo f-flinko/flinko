@@ -628,6 +628,14 @@ box-shadow:inset 0 1px 0 rgba(255,205,216,0.32),0 3px 10px rgba(0,0,0,0.42);
 .nav-btn.active b{
 color:#ffffff;filter:drop-shadow(0 0 6px rgba(255,255,255,0.35))
 }
+.nav-btn[data-nav="home"] b svg{
+width:26px;height:26px;
+transition:transform .2s ease,filter .2s ease;
+}
+.nav-btn[data-nav="home"].active b svg{
+transform:scale(1.05);
+filter:drop-shadow(0 0 8px rgba(255,140,165,0.55)) drop-shadow(0 0 10px rgba(189,117,255,0.32));
+}
 .nav-btn[data-nav="short"] b svg{
 width:25px;height:25px;
 transition:transform .2s ease,filter .2s ease;
@@ -673,6 +681,7 @@ max-width:90%;text-align:center;box-shadow:0 8px 30px #000a;
 .bottom-nav{width:calc(100% - 26px);height:50px;min-height:50px;padding:3px 6px}
 .nav-btn{min-height:40px;height:40px}
 .nav-btn b svg{width:20px;height:20px}
+.nav-btn[data-nav="home"] b svg{width:24px;height:24px}
 .nav-btn[data-nav="short"] b svg{width:23px;height:23px}
 .nav-btn[data-nav="upload"] b svg{width:23px;height:23px}
 .nav-btn[data-nav="friend"] b svg{width:25px;height:23px}
@@ -1123,7 +1132,29 @@ max-width:90%;text-align:center;box-shadow:0 8px 30px #000a;
 
 <nav class="bottom-nav" id="bottomNav" style="display:none">
 <button class="nav-btn active" data-nav="home" onclick="openPage('homePage')" aria-label="Home">
-<b><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7"></path><path d="M5 9v12h14V9"></path><path d="M9 21v-7h6v7"></path></svg></b><span>Home</span>
+<b>
+<svg viewBox="0 0 28 28" width="26" height="26" fill="none" aria-hidden="true">
+<defs>
+<linearGradient id="homeOrbitGrad" x1="3" y1="4" x2="25" y2="25" gradientUnits="userSpaceOnUse">
+<stop offset="0%" stop-color="#ffd45a"/>
+<stop offset="52%" stop-color="#ff7b93"/>
+<stop offset="100%" stop-color="#bd75ff"/>
+</linearGradient>
+<linearGradient id="homeWindowGrad" x1="10.5" y1="12.5" x2="17.5" y2="18.5" gradientUnits="userSpaceOnUse">
+<stop offset="0%" stop-color="#ffffff"/>
+<stop offset="100%" stop-color="#ffd45a"/>
+</linearGradient>
+</defs>
+<path d="M5.6 12.2L14 5.2L22.4 12.2" stroke="url(#homeOrbitGrad)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.6 11.2V19.6C7.6 20.4 8.2 21 9 21H19C19.8 21 20.4 20.4 20.4 19.6V11.2" stroke="url(#homeOrbitGrad)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.6 8.2V6.3H19.6V9.9" stroke="url(#homeOrbitGrad)" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="11.1" y="13.2" width="2.3" height="2.3" rx="0.5" fill="url(#homeWindowGrad)"/>
+<rect x="14.6" y="13.2" width="2.3" height="2.3" rx="0.5" fill="url(#homeWindowGrad)"/>
+<rect x="11.1" y="16.4" width="2.3" height="2.3" rx="0.5" fill="url(#homeWindowGrad)"/>
+<rect x="14.6" y="16.4" width="2.3" height="2.3" rx="0.5" fill="url(#homeWindowGrad)"/>
+<path d="M23.6 11.4C24.8 13.4 22.4 16.9 16.6 19.5C10.4 22.3 4.2 22.5 3.1 20.3C2.4 19 3.6 17.2 6 15.6" stroke="url(#homeOrbitGrad)" stroke-width="2.05" stroke-linecap="round"/>
+</svg>
+</b><span>Home</span>
 </button>
 <button class="nav-btn" data-nav="short" onclick="openPage('shortPage')" aria-label="Short">
 <b>
