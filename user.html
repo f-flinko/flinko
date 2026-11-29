@@ -261,14 +261,14 @@ box-shadow:0 0 0 3px #ffce5a20;
 }
 
 /* CUSTOM APP-MATCHED PICKER TRIGGER & POPUP CARDS */
-.native-select-hidden{
+select.native-select-hidden{
+display:none !important;
+visibility:hidden !important;
 position:absolute !important;
 opacity:0 !important;
 pointer-events:none !important;
-width:1px !important;
-height:1px !important;
-margin:0 !important;
-padding:0 !important;
+width:0 !important;
+height:0 !important;
 }
 .custom-picker-btn{
 display:flex;align-items:center;justify-content:space-between;gap:8px;
@@ -766,13 +766,21 @@ max-width:90%;text-align:center;box-shadow:0 8px 30px #000a;
 <!-- Step 2: Date of Birth and Gender -->
 <div id="regStep2" class="reg-step-panel" style="display:none">
 <div class="step-heading" id="stepHeading2">Step 2: Date of Birth &amp; Gender</div>
-<label class="step-label" for="dobDay">Date of Birth</label>
+<label class="step-label" for="dobDayPickerBtn">Date of Birth</label>
 <input type="hidden" id="registerDob">
 <div class="step-grid-3">
-<select class="wizard-input" id="dobDay" aria-label="Date of Birth Day">
+<div>
+<select class="wizard-input native-select-hidden" id="dobDay" aria-label="Date of Birth Day" tabindex="-1">
 <option value="">Day</option>
 </select>
-<select class="wizard-input" id="dobMonth" aria-label="Date of Birth Month">
+<button type="button" class="custom-picker-btn is-placeholder" id="dobDayPickerBtn" aria-haspopup="listbox" onclick="openCustomPicker('dobDay')">
+<span>Day</span>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
+</button>
+</div>
+
+<div>
+<select class="wizard-input native-select-hidden" id="dobMonth" aria-label="Date of Birth Month" tabindex="-1">
 <option value="">Month</option>
 <option value="01">January</option>
 <option value="02">February</option>
@@ -787,18 +795,34 @@ max-width:90%;text-align:center;box-shadow:0 8px 30px #000a;
 <option value="11">November</option>
 <option value="12">December</option>
 </select>
-<select class="wizard-input" id="dobYear" aria-label="Date of Birth Year">
-<option value="">Year</option>
-</select>
+<button type="button" class="custom-picker-btn is-placeholder" id="dobMonthPickerBtn" aria-haspopup="listbox" onclick="openCustomPicker('dobMonth')">
+<span>Month</span>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
+</button>
 </div>
 
-<label class="step-label" for="registerGender">Gender</label>
-<select class="wizard-input" id="registerGender">
+<div>
+<select class="wizard-input native-select-hidden" id="dobYear" aria-label="Date of Birth Year" tabindex="-1">
+<option value="">Year</option>
+</select>
+<button type="button" class="custom-picker-btn is-placeholder" id="dobYearPickerBtn" aria-haspopup="listbox" onclick="openCustomPicker('dobYear')">
+<span>Year</span>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
+</button>
+</div>
+</div>
+
+<label class="step-label" for="registerGenderPickerBtn">Gender</label>
+<select class="wizard-input native-select-hidden" id="registerGender" tabindex="-1">
 <option value="">Select gender</option>
 <option value="Male">Male</option>
 <option value="Female">Female</option>
 <option value="Other">Other</option>
 </select>
+<button type="button" class="custom-picker-btn is-placeholder" id="registerGenderPickerBtn" aria-haspopup="listbox" onclick="openCustomPicker('registerGender')">
+<span>Select gender</span>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
+</button>
 
 <div class="step-nav-row">
 <button type="button" class="wizard-btn-back" onclick="prevRegStep(2)">← Back</button>
@@ -1005,10 +1029,14 @@ max-width:90%;text-align:center;box-shadow:0 8px 30px #000a;
 <div class="topline"><button class="back" onclick="openPage('walletPage')">←</button><h2>💸 Withdraw</h2></div>
 <div class="card">
 <p class="page-desc">Submit a withdrawal request. The admin will verify and process it.</p>
-<label>Payment Method</label>
-<select class="field" id="payMethod">
+<label for="payMethodPickerBtn">Payment Method</label>
+<select class="field native-select-hidden" id="payMethod" tabindex="-1">
 <option value="bKash">bKash</option><option value="Nagad">Nagad</option><option value="Rocket">Rocket</option>
 </select>
+<button type="button" class="custom-picker-btn" id="payMethodPickerBtn" aria-haspopup="listbox" onclick="openCustomPicker('payMethod')">
+<span>bKash</span>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
+</button>
 <label>Account Number</label>
 <input class="field" id="payNumber" inputmode="numeric" placeholder="01XXXXXXXXX" maxlength="11">
 <label>Amount</label>
@@ -1089,7 +1117,7 @@ yearSel.appendChild(opt);
 }catch(e){console.error('DOB populate error:',e)}
 })();
 
-/* CUSTOM APP-MATCHED PICKER FOR SELECT ELEMENTS */
+/* CUSTOM APP-MATCHED PICKER FOR ALL SELECT ELEMENTS (DAY, MONTH, YEAR, GENDER, PAYMENT METHOD) */
 const PICKER_CONFIG={
 dobDay:{titleBn:'দিন নির্বাচন করুন',titleEn:'Select Day'},
 dobMonth:{titleBn:'মাস নির্বাচন করুন',titleEn:'Select Month'},
@@ -1108,10 +1136,14 @@ return currentLanguage==='en'?translateText(raw):restoreBangla(raw);
 
 function syncCustomPickerTrigger(selectId){
 const select=document.getElementById(selectId);
-const trigger=pickerTriggers.get(selectId);
+const trigger=document.getElementById(selectId+'PickerBtn')||pickerTriggers.get(selectId);
 if(!select||!trigger)return;
 
-const selectedOpt=select.options[select.selectedIndex];
+select.classList.add('native-select-hidden');
+select.setAttribute('tabindex','-1');
+select.setAttribute('aria-hidden','true');
+
+const selectedOpt=Array.from(select.options).find(o=>o.value===select.value)||select.options[select.selectedIndex]||select.options[0];
 const value=select.value||'';
 const label=selectedOpt?getSelectOptionLabel(selectedOpt):'';
 const labelSpan=trigger.querySelector('span');
@@ -1154,7 +1186,7 @@ select.value=opt.value;
 syncCustomPickerTrigger(selectId);
 if(selectId==='dobDay'||selectId==='dobMonth'||selectId==='dobYear'){
 syncDobFromParts();
-}else{
+}else if(selectId==='registerGender'){
 saveAuthDraft('register');
 }
 closeCustomPicker();
@@ -1162,7 +1194,7 @@ closeCustomPicker();
 list.appendChild(btn);
 });
 
-const trigger=pickerTriggers.get(selectId);
+const trigger=document.getElementById(selectId+'PickerBtn')||pickerTriggers.get(selectId);
 if(trigger)trigger.classList.add('open');
 
 modal.classList.add('open');
@@ -1174,7 +1206,7 @@ function closeCustomPicker(){
 const modal=document.getElementById('customPickerModal');
 if(modal)modal.classList.remove('open');
 if(activePickerSelectId){
-const trigger=pickerTriggers.get(activePickerSelectId);
+const trigger=document.getElementById(activePickerSelectId+'PickerBtn')||pickerTriggers.get(activePickerSelectId);
 if(trigger)trigger.classList.remove('open');
 activePickerSelectId=null;
 }
@@ -1194,33 +1226,9 @@ if(event.key==='Escape'&&activePickerSelectId)closeCustomPicker();
 try{
 Object.keys(PICKER_CONFIG).forEach(selectId=>{
 const select=document.getElementById(selectId);
-if(!select)return;
-
-const trigger=document.createElement('button');
-trigger.type='button';
-trigger.className='custom-picker-btn';
-trigger.id=selectId+'PickerBtn';
-trigger.setAttribute('aria-haspopup','listbox');
-
-const span=document.createElement('span');
-const chevron=document.createElementNS('http://www.w3.org/2000/svg','svg');
-chevron.setAttribute('viewBox','0 0 24 24');
-chevron.setAttribute('fill','none');
-chevron.setAttribute('stroke','currentColor');
-chevron.setAttribute('stroke-width','2.3');
-chevron.setAttribute('stroke-linecap','round');
-chevron.setAttribute('stroke-linejoin','round');
-chevron.innerHTML='<path d="m6 9 6 6 6-6"></path>';
-
-trigger.append(span,chevron);
-trigger.addEventListener('click',()=>openCustomPicker(selectId));
-
-select.classList.add('native-select-hidden');
-select.setAttribute('tabindex','-1');
-select.setAttribute('aria-hidden','true');
-select.insertAdjacentElement('afterend',trigger);
+const trigger=document.getElementById(selectId+'PickerBtn');
+if(!select||!trigger)return;
 pickerTriggers.set(selectId,trigger);
-
 syncCustomPickerTrigger(selectId);
 });
 }catch(e){console.error('Custom picker init error:',e)}
@@ -1869,6 +1877,7 @@ step1LoginLink.style.display=(currentRegStep===1)?'block':'none';
 if(currentRegStep===5){
 populateReviewSummary();
 }
+syncAllCustomPickers();
 }
 
 function populateReviewSummary(){
