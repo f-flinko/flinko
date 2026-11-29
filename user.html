@@ -2158,7 +2158,7 @@ authStatus('');
 clearRegStepInputs(step);
 if(step<=1){
 clearAuthFormInputs('register');
-displayAuthForm('login');
+displayAuthForm('login',true);
 return;
 }
 currentRegStep=Math.max(step-1,1);
@@ -2190,8 +2190,8 @@ updateStepperUI();
 /* AUTH FORM DISPLAY */
 let currentAuthPage='login';
 
-function displayAuthForm(page){
-if(currentAuthPage){
+function displayAuthForm(page,skipSave=false){
+if(!skipSave && currentAuthPage){
 saveAuthDraft(currentAuthPage);
 }
 currentAuthPage=page;
@@ -2241,7 +2241,7 @@ clearAuthFormInputs('register');
 clearAuthFormInputs(currentAuthPage);
 }
 try{history.replaceState({flinkoAuthPage:'login',flinkoBaseLogin:true},'',location.href)}catch(e){}
-displayAuthForm('login');
+displayAuthForm('login',true);
 }
 
 function showRegisterForm(){
@@ -2253,7 +2253,7 @@ saveAuthDraft(currentAuthPage);
 if(currentAuthPage==='register')return;
 saveRegStep(1);
 try{history.pushState({flinkoAuthPage:'register',flinkoRegStep:1},'',location.href)}catch(e){}
-displayAuthForm('register');
+displayAuthForm('register',true);
 }
 
 function showForgotForm(){
@@ -2264,7 +2264,7 @@ saveAuthDraft(currentAuthPage);
 }
 if(currentAuthPage==='forgot')return;
 try{history.pushState({flinkoAuthPage:'forgot'},'',location.href)}catch(e){}
-displayAuthForm('forgot');
+displayAuthForm('forgot',true);
 }
 
 window.addEventListener('popstate',function(event){
@@ -2294,7 +2294,7 @@ return;
 }
 clearAuthFormInputs('register');
 try{history.replaceState({flinkoAuthPage:'login',flinkoBaseLogin:true},'',location.href)}catch(e){}
-displayAuthForm('login');
+displayAuthForm('login',true);
 return;
 }
 
@@ -2306,7 +2306,7 @@ let page='login';
 if(event.state&&['login','register','forgot'].includes(event.state.flinkoAuthPage)){
 page=event.state.flinkoAuthPage;
 }
-displayAuthForm(page);
+displayAuthForm(page,true);
 });
 
 /* BLOCK ADMIN / MODERATOR ACCOUNTS IN USER APP */
@@ -2635,14 +2635,14 @@ const page=['register','forgot'].includes(saved)?saved:'login';
 try{
 history.replaceState({flinkoAuthPage:'login',flinkoBaseLogin:true},'',location.href);
 }catch(e){}
-displayAuthForm(page);
+displayAuthForm(page,true);
 restoreAuthDraft(page);
 if(page==='register'){
 resetRegWizardState(getSavedRegStep());
 }
 }catch(e){
 console.error('Restore auth page error:',e);
-displayAuthForm('login');
+displayAuthForm('login',true);
 }
 }
 
