@@ -170,23 +170,137 @@ border-radius:50%;animation:authSpin .8s linear infinite;
 }
 @keyframes authSpin{to{transform:rotate(360deg)}}
 
-/* LOGIN */
+/* LOGIN & MULTI-STEP REGISTER (APP MATCHED GLASS THEME) */
 .screen{max-width:520px;margin:auto;padding:20px 18px 95px}
 #loginScreen{
 min-height:100vh;display:flex;flex-direction:column;
 justify-content:center;padding:45px 18px 25px;
 background:#000000;
 }
-.brand{text-align:center;margin-bottom:35px}
+.brand{text-align:center;margin-bottom:26px}
 .brand h1{font:800 29px Poppins;letter-spacing:-1px}
 .login-card{
 background:linear-gradient(165deg,rgba(145,30,52,0.28),rgba(34,34,38,0.58));
 backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-border:1px solid rgba(195,95,115,0.32);border-radius:28px;padding:32px 22px;
+border:1px solid rgba(195,95,115,0.32);border-radius:28px;padding:30px 22px;
 text-align:center;box-shadow:0 20px 55px #000b,inset 0 1px 0 rgba(255,255,255,0.12);
 }
-.login-card h2{font-size:21px;margin-bottom:10px}
-.login-card p{font-size:12px;color:#b8abb0;margin-bottom:20px}
+.login-card.wizard-mode{
+text-align:left;padding:24px 20px;
+background:linear-gradient(165deg,rgba(145,30,52,0.30),rgba(28,26,32,0.72));
+border:1px solid rgba(195,95,115,0.36);
+}
+.login-card h2{font-size:21px;margin-bottom:8px}
+.login-card p{font-size:12px;color:#b8abb0;margin-bottom:18px}
+
+/* STEPPER (MATCHED TO APP GLASS + GOLD ACCENT) */
+.step-brand-title{
+font-family:'Hind Siliguri',Poppins,sans-serif;
+font-size:24px;font-weight:800;color:#ffd45a;
+margin-bottom:16px;letter-spacing:-0.4px;
+}
+.stepper-track{
+display:flex;align-items:center;justify-content:space-between;
+gap:8px;margin-bottom:20px;
+}
+.step-dot{
+width:42px;height:42px;border-radius:50%;
+display:flex;align-items:center;justify-content:center;
+font-family:Poppins,'Hind Siliguri',sans-serif;
+font-size:16px;font-weight:700;
+color:#e8d6dc;
+background:linear-gradient(165deg,rgba(145,30,52,0.22),rgba(34,34,38,0.65));
+border:1px solid rgba(195,95,115,0.34);
+transition:.22s ease;flex-shrink:0;
+}
+.step-dot.active{
+background:linear-gradient(120deg,#ffe17a,#ffb82e 65%,#d47b15);
+color:#241306;
+border-color:#fff0a6;
+box-shadow:0 0 16px rgba(255,184,46,0.35);
+}
+.step-dot.completed{
+background:linear-gradient(165deg,rgba(154,32,56,0.44),rgba(36,36,40,0.72));
+color:#ffd45a;
+border-color:rgba(196,96,116,0.54);
+box-shadow:inset 0 1px 0 rgba(255,190,204,0.22),0 0 12px rgba(154,32,56,0.28);
+text-shadow:0 0 8px rgba(255,212,90,0.35);
+}
+.step-heading{
+font-family:'Hind Siliguri',Poppins,sans-serif;
+font-size:20px;font-weight:700;color:#f5eaed;
+margin-bottom:14px;line-height:1.3;
+}
+.step-grid-2{
+display:grid;grid-template-columns:1fr 1fr;gap:12px;
+}
+.step-label{
+display:block;font-family:'Hind Siliguri',Poppins,sans-serif;
+font-size:13px;font-weight:600;color:#f0dcae;
+margin-top:12px;margin-bottom:2px;
+}
+.step-label:first-child,.step-grid-2 .step-label{margin-top:0}
+.wizard-input{
+display:block;width:100%;height:50px;
+background:rgba(255,255,255,0.06);
+border:1px solid rgba(255,255,255,0.14);
+border-radius:14px;color:#fff;
+padding:12px 14px;margin-top:6px;outline:none;font-size:14px;
+transition:.18s ease;
+}
+.wizard-input::placeholder{color:#b6a9ae;opacity:1}
+.wizard-input:focus{
+border-color:#ffd56c;
+box-shadow:0 0 0 3px #ffce5a20;
+}
+select.wizard-input{
+appearance:none;-webkit-appearance:none;
+background-color:rgba(28,24,32,0.92);
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23e8d6dc' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+background-repeat:no-repeat;background-position:right 14px center;padding-right:38px;
+}
+select.wizard-input option{
+background:#1a141c;color:#fff;
+}
+input[type="date"].wizard-input::-webkit-calendar-picker-indicator{
+filter:invert(0.85);cursor:pointer;
+}
+.wizard-btn-primary{
+width:100%;padding:14px;margin-top:18px;
+border:1px solid #fff0a6;border-radius:15px;
+background:linear-gradient(120deg,#ffe17a,#ffb82e 60%,#d47b15);
+color:#241306;font-size:15px;font-weight:800;
+display:flex;align-items:center;justify-content:center;gap:8px;
+box-shadow:0 7px 19px #ffb52d33;
+transition:.16s ease;
+}
+.wizard-btn-primary:active{transform:scale(.97)}
+.wizard-btn-primary:disabled{opacity:.5}
+.wizard-btn-back{
+width:100%;padding:12px;margin-top:10px;
+border:1px solid rgba(195,95,115,0.34);border-radius:14px;
+background:rgba(255,255,255,0.06);color:#f5eaed;
+font-size:13px;font-weight:700;
+}
+.review-box{
+background:linear-gradient(165deg,rgba(145,30,52,0.18),rgba(24,24,28,0.68));
+border:1px solid rgba(195,95,115,0.30);
+border-radius:18px;padding:6px 14px;
+}
+.review-row{
+display:flex;align-items:center;justify-content:space-between;gap:10px;
+padding:12px 2px;border-bottom:1px solid rgba(255,255,255,0.09);
+}
+.review-row:last-child{border-bottom:0}
+.review-meta small{display:block;font-size:11px;color:#bfb2b6}
+.review-meta strong{display:block;font-size:14px;color:#fff;margin-top:2px;word-break:break-word}
+.review-edit-btn{
+border:1px solid rgba(255,212,90,0.42);background:rgba(255,212,90,0.12);
+color:#ffd45a;border-radius:10px;padding:5px 10px;font-size:11px;font-weight:700;flex-shrink:0;
+}
+.wizard-footer-link{
+width:100%;text-align:center;margin-top:14px;
+}
 
 /* AUTH ALERT */
 #status{
@@ -229,7 +343,7 @@ padding:14px;margin-top:10px;outline:none;font-size:14px;
 .auth-input::placeholder{color:#b6a9ae;opacity:1}
 .auth-input:focus{border-color:#ffd56c;box-shadow:0 0 0 3px #ffce5a20}
 .password-wrap{position:relative;width:100%;margin-top:10px}
-.password-wrap .auth-input{margin-top:0;padding-right:52px}
+.password-wrap .auth-input,.password-wrap .wizard-input{margin-top:0;padding-right:52px}
 .password-eye{
 position:absolute;right:8px;top:50%;transform:translateY(-50%);
 width:38px;height:38px;border:0;border-radius:10px;
@@ -392,6 +506,8 @@ max-width:90%;text-align:center;box-shadow:0 8px 30px #000a;
 .bottom-nav{width:calc(100% - 26px);height:50px;min-height:50px;padding:3px 6px}
 .nav-btn{min-height:40px;height:40px}
 .nav-btn b svg{width:20px;height:20px}
+.step-dot{width:36px;height:36px;font-size:15px}
+.step-grid-2{grid-template-columns:1fr;gap:10px}
 }
 </style>
 </head>
@@ -453,13 +569,13 @@ max-width:90%;text-align:center;box-shadow:0 8px 30px #000a;
 <p style="font-size:12px;color:#c5b4d9;margin-top:14px">Loading your account...</p>
 </div>
 
-<!-- LOGIN -->
+<!-- LOGIN & MULTI-STEP REGISTER -->
 <div id="loginScreen" class="screen">
-<div class="brand">
+<div class="brand" id="authBrandHeader">
 <h1><span class="js-logo-slot"></span></h1>
 </div>
 
-<div class="login-card">
+<div class="login-card" id="authCard">
 <h2 id="authTitle">Welcome Flinko!</h2>
 <p id="authSubtitle">Log in to your account</p>
 
@@ -486,12 +602,68 @@ max-width:90%;text-align:center;box-shadow:0 8px 30px #000a;
 <button class="auth-secondary" onclick="showRegisterForm()">Create New Account</button>
 </div>
 
+<!-- 5-STEP ACCOUNT CREATE WIZARD -->
 <div id="registerForm" style="display:none">
-<input class="auth-input" id="registerName" type="text" placeholder="Full Name" autocomplete="name">
-<input class="auth-input" id="registerEmail" type="email" placeholder="Email Address" autocomplete="email">
+<div class="step-brand-title">Flinko</div>
 
+<div class="stepper-track" id="regStepper">
+<div class="step-dot active" data-step-dot="1">1</div>
+<div class="step-dot" data-step-dot="2">2</div>
+<div class="step-dot" data-step-dot="3">3</div>
+<div class="step-dot" data-step-dot="4">4</div>
+<div class="step-dot" data-step-dot="5">5</div>
+</div>
+
+<!-- Step 1: First Name and Last Name -->
+<div id="regStep1" class="reg-step-panel">
+<div class="step-heading" id="stepHeading1">Step 1: Personal Information</div>
+<div class="step-grid-2">
+<div>
+<label class="step-label" for="registerFirstName">First Name</label>
+<input class="wizard-input" id="registerFirstName" type="text" placeholder="First name" autocomplete="given-name">
+</div>
+<div>
+<label class="step-label" for="registerLastName">Last Name</label>
+<input class="wizard-input" id="registerLastName" type="text" placeholder="Last name" autocomplete="family-name">
+</div>
+</div>
+<button type="button" class="wizard-btn-primary" onclick="nextRegStep(1)">Next →</button>
+</div>
+
+<!-- Step 2: Date of Birth and Gender -->
+<div id="regStep2" class="reg-step-panel" style="display:none">
+<div class="step-heading" id="stepHeading2">Step 2: Date of Birth &amp; Gender</div>
+<label class="step-label" for="registerDob">Date of Birth</label>
+<input class="wizard-input" id="registerDob" type="date" max="2026-12-31">
+
+<label class="step-label" for="registerGender">Gender</label>
+<select class="wizard-input" id="registerGender">
+<option value="">Select gender</option>
+<option value="Male">Male</option>
+<option value="Female">Female</option>
+<option value="Other">Other</option>
+</select>
+
+<button type="button" class="wizard-btn-primary" onclick="nextRegStep(2)">Next →</button>
+<button type="button" class="wizard-btn-back" onclick="prevRegStep(2)">← Back</button>
+</div>
+
+<!-- Step 3: Email Address -->
+<div id="regStep3" class="reg-step-panel" style="display:none">
+<div class="step-heading" id="stepHeading3">Step 3: Email Address</div>
+<label class="step-label" for="registerEmail">Email Address</label>
+<input class="wizard-input" id="registerEmail" type="email" placeholder="example@gmail.com" autocomplete="email">
+
+<button type="button" class="wizard-btn-primary" onclick="nextRegStep(3)">Next →</button>
+<button type="button" class="wizard-btn-back" onclick="prevRegStep(3)">← Back</button>
+</div>
+
+<!-- Step 4: Password and Re-type Password -->
+<div id="regStep4" class="reg-step-panel" style="display:none">
+<div class="step-heading" id="stepHeading4">Step 4: Password</div>
+<label class="step-label" for="registerPassword">Password</label>
 <div class="password-wrap">
-<input class="auth-input" id="registerPassword" type="password" placeholder="Create Password" autocomplete="new-password">
+<input class="wizard-input" id="registerPassword" type="password" placeholder="Create Password" autocomplete="new-password">
 <button type="button" class="password-eye" id="registerPasswordEye" onclick="togglePassword('registerPassword','registerPasswordEye')" aria-label="Show password">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 <path d="M3 3l18 18"></path><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"></path>
@@ -501,8 +673,9 @@ max-width:90%;text-align:center;box-shadow:0 8px 30px #000a;
 </button>
 </div>
 
+<label class="step-label" for="confirmPassword">Re-type Password</label>
 <div class="password-wrap">
-<input class="auth-input" id="confirmPassword" type="password" placeholder="Confirm Password" autocomplete="new-password">
+<input class="wizard-input" id="confirmPassword" type="password" placeholder="Re-type Password" autocomplete="new-password">
 <button type="button" class="password-eye" id="confirmPasswordEye" onclick="togglePassword('confirmPassword','confirmPasswordEye')" aria-label="Show password">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 <path d="M3 3l18 18"></path><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"></path>
@@ -512,8 +685,63 @@ max-width:90%;text-align:center;box-shadow:0 8px 30px #000a;
 </button>
 </div>
 
-<button class="auth-main-btn" onclick="registerAccount()">Create Account</button>
-<button class="auth-link" onclick="showLoginForm()">Already have an account? Login</button>
+<button type="button" class="wizard-btn-primary" onclick="nextRegStep(4)">Next →</button>
+<button type="button" class="wizard-btn-back" onclick="prevRegStep(4)">← Back</button>
+</div>
+
+<!-- Step 5: Review your information -->
+<div id="regStep5" class="reg-step-panel" style="display:none">
+<div class="step-heading" id="stepHeading5">Step 5: Review your information</div>
+
+<div class="review-box">
+<div class="review-row">
+<div class="review-meta">
+<small id="revLblName">First Name &amp; Last Name</small>
+<strong id="revValName">-</strong>
+</div>
+<button type="button" class="review-edit-btn" onclick="goToRegStep(1)">Edit</button>
+</div>
+
+<div class="review-row">
+<div class="review-meta">
+<small id="revLblDob">Date of Birth</small>
+<strong id="revValDob">-</strong>
+</div>
+<button type="button" class="review-edit-btn" onclick="goToRegStep(2)">Edit</button>
+</div>
+
+<div class="review-row">
+<div class="review-meta">
+<small id="revLblGender">Gender</small>
+<strong id="revValGender">-</strong>
+</div>
+<button type="button" class="review-edit-btn" onclick="goToRegStep(2)">Edit</button>
+</div>
+
+<div class="review-row">
+<div class="review-meta">
+<small id="revLblEmail">Email Address</small>
+<strong id="revValEmail">-</strong>
+</div>
+<button type="button" class="review-edit-btn" onclick="goToRegStep(3)">Edit</button>
+</div>
+
+<div class="review-row">
+<div class="review-meta">
+<small id="revLblPass">Password</small>
+<strong id="revValPass">••••••••</strong>
+</div>
+<button type="button" class="review-edit-btn" onclick="goToRegStep(4)">Edit</button>
+</div>
+</div>
+
+<button type="button" class="wizard-btn-primary" id="createAccountSubmitBtn" onclick="registerAccount()">Create Account</button>
+<button type="button" class="wizard-btn-back" onclick="prevRegStep(5)">← Back</button>
+</div>
+
+<div class="wizard-footer-link">
+<button type="button" class="auth-link" onclick="showLoginForm()">Already have an account? Login</button>
+</div>
 </div>
 
 <div id="forgotForm" style="display:none">
@@ -671,6 +899,7 @@ const ADMIN_EMAIL = 'rakib782007@gmail.com';
 /* AUTH PAGE REFRESH PROTECTION */
 const AUTH_PAGE_KEY='flinko_auth_page';
 const AUTH_DRAFT_KEY='flinko_auth_drafts';
+const AUTH_REG_STEP_KEY='flinko_reg_step';
 
 function setAuthRefreshProtection(enabled){
 document.documentElement.classList.toggle('auth-refresh-locked',enabled);
@@ -681,10 +910,19 @@ function saveAuthPage(page){
 sessionStorage.setItem(AUTH_PAGE_KEY,page);
 }
 
+function saveRegStep(step){
+sessionStorage.setItem(AUTH_REG_STEP_KEY,String(step));
+}
+
+function getSavedRegStep(){
+const s=Number(sessionStorage.getItem(AUTH_REG_STEP_KEY)||'1');
+return (s>=1&&s<=5)?s:1;
+}
+
 /* AUTH INPUT REFRESH SAVE SYSTEM */
 const AUTH_PAGE_INPUTS={
 login:['loginEmail','loginPassword'],
-register:['registerName','registerEmail','registerPassword','confirmPassword'],
+register:['registerFirstName','registerLastName','registerDob','registerGender','registerEmail','registerPassword','confirmPassword'],
 forgot:['forgotEmail']
 };
 
@@ -711,12 +949,15 @@ const saved=drafts[page]||{};
 (AUTH_PAGE_INPUTS[page]||[]).forEach(id=>{
 const input=document.getElementById(id);
 if(input&&typeof saved[id]==='string'){
-input.value=id==='registerName'?filterNameCharacters(saved[id]):saved[id];
+input.value=(id==='registerFirstName'||id==='registerLastName')?filterNameCharacters(saved[id]):saved[id];
 }
 });
 }
 
-function clearAuthDrafts(){sessionStorage.removeItem(AUTH_DRAFT_KEY)}
+function clearAuthDrafts(){
+sessionStorage.removeItem(AUTH_DRAFT_KEY);
+sessionStorage.removeItem(AUTH_REG_STEP_KEY);
+}
 
 function clearAuthFormInputs(page){
 const ids=AUTH_PAGE_INPUTS[page]||[];
@@ -735,7 +976,7 @@ AUTH_PAGE_INPUTS[page].forEach(id=>{
 const input=document.getElementById(id);
 if(input){
 input.addEventListener('input',()=>{
-if(id==='registerName'){
+if(id==='registerFirstName'||id==='registerLastName'){
 const filtered=filterNameCharacters(input.value);
 if(input.value!==filtered)input.value=filtered;
 }
@@ -799,10 +1040,37 @@ const translations={
 'বন্ধুদের আমন্ত্রণ জানান এবং আপনার আয় বাড়ান!':'Invite friends and increase your earnings!',
 'সাম্প্রতিক হিসাব দেখতে History খুলুন।':'Open History to see recent activity.',
 
-/* NAME ALERTS */
-'অনুগ্রহ করে আপনার সম্পূর্ণ নাম লিখুন।':'Please enter your full name.',
-'আপনার নাম কমপক্ষে ৩ অক্ষরের হতে হবে।':'Your name must contain at least 3 characters.',
+/* WIZARD LABELS & HEADINGS */
+'ধাপ ১: ব্যক্তিগত তথ্য':'Step 1: Personal Information',
+'ধাপ ২: জন্মতারিখ ও লিঙ্গ':'Step 2: Date of Birth & Gender',
+'ধাপ ৩: ইমেইল ঠিকানা':'Step 3: Email Address',
+'ধাপ ৪: পাসওয়ার্ড':'Step 4: Password',
+'ধাপ ৫: আপনার তথ্য যাচাই করুন':'Step 5: Review your information',
+'প্রথম নাম':'First Name',
+'শেষ নাম':'Last Name',
+'প্রথম নাম লিখুন':'First name',
+'শেষ নাম লিখুন':'Last name',
+'জন্মতারিখ':'Date of Birth',
+'লিঙ্গ':'Gender',
+'লিঙ্গ নির্বাচন করুন':'Select gender',
+'পুরুষ':'Male',
+'মহিলা':'Female',
+'অন্যান্য':'Other',
+'পাসওয়ার্ড পুনরায় লিখুন':'Re-type Password',
+'পাসওয়ার্ড পুনরায় লিখুন...':'Re-type Password',
+'প্রথম নাম ও শেষ নাম':'First Name & Last Name',
+'পরবর্তী →':'Next →',
+'← পিছনে':'← Back',
+'সম্পাদনা':'Edit',
+
+/* VALIDATION ALERTS */
+'অনুগ্রহ করে আপনার প্রথম নাম লিখুন।':'Please enter your first name.',
+'অনুগ্রহ করে আপনার শেষ নাম লিখুন।':'Please enter your last name.',
+'প্রথম নাম কমপক্ষে ২ অক্ষরের হতে হবে।':'First name must be at least 2 characters.',
+'শেষ নাম কমপক্ষে ২ অক্ষরের হতে হবে।':'Last name must be at least 2 characters.',
 'নামের ঘরে শুধুমাত্র বাংলা, ইংরেজি অক্ষর ও স্পেস ব্যবহার করুন।':'Only Bangla letters, English letters, and spaces are allowed in the name.',
+'অনুগ্রহ করে আপনার জন্মতারিখ নির্বাচন করুন।':'Please select your date of birth.',
+'অনুগ্রহ করে আপনার লিঙ্গ নির্বাচন করুন।':'Please select your gender.',
 
 'অনুগ্রহ করে আপনার ইমেইল ঠিকানা লিখুন।':'Please enter your email address.',
 'অনুগ্রহ করে সঠিক ইমেইল ঠিকানা লিখুন।':'Please enter a valid email address.',
@@ -814,7 +1082,7 @@ const translations={
 'আপনার ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।':'Please check your internet connection and try again.',
 'অনুগ্রহ করে একটি পাসওয়ার্ড তৈরি করুন।':'Please create a password.',
 'আপনার পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।':'Your password must be at least 6 characters long.',
-'অনুগ্রহ করে পাসওয়ার্ডটি আবার লিখুন।':'Please confirm your password.',
+'অনুগ্রহ করে পাসওয়ার্ডটি আবার লিখুন।':'Please re-type your password.',
 'দুটি পাসওয়ার্ড মিলছে না। অনুগ্রহ করে আবার লিখুন।':'The passwords do not match. Please try again.',
 'এই ইমেইল ঠিকানা দিয়ে ইতোমধ্যে একটি অ্যাকাউন্ট তৈরি করা হয়েছে। অনুগ্রহ করে লগইন করুন।':'An account already exists with this email address. Please log in.',
 'অভিনন্দন! আপনার অ্যাকাউন্ট সফলভাবে তৈরি হয়েছে।':'Congratulations! Your account has been created successfully.',
@@ -946,7 +1214,7 @@ const original=originalTextNodes.get(node);
 node.nodeValue=currentLanguage==='en'?translateText(original):restoreBangla(original);
 }
 
-document.querySelectorAll('input,button').forEach(el=>{
+document.querySelectorAll('input,button,select,option').forEach(el=>{
 ['placeholder','aria-label','title'].forEach(attr=>{
 if(!el.hasAttribute(attr))return;
 let store=originalAttributes.get(el);
@@ -1141,6 +1409,158 @@ function validEmail(email){
 return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
+/* 5-STEP ACCOUNT CREATION WIZARD LOGIC */
+let currentRegStep=1;
+let completedRegSteps=new Set();
+
+function isStepDataValid(step){
+if(step===1){
+const fn=document.getElementById('registerFirstName').value.trim().normalize('NFC');
+const ln=document.getElementById('registerLastName').value.trim().normalize('NFC');
+return Boolean(fn && ln && isValidNameCharacters(fn) && isValidNameCharacters(ln) && countNameCharacters(fn)>=2 && countNameCharacters(ln)>=2);
+}
+if(step===2){
+const dob=document.getElementById('registerDob').value.trim();
+const gender=document.getElementById('registerGender').value.trim();
+return Boolean(dob && gender);
+}
+if(step===3){
+const email=document.getElementById('registerEmail').value.trim().toLowerCase();
+return Boolean(email && validEmail(email) && email.endsWith('@gmail.com') && email!==ADMIN_EMAIL);
+}
+if(step===4){
+const pw=document.getElementById('registerPassword').value;
+const cpw=document.getElementById('confirmPassword').value;
+return Boolean(pw && pw.length>=6 && cpw && pw===cpw);
+}
+return false;
+}
+
+function updateStepperUI(){
+for(let i=1;i<=5;i++){
+const panel=document.getElementById('regStep'+i);
+if(panel)panel.style.display=(i===currentRegStep)?'block':'none';
+
+const dot=document.querySelector('[data-step-dot="'+i+'"]');
+if(!dot)continue;
+dot.classList.remove('active','completed');
+
+if(completedRegSteps.has(i) && i!==currentRegStep){
+dot.classList.add('completed');
+dot.innerHTML='✓';
+}else if(i===currentRegStep){
+dot.classList.add('active');
+dot.textContent=String(i);
+}else{
+dot.textContent=String(i);
+}
+}
+
+if(currentRegStep===5){
+populateReviewSummary();
+}
+}
+
+function populateReviewSummary(){
+const fn=document.getElementById('registerFirstName').value.trim().normalize('NFC');
+const ln=document.getElementById('registerLastName').value.trim().normalize('NFC');
+const dob=document.getElementById('registerDob').value.trim();
+const gender=document.getElementById('registerGender').value.trim();
+const email=document.getElementById('registerEmail').value.trim().toLowerCase();
+const pw=document.getElementById('registerPassword').value;
+
+document.getElementById('revValName').textContent=(fn+' '+ln).trim()||'-';
+document.getElementById('revValDob').textContent=dob||'-';
+document.getElementById('revValGender').textContent=currentLanguage==='en'?gender:restoreBangla(gender)||'-';
+document.getElementById('revValEmail').textContent=email||'-';
+document.getElementById('revValPass').textContent='•'.repeat(Math.max(pw.length,6));
+}
+
+function validateRegStep(step){
+if(step===1){
+const fn=document.getElementById('registerFirstName').value.trim().normalize('NFC');
+const ln=document.getElementById('registerLastName').value.trim().normalize('NFC');
+if(!fn){authStatus('অনুগ্রহ করে আপনার প্রথম নাম লিখুন।','error');return false;}
+if(!isValidNameCharacters(fn)||countNameCharacters(fn)<2){
+authStatus(!isValidNameCharacters(fn)?'নামের ঘরে শুধুমাত্র বাংলা, ইংরেজি অক্ষর ও স্পেস ব্যবহার করুন।':'প্রথম নাম কমপক্ষে ২ অক্ষরের হতে হবে।','error');
+return false;
+}
+if(!ln){authStatus('অনুগ্রহ করে আপনার শেষ নাম লিখুন।','error');return false;}
+if(!isValidNameCharacters(ln)||countNameCharacters(ln)<2){
+authStatus(!isValidNameCharacters(ln)?'নামের ঘরে শুধুমাত্র বাংলা, ইংরেজি অক্ষর ও স্পেস ব্যবহার করুন।':'শেষ নাম কমপক্ষে ২ অক্ষরের হতে হবে।','error');
+return false;
+}
+return true;
+}
+
+if(step===2){
+const dob=document.getElementById('registerDob').value.trim();
+const gender=document.getElementById('registerGender').value.trim();
+if(!dob){authStatus('অনুগ্রহ করে আপনার জন্মতারিখ নির্বাচন করুন।','error');return false;}
+if(!gender){authStatus('অনুগ্রহ করে আপনার লিঙ্গ নির্বাচন করুন।','error');return false;}
+return true;
+}
+
+if(step===3){
+const email=document.getElementById('registerEmail').value.trim().toLowerCase();
+if(!email){authStatus('অনুগ্রহ করে আপনার ইমেইল ঠিকানা লিখুন।','error');return false;}
+if(!validEmail(email)||!email.endsWith('@gmail.com')){
+authStatus('সঠিক ইমেইল ঠিকানা লিখুন। ইমেইল অবশ্যই @gmail.com দিয়ে শেষ হতে হবে।','error');
+return false;
+}
+if(email===ADMIN_EMAIL){
+authStatus('🚫 Admin account cannot be created here!','error');
+return false;
+}
+return true;
+}
+
+if(step===4){
+const pw=document.getElementById('registerPassword').value;
+const cpw=document.getElementById('confirmPassword').value;
+if(!pw){authStatus('অনুগ্রহ করে একটি পাসওয়ার্ড তৈরি করুন।','error');return false;}
+if(pw.length<6){authStatus('আপনার পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।','error');return false;}
+if(!cpw){authStatus('অনুগ্রহ করে পাসওয়ার্ডটি আবার লিখুন।','error');return false;}
+if(pw!==cpw){authStatus('দুটি পাসওয়ার্ড মিলছে না। অনুগ্রহ করে আবার লিখুন।','error');return false;}
+return true;
+}
+
+return true;
+}
+
+function nextRegStep(step){
+authStatus('');
+if(!validateRegStep(step))return;
+completedRegSteps.add(step);
+currentRegStep=Math.min(step+1,5);
+saveRegStep(currentRegStep);
+updateStepperUI();
+}
+
+function prevRegStep(step){
+authStatus('');
+currentRegStep=Math.max(step-1,1);
+saveRegStep(currentRegStep);
+updateStepperUI();
+}
+
+function goToRegStep(targetStep){
+authStatus('');
+currentRegStep=Math.min(Math.max(targetStep,1),5);
+saveRegStep(currentRegStep);
+updateStepperUI();
+}
+
+function resetRegWizardState(step=1){
+currentRegStep=step;
+completedRegSteps=new Set();
+for(let s=1;s<step;s++){
+if(isStepDataValid(s))completedRegSteps.add(s);
+}
+saveRegStep(currentRegStep);
+updateStepperUI();
+}
+
 /* AUTH FORM DISPLAY */
 let currentAuthPage='login';
 
@@ -1152,28 +1572,30 @@ clearAuthFormInputs(page);
 currentAuthPage=page;
 saveAuthPage(page);
 
+const isReg=page==='register';
 document.getElementById('loginForm').style.display=page==='login'?'block':'none';
-document.getElementById('registerForm').style.display=page==='register'?'block':'none';
+document.getElementById('registerForm').style.display=isReg?'block':'none';
 document.getElementById('forgotForm').style.display=page==='forgot'?'block':'none';
 
+const brandHeader=document.getElementById('authBrandHeader');
+const authCard=document.getElementById('authCard');
 const titleEl=document.getElementById('authTitle');
 const subEl=document.getElementById('authSubtitle');
+
+if(brandHeader)brandHeader.style.display=isReg?'none':'block';
+if(authCard)authCard.classList.toggle('wizard-mode',isReg);
+if(titleEl)titleEl.style.display=isReg?'none':'block';
+if(subEl)subEl.style.display=isReg?'none':'block';
 
 if(page==='login'){
 titleEl.textContent=currentLanguage==='en'?'Welcome Flinko!':'Flinko-তে স্বাগতম!';
 subEl.textContent=currentLanguage==='en'?'Log in to your account':'আপনার একাউন্ট লগইন করুন';
 }else if(page==='register'){
-titleEl.textContent=currentLanguage==='en'?'Create New Account':'নতুন অ্যাকাউন্ট তৈরি করুন';
-subEl.textContent=currentLanguage==='en'?'Create New Account':'নতুন অ্যাকাউন্ট তৈরি করুন';
+resetRegWizardState(getSavedRegStep());
 }else{
 titleEl.textContent=currentLanguage==='en'?'Forgot Password':'পাসওয়ার্ড ভুলে গেছেন';
 subEl.textContent=currentLanguage==='en'?'Enter your Email Address':'আপনার ইমেইল ঠিকানা লিখুন';
 }
-
-originalTextNodes.set(titleEl.firstChild, 'Flinko-তে স্বাগতম!');
-if(page==='register') originalTextNodes.set(titleEl.firstChild, 'নতুন অ্যাকাউন্ট তৈরি করুন');
-if(page==='forgot') originalTextNodes.set(titleEl.firstChild, 'পাসওয়ার্ড ভুলে গেছেন');
-originalTextNodes.set(subEl.firstChild, subEl.textContent);
 
 authStatus('');
 applyLanguage();
@@ -1189,6 +1611,7 @@ displayAuthForm('login');
 
 function showRegisterForm(){
 if(currentAuthPage==='register')return;
+saveRegStep(1);
 history.pushState({flinkoAuthPage:'register'},'',location.href);
 displayAuthForm('register');
 }
@@ -1281,63 +1704,23 @@ authStatus(msg,'error');
 }finally{btn.disabled=false}
 }
 
-/* CREATE ACCOUNT */
+/* CREATE ACCOUNT (FROM STEP 5 REVIEW) */
 async function registerAccount(){
-const name=document.getElementById('registerName').value.trim().normalize('NFC');
+for(let s=1;s<=4;s++){
+if(!validateRegStep(s)){
+goToRegStep(s);
+return;
+}
+}
+
+const firstName=document.getElementById('registerFirstName').value.trim().normalize('NFC');
+const lastName=document.getElementById('registerLastName').value.trim().normalize('NFC');
+const name=(firstName+' '+lastName).trim();
+const dob=document.getElementById('registerDob').value.trim();
+const gender=document.getElementById('registerGender').value.trim();
 const email=document.getElementById('registerEmail').value.trim().toLowerCase();
 const password=document.getElementById('registerPassword').value;
-const confirm=document.getElementById('confirmPassword').value;
-const btn=document.querySelector('#registerForm .auth-main-btn');
-
-if(!name){
-authStatus('অনুগ্রহ করে আপনার সম্পূর্ণ নাম লিখুন।','error');
-return;
-}
-
-if(!isValidNameCharacters(name)){
-authStatus('নামের ঘরে শুধুমাত্র বাংলা, ইংরেজি অক্ষর ও স্পেস ব্যবহার করুন।','error');
-return;
-}
-
-if(countNameCharacters(name)<3){
-authStatus('আপনার নাম কমপক্ষে ৩ অক্ষরের হতে হবে।','error');
-return;
-}
-
-if(!email){
-authStatus('অনুগ্রহ করে আপনার ইমেইল ঠিকানা লিখুন।','error');
-return;
-}
-if(!validEmail(email)){
-authStatus('সঠিক ইমেইল ঠিকানা লিখুন। ইমেইল অবশ্যই @gmail.com দিয়ে শেষ হতে হবে।','error');
-return;
-}
-if(!email.toLowerCase().endsWith('@gmail.com')){
-authStatus('সঠিক ইমেইল ঠিকানা লিখুন। ইমেইল অবশ্যই @gmail.com দিয়ে শেষ হতে হবে।','error');
-return;
-}
-
-if(email===ADMIN_EMAIL){
-authStatus('🚫 Admin account cannot be created here!','error');
-return;
-}
-
-if(!password){
-authStatus('অনুগ্রহ করে একটি পাসওয়ার্ড তৈরি করুন।','error');
-return;
-}
-if(password.length<6){
-authStatus('আপনার পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।','error');
-return;
-}
-if(!confirm){
-authStatus('অনুগ্রহ করে পাসওয়ার্ডটি আবার লিখুন।','error');
-return;
-}
-if(password!==confirm){
-authStatus('দুটি পাসওয়ার্ড মিলছে না। অনুগ্রহ করে আবার লিখুন।','error');
-return;
-}
+const btn=document.getElementById('createAccountSubmitBtn');
 
 btn.disabled=true;
 authStatus('অ্যাকাউন্ট তৈরি হচ্ছে...','info');
@@ -1346,9 +1729,19 @@ try{
 const credential=await auth.createUserWithEmailAndPassword(email,password);
 await credential.user.updateProfile({displayName:name});
 await db.collection('users').doc(credential.user.uid).set({
-name:name,email:email,photoURL:'',balance:0,
+name:name,
+firstName:firstName,
+lastName:lastName,
+dob:dob,
+gender:gender,
+email:email,
+photoURL:'',
+balance:0,
 createdAt:firebase.firestore.FieldValue.serverTimestamp()
 },{merge:true});
+
+completedRegSteps.add(5);
+updateStepperUI();
 clearAllAuthInputs();
 clearAuthDrafts();
 toast('অভিনন্দন! আপনার অ্যাকাউন্ট সফলভাবে তৈরি হয়েছে।','success');
@@ -1357,6 +1750,7 @@ console.error(e);
 let msg='আপনার অ্যাকাউন্ট তৈরি করা সম্ভব হয়নি। অনুগ্রহ করে আবার চেষ্টা করুন।';
 if(e.code==='auth/email-already-in-use'){
 msg='এই ইমেইল ঠিকানা দিয়ে ইতোমধ্যে একটি অ্যাকাউন্ট তৈরি করা হয়েছে। অনুগ্রহ করে লগইন করুন।';
+goToRegStep(3);
 }else if(e.code==='auth/network-request-failed'){
 msg='আপনার ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।';
 }else if(e.code==='auth/operation-not-allowed'){
@@ -1544,6 +1938,9 @@ history.replaceState({flinkoAuthPage:'login'},'',location.href);
 if(page!=='login')history.pushState({flinkoAuthPage:page},'',location.href);
 displayAuthForm(page);
 restoreAuthDraft(page);
+if(page==='register'){
+resetRegWizardState(getSavedRegStep());
+}
 }
 
 function renderUserData(){
