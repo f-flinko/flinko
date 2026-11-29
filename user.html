@@ -862,7 +862,7 @@ max-width:90%;text-align:center;box-shadow:0 8px 30px #000a;
 
 <div class="step-nav-row">
 <button type="button" class="wizard-btn-back" onclick="prevRegStep(3)">← Back</button>
-<button type="button" class="wizard-btn-primary" onclick="nextRegStep(3)">Next →</button>
+<button type="button" class="wizard-btn-primary" id="regStep3NextBtn" onclick="nextRegStep(3)">Next →</button>
 </div>
 </div>
 
@@ -2055,6 +2055,26 @@ function validEmail(email){
 return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
+/* CHECK IF EMAIL ALREADY HAS AN ACCOUNT BEFORE MOVING PAST STEP 3 */
+let isCheckingStep3Email=false;
+
+async function isEmailAlreadyRegistered(email){
+if(!auth)return false;
+try{
+const methods=await withTimeout(auth.fetchSignInMethodsForEmail(email),4000);
+if(Array.isArray(methods)&&methods.length>0)return true;
+}catch(e){}
+
+try{
+await withTimeout(auth.signInWithEmailAndPassword(email,'__FLINKO_CHECK_NON_EXISTENT_PASS__'),4500);
+return true;
+}catch(e){
+if(e&&e.code==='auth/user-not-found')return false;
+if(e&&(e.code==='auth/wrong-password'||e.code==='auth/invalid-credential'))return true;
+return false;
+}
+}
+
 /* 5-STEP ACCOUNT CREATION WIZARD LOGIC */
 let currentRegStep=1;
 let completedRegSteps=new Set();
@@ -2206,9 +2226,29 @@ function pushRegStepHistory(step){
 try{history.pushState({flinkoAuthPage:'register',flinkoRegStep:step},'',location.href);}catch(e){}
 }
 
-function nextRegStep(step){
+async function nextRegStep(step){
 authStatus('');
 if(!validateRegStep(step))return;
+
+if(step===3){
+if(isCheckingStep3Email)return;
+const email=filterEmailCharacters(document.getElementById('registerEmail').value).trim().toLowerCase();
+const nextBtn=document.getElementById('regStep3NextBtn');
+isCheckingStep3Email=true;
+if(nextBtn)nextBtn.disabled=true;
+authStatus('যাচাই করা হচ্ছে...','info');
+try{
+const exists=await isEmailAlreadyRegistered(email);
+if(exists){
+authStatus('এই ইমেইল ঠিকানা দিয়ে ইতোমধ্যে একটি অ্যাকাউন্ট তৈরি করা হয়েছে। অনুগ্রহ করে লগইন করুন।','error');
+return;
+}
+}finally{
+isCheckingStep3Email=false;
+if(nextBtn)nextBtn.disabled=false;
+}
+}
+
 saveAuthDraft('register');
 completedRegSteps.add(step);
 currentRegStep=Math.min(step+1,5);
@@ -2486,10 +2526,7 @@ toast('অভিনন্দন! আপনার অ্যাকাউন্ট 
 }catch(e){
 console.error(e);
 let msg='আপনার অ্যাকাউন্ট তৈরি করা সম্ভব হয়নি। অনুগ্রহ করে আবার চেষ্টা করুন।';
-if(e.code==='auth/email-already-in-use'){
-msg='এই ইমেইল ঠিকানা দিয়ে ইতোমধ্যে একটি অ্যাকাউন্ট তৈরি করা হয়েছে। অনুগ্রহ করে লগইন করুন।';
-goToRegStep(3);
-}else if(e.code==='auth/network-request-failed'){
+if(e.code==='auth/network-request-failed'){
 msg='আপনার ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।';
 }else if(e.code==='auth/operation-not-allowed'){
 msg='আপনার অ্যাকাউন্ট তৈরি করা সম্ভব হয়নি। অনুগ্রহ করে আবার চেষ্টা করুন।';
@@ -2598,6 +2635,8 @@ restoreAuthPage();
 /* FIREBASE AUTH + RESTORE PAGE */
 if(auth){
 auth.onAuthStateChanged(async user=>{
+if(isCheckingStep3Email&&!user)return;
+
 const loading=document.getElementById('authLoading');
 const login=document.getElementById('loginScreen');
 const app=document.getElementById('appScreen');
