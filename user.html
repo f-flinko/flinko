@@ -308,6 +308,8 @@ position:fixed;inset:0;z-index:11500;
 display:none;align-items:center;justify-content:center;padding:18px;
 background:rgba(0,0,0,0.74);
 backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+overscroll-behavior:contain;
+touch-action:none;
 }
 .picker-modal-backdrop.open{
 display:flex;animation:fade .16s ease;
@@ -320,12 +322,15 @@ border:1px solid rgba(195,95,115,0.42);
 background:linear-gradient(165deg,rgba(145,30,52,0.40) 0%,rgba(54,24,34,0.78) 45%,rgba(24,24,28,0.92) 100%);
 backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
 box-shadow:0 22px 55px rgba(0,0,0,0.85),inset 0 1px 0 rgba(255,255,255,0.14);
+overscroll-behavior:contain;
+touch-action:pan-y;
 }
 .picker-modal-header{
 display:flex;align-items:center;justify-content:space-between;gap:10px;
 padding:15px 18px;
 border-bottom:1px solid rgba(195,95,115,0.28);
 background:rgba(255,255,255,0.03);
+flex-shrink:0;
 }
 .picker-modal-title{
 font-size:16px;font-weight:700;color:#ffd45a;
@@ -338,7 +343,13 @@ display:flex;align-items:center;justify-content:center;
 font-size:15px;font-weight:700;flex-shrink:0;
 }
 .picker-options-list{
-overflow-y:auto;padding:10px 12px 14px;
+flex:1 1 auto;
+min-height:0;
+overflow-y:auto;
+-webkit-overflow-scrolling:touch;
+overscroll-behavior:contain;
+touch-action:pan-y;
+padding:10px 12px 14px;
 display:flex;flex-direction:column;gap:8px;
 }
 .picker-option-card{
@@ -348,6 +359,7 @@ text-align:left;font-size:15px;font-weight:600;color:#f5eaed;
 background:linear-gradient(165deg,rgba(145,30,52,0.24),rgba(34,34,38,0.66));
 border:1px solid rgba(195,95,115,0.28);
 transition:.16s ease;
+flex-shrink:0;
 }
 .picker-option-card:active{
 transform:scale(.985);
@@ -1167,6 +1179,8 @@ const cfg=PICKER_CONFIG[selectId]||{};
 titleEl.textContent=currentLanguage==='en'?(cfg.titleEn||'Select'):(cfg.titleBn||'নির্বাচন করুন');
 
 list.innerHTML='';
+list.scrollTop=0;
+
 Array.from(select.options).forEach(opt=>{
 const btn=document.createElement('button');
 btn.type='button';
@@ -1198,8 +1212,13 @@ const trigger=document.getElementById(selectId+'PickerBtn')||pickerTriggers.get(
 if(trigger)trigger.classList.add('open');
 
 modal.classList.add('open');
+requestAnimationFrame(()=>{
 const selectedCard=list.querySelector('.picker-option-card.selected');
-if(selectedCard)selectedCard.scrollIntoView({block:'center'});
+if(selectedCard){
+const targetScroll=selectedCard.offsetTop-(list.clientHeight/2)+(selectedCard.clientHeight/2);
+list.scrollTop=Math.max(0,targetScroll);
+}
+});
 }
 
 function closeCustomPicker(){
@@ -1217,6 +1236,38 @@ if(event.target&&event.target.id==='customPickerModal'){
 closeCustomPicker();
 }
 }
+
+(function attachPickerScrollGuard(){
+const modal=document.getElementById('customPickerModal');
+const list=document.getElementById('pickerOptionsList');
+if(!modal||!list)return;
+
+let listTouchStartY=0;
+
+list.addEventListener('touchstart',e=>{
+if(e.touches.length===1){
+listTouchStartY=e.touches[0].clientY;
+}
+},{passive:true});
+
+list.addEventListener('touchmove',e=>{
+if(e.touches.length!==1)return;
+e.stopPropagation();
+const deltaY=e.touches[0].clientY-listTouchStartY;
+const atTop=list.scrollTop<=0;
+const atBottom=list.scrollTop+list.clientHeight>=list.scrollHeight-1;
+
+if((atTop&&deltaY>0)||(atBottom&&deltaY<0)){
+if(e.cancelable)e.preventDefault();
+}
+},{passive:false});
+
+modal.addEventListener('touchmove',e=>{
+if(!e.target.closest('#pickerOptionsList')&&e.cancelable){
+e.preventDefault();
+}
+},{passive:false});
+})();
 
 document.addEventListener('keydown',event=>{
 if(event.key==='Escape'&&activePickerSelectId)closeCustomPicker();
@@ -2484,6 +2535,7 @@ return window.scrollY<=0;
 
 document.addEventListener('touchstart',e=>{
 if(e.touches.length!==1)return;
+if(e.target&&e.target.closest('#customPickerModal'))return;
 startY=e.touches[0].clientY;
 startX=e.touches[0].clientX;
 if(!canPull())return;
@@ -2495,6 +2547,7 @@ ptr.style.transition='opacity .1s ease';
 
 document.addEventListener('touchmove',e=>{
 if(e.touches.length!==1)return;
+if(e.target&&e.target.closest('#customPickerModal'))return;
 const currentY=e.touches[0].clientY;
 const currentX=e.touches[0].clientX;
 const moveY=currentY-startY;
