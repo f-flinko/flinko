@@ -1194,6 +1194,8 @@ payMethod:{titleBn:'পেমেন্ট মাধ্যম নির্বা�
 };
 const pickerTriggers=new Map();
 let activePickerSelectId=null;
+let pickerPushedHistory=false;
+let closingPickerFromHistory=false;
 
 function getSelectOptionLabel(option){
 if(!option)return '';
@@ -1220,6 +1222,11 @@ trigger.classList.toggle('is-placeholder',!value);
 
 function syncAllCustomPickers(){
 Object.keys(PICKER_CONFIG).forEach(syncCustomPickerTrigger);
+}
+
+function isPickerOpen(){
+const modal=document.getElementById('customPickerModal');
+return Boolean(modal&&modal.classList.contains('open'));
 }
 
 function openCustomPicker(selectId){
@@ -1273,6 +1280,13 @@ const trigger=document.getElementById(selectId+'PickerBtn')||pickerTriggers.get(
 if(trigger)trigger.classList.add('open');
 
 modal.classList.add('open');
+if(!pickerPushedHistory){
+try{
+history.pushState({flinkoPickerOpen:true,flinkoAuthPage:currentAuthPage},'',location.href);
+pickerPushedHistory=true;
+}catch(e){pickerPushedHistory=false;}
+}
+
 requestAnimationFrame(()=>{
 const selectedCard=list.querySelector('.picker-option-card.selected');
 if(selectedCard){
@@ -1282,13 +1296,25 @@ list.scrollTop=Math.max(0,targetScroll);
 });
 }
 
-function closeCustomPicker(){
+function closeCustomPicker(fromPopstate=false){
 const modal=document.getElementById('customPickerModal');
 if(modal)modal.classList.remove('open');
 if(activePickerSelectId){
 const trigger=document.getElementById(activePickerSelectId+'PickerBtn')||pickerTriggers.get(activePickerSelectId);
 if(trigger)trigger.classList.remove('open');
 activePickerSelectId=null;
+}
+
+if(fromPopstate){
+pickerPushedHistory=false;
+return;
+}
+
+if(pickerPushedHistory){
+pickerPushedHistory=false;
+closingPickerFromHistory=true;
+try{history.back();}
+catch(e){closingPickerFromHistory=false;}
 }
 }
 
@@ -2068,17 +2094,26 @@ return true;
 return true;
 }
 
+function pushRegStepHistory(step){
+try{history.pushState({flinkoAuthPage:'register',flinkoRegStep:step},'',location.href);}catch(e){}
+}
+
 function nextRegStep(step){
 authStatus('');
 if(!validateRegStep(step))return;
 completedRegSteps.add(step);
 currentRegStep=Math.min(step+1,5);
 saveRegStep(currentRegStep);
+pushRegStepHistory(currentRegStep);
 updateStepperUI();
 }
 
 function prevRegStep(step){
 authStatus('');
+if(step<=1){
+displayAuthForm('login');
+return;
+}
 currentRegStep=Math.max(step-1,1);
 saveRegStep(currentRegStep);
 updateStepperUI();
@@ -2088,6 +2123,7 @@ function goToRegStep(targetStep){
 authStatus('');
 currentRegStep=Math.min(Math.max(targetStep,1),5);
 saveRegStep(currentRegStep);
+pushRegStepHistory(currentRegStep);
 updateStepperUI();
 }
 
@@ -2142,8 +2178,8 @@ applyLanguage();
 }
 
 function showLoginForm(){
-if(currentAuthPage!=='login'&&history.state&&history.state.flinkoAuthPage){
-history.back();
+if(currentAuthPage==='register'&&currentRegStep>1){
+prevRegStep(currentRegStep);
 return;
 }
 displayAuthForm('login');
@@ -2152,7 +2188,7 @@ displayAuthForm('login');
 function showRegisterForm(){
 if(currentAuthPage==='register')return;
 saveRegStep(1);
-try{history.pushState({flinkoAuthPage:'register'},'',location.href)}catch(e){}
+try{history.pushState({flinkoAuthPage:'register',flinkoRegStep:1},'',location.href)}catch(e){}
 displayAuthForm('register');
 }
 
@@ -2163,9 +2199,28 @@ displayAuthForm('forgot');
 }
 
 window.addEventListener('popstate',function(event){
+if(closingPickerFromHistory){
+closingPickerFromHistory=false;
+return;
+}
+
+if(isPickerOpen()){
+closeCustomPicker(true);
+return;
+}
+
 if(currentUser)return;
 const loginVisible=document.getElementById('loginScreen').style.display!=='none';
 if(!loginVisible)return;
+
+if(currentAuthPage==='register'&&currentRegStep>1){
+currentRegStep=currentRegStep-1;
+saveRegStep(currentRegStep);
+updateStepperUI();
+authStatus('');
+return;
+}
+
 let page='login';
 if(event.state&&['login','register','forgot'].includes(event.state.flinkoAuthPage)){
 page=event.state.flinkoAuthPage;
