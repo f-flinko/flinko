@@ -1437,6 +1437,14 @@ register:['registerFirstName','registerLastName','registerDob','dobDay','dobMont
 forgot:['forgotEmail']
 };
 
+const REG_STEP_INPUTS={
+1:['registerFirstName','registerLastName'],
+2:['registerDob','dobDay','dobMonth','dobYear','registerGender'],
+3:['registerEmail'],
+4:['registerPassword','confirmPassword'],
+5:[]
+};
+
 function getAuthDrafts(){
 try{return JSON.parse(sessionStorage.getItem(AUTH_DRAFT_KEY)||'{}')}
 catch(e){return {}}
@@ -1452,6 +1460,26 @@ if(input)drafts[page][id]=input.value;
 });
 try{sessionStorage.setItem(AUTH_DRAFT_KEY,JSON.stringify(drafts))}
 catch(e){console.error('Draft save error:',e)}
+}
+
+function clearRegStepInputs(step){
+const ids=REG_STEP_INPUTS[step]||[];
+ids.forEach(id=>{
+const input=document.getElementById(id);
+if(input)input.value='';
+});
+if(step===2){
+updateDobDayOptions(false);
+}
+const drafts=getAuthDrafts();
+if(drafts.register){
+ids.forEach(id=>{
+delete drafts.register[id];
+});
+try{sessionStorage.setItem(AUTH_DRAFT_KEY,JSON.stringify(drafts))}catch(e){}
+}
+completedRegSteps.delete(step);
+syncAllCustomPickers();
 }
 
 function restoreAuthDraft(page){
@@ -1500,6 +1528,11 @@ if(input)input.value='';
 });
 if(page==='register'){
 updateDobDayOptions(false);
+}
+const drafts=getAuthDrafts();
+if(drafts[page]){
+delete drafts[page];
+try{sessionStorage.setItem(AUTH_DRAFT_KEY,JSON.stringify(drafts))}catch(e){}
 }
 syncAllCustomPickers();
 }
@@ -2122,8 +2155,9 @@ updateStepperUI();
 
 function prevRegStep(step){
 authStatus('');
-saveAuthDraft('register');
+clearRegStepInputs(step);
 if(step<=1){
+clearAuthFormInputs('register');
 displayAuthForm('login');
 return;
 }
@@ -2196,17 +2230,26 @@ applyLanguage();
 }
 
 function showLoginForm(){
-saveAuthDraft(currentAuthPage);
-if(currentAuthPage==='register'&&currentRegStep>1){
+if(currentAuthPage==='register'){
+clearRegStepInputs(currentRegStep);
+if(currentRegStep>1){
 prevRegStep(currentRegStep);
 return;
+}
+clearAuthFormInputs('register');
+}else if(currentAuthPage){
+clearAuthFormInputs(currentAuthPage);
 }
 try{history.replaceState({flinkoAuthPage:'login',flinkoBaseLogin:true},'',location.href)}catch(e){}
 displayAuthForm('login');
 }
 
 function showRegisterForm(){
+if(currentAuthPage==='login'){
+clearAuthFormInputs('login');
+}else if(currentAuthPage){
 saveAuthDraft(currentAuthPage);
+}
 if(currentAuthPage==='register')return;
 saveRegStep(1);
 try{history.pushState({flinkoAuthPage:'register',flinkoRegStep:1},'',location.href)}catch(e){}
@@ -2214,7 +2257,11 @@ displayAuthForm('register');
 }
 
 function showForgotForm(){
+if(currentAuthPage==='login'){
+clearAuthFormInputs('login');
+}else if(currentAuthPage){
 saveAuthDraft(currentAuthPage);
+}
 if(currentAuthPage==='forgot')return;
 try{history.pushState({flinkoAuthPage:'forgot'},'',location.href)}catch(e){}
 displayAuthForm('forgot');
@@ -2235,9 +2282,8 @@ if(currentUser)return;
 const loginVisible=document.getElementById('loginScreen').style.display!=='none';
 if(!loginVisible)return;
 
-saveAuthDraft(currentAuthPage);
-
 if(currentAuthPage==='register'){
+clearRegStepInputs(currentRegStep);
 if(currentRegStep>1){
 currentRegStep=currentRegStep-1;
 saveRegStep(currentRegStep);
@@ -2246,9 +2292,14 @@ updateStepperUI();
 authStatus('');
 return;
 }
+clearAuthFormInputs('register');
 try{history.replaceState({flinkoAuthPage:'login',flinkoBaseLogin:true},'',location.href)}catch(e){}
 displayAuthForm('login');
 return;
+}
+
+if(currentAuthPage){
+clearAuthFormInputs(currentAuthPage);
 }
 
 let page='login';
