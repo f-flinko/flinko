@@ -1103,20 +1103,62 @@ slot.replaceChildren(tpl.content.cloneNode(true));
 }catch(e){console.error('Logo mount error:',e)}
 })();
 
-/* POPULATE DOB DAY & YEAR OPTIONS */
-(function populateDobSelects(){
-try{
+/* DYNAMIC DOB DAY COUNT BY MONTH & YEAR */
+function getDaysInMonth(yearStr, monthStr){
+const monthNum=Number(monthStr);
+if(!monthNum||monthNum<1||monthNum>12)return 31;
+
+const yearNum=Number(yearStr);
+if(yearNum&&Number.isInteger(yearNum)){
+return new Date(yearNum,monthNum,0).getDate();
+}
+
+if(monthNum===2)return 29;
+if([4,6,9,11].includes(monthNum))return 30;
+return 31;
+}
+
+function updateDobDayOptions(preserveSelected=true){
 const daySel=document.getElementById('dobDay');
+const monthSel=document.getElementById('dobMonth');
 const yearSel=document.getElementById('dobYear');
-if(daySel){
-for(let d=1;d<=31;d++){
+if(!daySel)return;
+
+const maxDays=getDaysInMonth(yearSel?.value||'',monthSel?.value||'');
+const previousDay=preserveSelected?String(daySel.value||''):'';
+
+const placeholderOpt=daySel.options[0];
+daySel.innerHTML='';
+if(placeholderOpt){
+daySel.appendChild(placeholderOpt);
+}else{
+const defOpt=document.createElement('option');
+defOpt.value='';
+defOpt.textContent='Day';
+daySel.appendChild(defOpt);
+}
+
+for(let d=1;d<=maxDays;d++){
 const v=String(d).padStart(2,'0');
 const opt=document.createElement('option');
 opt.value=v;
 opt.textContent=v;
 daySel.appendChild(opt);
 }
+
+if(previousDay&&Number(previousDay)<=maxDays){
+daySel.value=previousDay;
+}else{
+daySel.value='';
 }
+
+syncCustomPickerTrigger('dobDay');
+}
+
+/* POPULATE DOB DAY & YEAR OPTIONS */
+(function populateDobSelects(){
+try{
+const yearSel=document.getElementById('dobYear');
 if(yearSel){
 const maxYear=new Date().getFullYear();
 for(let y=maxYear;y>=1925;y--){
@@ -1126,6 +1168,7 @@ opt.textContent=String(y);
 yearSel.appendChild(opt);
 }
 }
+updateDobDayOptions(false);
 }catch(e){console.error('DOB populate error:',e)}
 })();
 
@@ -1168,6 +1211,9 @@ Object.keys(PICKER_CONFIG).forEach(syncCustomPickerTrigger);
 }
 
 function openCustomPicker(selectId){
+if(selectId==='dobDay'){
+updateDobDayOptions(true);
+}
 const select=document.getElementById(selectId);
 const modal=document.getElementById('customPickerModal');
 const list=document.getElementById('pickerOptionsList');
@@ -1198,7 +1244,10 @@ btn.append(txt,radio);
 btn.onclick=()=>{
 select.value=opt.value;
 syncCustomPickerTrigger(selectId);
-if(selectId==='dobDay'||selectId==='dobMonth'||selectId==='dobYear'){
+if(selectId==='dobMonth'||selectId==='dobYear'){
+updateDobDayOptions(true);
+syncDobFromParts();
+}else if(selectId==='dobDay'){
 syncDobFromParts();
 }else if(selectId==='registerGender'){
 saveAuthDraft('register');
@@ -1305,7 +1354,12 @@ const parts=String(hidden.value||'').split('-');
 if(parts.length===3){
 ySel.value=parts[0]||'';
 mSel.value=parts[1]||'';
-dSel.value=parts[2]||'';
+updateDobDayOptions(false);
+const maxDays=getDaysInMonth(ySel.value,mSel.value);
+const candidateDay=parts[2]||'';
+dSel.value=(candidateDay&&Number(candidateDay)<=maxDays)?candidateDay:'';
+}else{
+updateDobDayOptions(true);
 }
 syncAllCustomPickers();
 }
@@ -1396,6 +1450,7 @@ const ySel=document.getElementById('dobYear');
 if(dSel)dSel.value='';
 if(mSel)mSel.value='';
 if(ySel)ySel.value='';
+updateDobDayOptions(false);
 }
 syncAllCustomPickers();
 }
@@ -1682,6 +1737,7 @@ el.setAttribute(attr,currentLanguage==='en'?translateText(original):restoreBangl
 const continueBtn=document.getElementById('forgotContinueBtn');
 if(continueBtn)continueBtn.textContent=currentLanguage==='en'?'Send Reset Link':'রিসেট লিংক পাঠান';
 
+updateDobDayOptions(true);
 syncAllCustomPickers();
 applyConfirmLanguage();
 }catch(e){console.error('Language apply error:',e)}
