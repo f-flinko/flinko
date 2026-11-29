@@ -1377,8 +1377,9 @@ const d=document.getElementById('dobDay')?.value||'';
 const m=document.getElementById('dobMonth')?.value||'';
 const y=document.getElementById('dobYear')?.value||'';
 const hidden=document.getElementById('registerDob');
-if(!hidden)return;
+if(hidden){
 hidden.value=(y && m && d)?`${y}-${m}-${d}`:'';
+}
 saveAuthDraft('register');
 }
 
@@ -1432,7 +1433,7 @@ return (s>=1&&s<=5)?s:1;
 /* AUTH INPUT REFRESH SAVE SYSTEM */
 const AUTH_PAGE_INPUTS={
 login:['loginEmail','loginPassword'],
-register:['registerFirstName','registerLastName','registerDob','registerGender','registerEmail','registerPassword','confirmPassword'],
+register:['registerFirstName','registerLastName','registerDob','dobDay','dobMonth','dobYear','registerGender','registerEmail','registerPassword','confirmPassword'],
 forgot:['forgotEmail']
 };
 
@@ -1444,7 +1445,7 @@ catch(e){return {}}
 function saveAuthDraft(page){
 if(!AUTH_PAGE_INPUTS[page])return;
 const drafts=getAuthDrafts();
-drafts[page]={};
+drafts[page]={...(drafts[page]||{})};
 AUTH_PAGE_INPUTS[page].forEach(id=>{
 const input=document.getElementById(id);
 if(input)drafts[page][id]=input.value;
@@ -1463,7 +1464,23 @@ input.value=(id==='registerFirstName'||id==='registerLastName')?filterNameCharac
 }
 });
 if(page==='register'){
+const ySel=document.getElementById('dobYear');
+const mSel=document.getElementById('dobMonth');
+const dSel=document.getElementById('dobDay');
+const hiddenDob=document.getElementById('registerDob');
+if(ySel&&typeof saved.dobYear==='string')ySel.value=saved.dobYear;
+if(mSel&&typeof saved.dobMonth==='string')mSel.value=saved.dobMonth;
+updateDobDayOptions(false);
+if(dSel&&typeof saved.dobDay==='string'){
+const maxDays=getDaysInMonth(ySel?.value||'',mSel?.value||'');
+dSel.value=(saved.dobDay&&Number(saved.dobDay)<=maxDays)?saved.dobDay:'';
+}
+if(hiddenDob&&!(ySel?.value&&mSel?.value&&dSel?.value)&&typeof saved.registerDob==='string'){
+hiddenDob.value=saved.registerDob;
 restoreDobPartsFromHidden();
+}else if(hiddenDob){
+hiddenDob.value=(ySel?.value&&mSel?.value&&dSel?.value)?`${ySel.value}-${mSel.value}-${dSel.value}`:'';
+}
 }
 syncAllCustomPickers();
 }
@@ -1482,12 +1499,6 @@ const input=document.getElementById(id);
 if(input)input.value='';
 });
 if(page==='register'){
-const dSel=document.getElementById('dobDay');
-const mSel=document.getElementById('dobMonth');
-const ySel=document.getElementById('dobYear');
-if(dSel)dSel.value='';
-if(mSel)mSel.value='';
-if(ySel)ySel.value='';
 updateDobDayOptions(false);
 }
 syncAllCustomPickers();
@@ -2167,6 +2178,7 @@ if(page==='login'){
 titleEl.textContent=currentLanguage==='en'?'Welcome Flinko!':'Flinko-তে স্বাগতম!';
 subEl.textContent=currentLanguage==='en'?'Log in to your account':'আপনার একাউন্ট লগইন করুন';
 }else if(page==='register'){
+restoreAuthDraft('register');
 resetRegWizardState(getSavedRegStep());
 }else{
 titleEl.textContent=currentLanguage==='en'?'Forgot Password':'পাসওয়ার্ড ভুলে গেছেন';
