@@ -2182,6 +2182,7 @@ if(currentAuthPage==='register'&&currentRegStep>1){
 prevRegStep(currentRegStep);
 return;
 }
+try{history.replaceState({flinkoAuthPage:'login',flinkoBaseLogin:true},'',location.href)}catch(e){}
 displayAuthForm('login');
 }
 
@@ -2213,11 +2214,16 @@ if(currentUser)return;
 const loginVisible=document.getElementById('loginScreen').style.display!=='none';
 if(!loginVisible)return;
 
-if(currentAuthPage==='register'&&currentRegStep>1){
+if(currentAuthPage==='register'){
+if(currentRegStep>1){
 currentRegStep=currentRegStep-1;
 saveRegStep(currentRegStep);
 updateStepperUI();
 authStatus('');
+return;
+}
+try{history.replaceState({flinkoAuthPage:'login',flinkoBaseLogin:true},'',location.href)}catch(e){}
+displayAuthForm('login');
 return;
 }
 
@@ -2553,8 +2559,7 @@ const page=['register','forgot'].includes(saved)?saved:'login';
 
 clearAllAuthInputs();
 try{
-history.replaceState({flinkoAuthPage:'login'},'',location.href);
-if(page!=='login')history.pushState({flinkoAuthPage:page},'',location.href);
+history.replaceState({flinkoAuthPage:'login',flinkoBaseLogin:true},'',location.href);
 }catch(e){}
 displayAuthForm(page);
 restoreAuthDraft(page);
