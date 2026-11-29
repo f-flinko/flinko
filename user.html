@@ -2112,6 +2112,7 @@ try{history.pushState({flinkoAuthPage:'register',flinkoRegStep:step},'',location
 function nextRegStep(step){
 authStatus('');
 if(!validateRegStep(step))return;
+saveAuthDraft('register');
 completedRegSteps.add(step);
 currentRegStep=Math.min(step+1,5);
 saveRegStep(currentRegStep);
@@ -2121,20 +2122,24 @@ updateStepperUI();
 
 function prevRegStep(step){
 authStatus('');
+saveAuthDraft('register');
 if(step<=1){
 displayAuthForm('login');
 return;
 }
 currentRegStep=Math.max(step-1,1);
 saveRegStep(currentRegStep);
+restoreAuthDraft('register');
 updateStepperUI();
 }
 
 function goToRegStep(targetStep){
 authStatus('');
+saveAuthDraft('register');
 currentRegStep=Math.min(Math.max(targetStep,1),5);
 saveRegStep(currentRegStep);
 pushRegStepHistory(currentRegStep);
+restoreAuthDraft('register');
 updateStepperUI();
 }
 
@@ -2152,9 +2157,8 @@ updateStepperUI();
 let currentAuthPage='login';
 
 function displayAuthForm(page){
-if(page!==currentAuthPage){
-clearAuthFormInputs(currentAuthPage);
-clearAuthFormInputs(page);
+if(currentAuthPage){
+saveAuthDraft(currentAuthPage);
 }
 currentAuthPage=page;
 saveAuthPage(page);
@@ -2177,12 +2181,14 @@ if(subEl)subEl.style.display=isReg?'none':'block';
 if(page==='login'){
 titleEl.textContent=currentLanguage==='en'?'Welcome Flinko!':'Flinko-তে স্বাগতম!';
 subEl.textContent=currentLanguage==='en'?'Log in to your account':'আপনার একাউন্ট লগইন করুন';
+restoreAuthDraft('login');
 }else if(page==='register'){
 restoreAuthDraft('register');
 resetRegWizardState(getSavedRegStep());
 }else{
 titleEl.textContent=currentLanguage==='en'?'Forgot Password':'পাসওয়ার্ড ভুলে গেছেন';
 subEl.textContent=currentLanguage==='en'?'Enter your Email Address':'আপনার ইমেইল ঠিকানা লিখুন';
+restoreAuthDraft('forgot');
 }
 
 authStatus('');
@@ -2190,6 +2196,7 @@ applyLanguage();
 }
 
 function showLoginForm(){
+saveAuthDraft(currentAuthPage);
 if(currentAuthPage==='register'&&currentRegStep>1){
 prevRegStep(currentRegStep);
 return;
@@ -2199,6 +2206,7 @@ displayAuthForm('login');
 }
 
 function showRegisterForm(){
+saveAuthDraft(currentAuthPage);
 if(currentAuthPage==='register')return;
 saveRegStep(1);
 try{history.pushState({flinkoAuthPage:'register',flinkoRegStep:1},'',location.href)}catch(e){}
@@ -2206,6 +2214,7 @@ displayAuthForm('register');
 }
 
 function showForgotForm(){
+saveAuthDraft(currentAuthPage);
 if(currentAuthPage==='forgot')return;
 try{history.pushState({flinkoAuthPage:'forgot'},'',location.href)}catch(e){}
 displayAuthForm('forgot');
@@ -2226,10 +2235,13 @@ if(currentUser)return;
 const loginVisible=document.getElementById('loginScreen').style.display!=='none';
 if(!loginVisible)return;
 
+saveAuthDraft(currentAuthPage);
+
 if(currentAuthPage==='register'){
 if(currentRegStep>1){
 currentRegStep=currentRegStep-1;
 saveRegStep(currentRegStep);
+restoreAuthDraft('register');
 updateStepperUI();
 authStatus('');
 return;
@@ -2569,7 +2581,6 @@ try{
 const saved=sessionStorage.getItem(AUTH_PAGE_KEY);
 const page=['register','forgot'].includes(saved)?saved:'login';
 
-clearAllAuthInputs();
 try{
 history.replaceState({flinkoAuthPage:'login',flinkoBaseLogin:true},'',location.href);
 }catch(e){}
