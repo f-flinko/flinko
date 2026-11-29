@@ -259,14 +259,30 @@ margin-top:0;padding:10px 10px;font-size:13px;
 border-color:#ffd56c;
 box-shadow:0 0 0 3px #ffce5a20;
 }
-select.wizard-input{
+
+/* SELECT CARDS MATCHED TO APP GLASS THEME */
+select.wizard-input,
+select.field{
 appearance:none;-webkit-appearance:none;
-background-color:rgba(28,24,32,0.92);
-background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23e8d6dc' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-background-repeat:no-repeat;background-position:right 10px center;padding-right:28px;
+background:linear-gradient(165deg,rgba(145,30,52,0.34),rgba(34,34,38,0.68)),rgba(28,22,28,0.9);
+backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+border:1px solid rgba(195,95,115,0.36);
+color:#f5eaed;font-weight:600;
+box-shadow:0 8px 20px rgba(0,0,0,0.45),inset 0 1px 0 rgba(255,255,255,0.12);
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23ffd45a' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"),linear-gradient(165deg,rgba(145,30,52,0.34),rgba(34,34,38,0.68));
+background-repeat:no-repeat,no-repeat;
+background-position:right 11px center,center;
+background-size:16px 16px,100% 100%;
+padding-right:30px;
 }
-select.wizard-input option{
-background:#1a141c;color:#fff;
+select.wizard-input:focus,
+select.field:focus{
+border-color:#ffd56c;
+box-shadow:0 0 0 3px rgba(255,212,90,0.22),0 10px 24px rgba(0,0,0,0.55);
+}
+select.wizard-input option,
+select.field option{
+background:#22161d;color:#f5eaed;
 }
 
 /* PASAPASI BACK & NEXT BUTTON ROW */
