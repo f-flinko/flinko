@@ -641,6 +641,9 @@ max-width:90%;text-align:center;box-shadow:0 8px 30px #000a;
 </div>
 </div>
 <button type="button" class="wizard-btn-primary" onclick="nextRegStep(1)">Next →</button>
+<div class="wizard-footer-link" id="regStep1LoginLink">
+<button type="button" class="auth-link" onclick="showLoginForm()">Already have an account? Login</button>
+</div>
 </div>
 
 <!-- Step 2: Date of Birth and Gender -->
@@ -781,10 +784,6 @@ max-width:90%;text-align:center;box-shadow:0 8px 30px #000a;
 <button type="button" class="wizard-btn-back" onclick="prevRegStep(5)">← Back</button>
 <button type="button" class="wizard-btn-primary" id="createAccountSubmitBtn" onclick="registerAccount()">Create Account</button>
 </div>
-</div>
-
-<div class="wizard-footer-link">
-<button type="button" class="auth-link" onclick="showLoginForm()">Already have an account? Login</button>
 </div>
 </div>
 
@@ -1578,6 +1577,11 @@ dot.textContent=String(i);
 }else{
 dot.textContent=String(i);
 }
+}
+
+const step1LoginLink=document.getElementById('regStep1LoginLink');
+if(step1LoginLink){
+step1LoginLink.style.display=(currentRegStep===1)?'block':'none';
 }
 
 if(currentRegStep===5){
