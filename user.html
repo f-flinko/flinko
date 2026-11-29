@@ -1660,6 +1660,12 @@ const translations={
 'শেষ নাম কমপক্ষে ২ অক্ষরের হতে হবে।':'Last name must be at least 2 characters.',
 'নামের ঘরে শুধুমাত্র বাংলা, ইংরেজি অক্ষর ও স্পেস ব্যবহার করুন।':'Only Bangla letters, English letters, and spaces are allowed in the name.',
 'অনুগ্রহ করে আপনার জন্মতারিখ নির্বাচন করুন।':'Please select your date of birth.',
+'অনুগ্রহ করে আপনার জন্মতারিখের দিন নির্বাচন করুন।':'Please select your birth day.',
+'অনুগ্রহ করে আপনার জন্মতারিখের মাস নির্বাচন করুন।':'Please select your birth month.',
+'অনুগ্রহ করে আপনার জন্মতারিখের বছর নির্বাচন করুন।':'Please select your birth year.',
+'অনুগ্রহ করে আপনার জন্মতারিখের দিন ও মাস নির্বাচন করুন।':'Please select your birth day and month.',
+'অনুগ্রহ করে আপনার জন্মতারিখের দিন ও বছর নির্বাচন করুন।':'Please select your birth day and year.',
+'অনুগ্রহ করে আপনার জন্মতারিখের মাস ও বছর নির্বাচন করুন।':'Please select your birth month and year.',
 'অনুগ্রহ করে আপনার লিঙ্গ নির্বাচন করুন।':'Please select your gender.',
 
 'অনুগ্রহ করে আপনার ইমেইল ঠিকানা লিখুন।':'Please enter your email address.',
@@ -2104,9 +2110,26 @@ return true;
 
 if(step===2){
 syncDobFromParts();
+const day=document.getElementById('dobDay')?.value.trim()||'';
+const month=document.getElementById('dobMonth')?.value.trim()||'';
+const year=document.getElementById('dobYear')?.value.trim()||'';
 const dob=document.getElementById('registerDob').value.trim();
 const gender=document.getElementById('registerGender').value.trim();
-if(!dob){authStatus('অনুগ্রহ করে আপনার জন্মতারিখ নির্বাচন করুন।','error');return false;}
+
+if(!day && !month && !year){
+authStatus('অনুগ্রহ করে আপনার জন্মতারিখ নির্বাচন করুন।','error');
+return false;
+}
+
+if(!dob){
+const missing=[];
+if(!day)missing.push('দিন');
+if(!month)missing.push('মাস');
+if(!year)missing.push('বছর');
+authStatus(`অনুগ্রহ করে আপনার জন্মতারিখের ${missing.join(' ও ')} নির্বাচন করুন।`,'error');
+return false;
+}
+
 if(!gender){authStatus('অনুগ্রহ করে আপনার লিঙ্গ নির্বাচন করুন।','error');return false;}
 return true;
 }
