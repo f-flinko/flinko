@@ -862,7 +862,7 @@ max-width:90%;text-align:center;box-shadow:0 8px 30px #000a;
 
 <div class="step-nav-row">
 <button type="button" class="wizard-btn-back" onclick="prevRegStep(3)">← Back</button>
-<button type="button" class="wizard-btn-primary" id="regStep3NextBtn" onclick="nextRegStep(3)">Next →</button>
+<button type="button" class="wizard-btn-primary" onclick="nextRegStep(3)">Next →</button>
 </div>
 </div>
 
@@ -1930,7 +1930,6 @@ let currentAppPage='homePage';
 let appSettings={dailyBonus:10,adReward:0,minWithdraw:0};
 let userData={balance:0};
 let hasHandledInitialAuthState=false;
-let isCheckingStep3Email=false;
 
 /* NAME VALIDATION */
 const NAME_ALLOWED_REGEX=/^[A-Za-z\u0981-\u0983\u0985-\u09B9\u09BC\u09BE-\u09CD\u09CE\u09D7\u09DC-\u09DF\u09E0-\u09E3\u09F0-\u09F1 ]+$/u;
@@ -2054,35 +2053,6 @@ authStatusTimer=setTimeout(()=>{s.style.display='none'},3500);
 
 function validEmail(email){
 return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-}
-
-/* CHECK IF EMAIL ALREADY HAS AN ACCOUNT (AUTH + FIRESTORE USERS) */
-async function isEmailAlreadyRegistered(email){
-const normalized=String(email||'').trim().toLowerCase();
-if(!normalized)return false;
-
-if(auth){
-try{
-const methods=await withTimeout(auth.fetchSignInMethodsForEmail(normalized),4500);
-if(Array.isArray(methods)&&methods.length>0)return true;
-}catch(e){
-console.error('Auth email check error:',e);
-}
-}
-
-if(db){
-try{
-const snap=await withTimeout(
-db.collection('users').where('email','==',normalized).limit(1).get(),
-4500
-);
-if(!snap.empty)return true;
-}catch(e){
-console.error('Firestore email check error:',e);
-}
-}
-
-return false;
 }
 
 /* 5-STEP ACCOUNT CREATION WIZARD LOGIC */
@@ -2236,29 +2206,9 @@ function pushRegStepHistory(step){
 try{history.pushState({flinkoAuthPage:'register',flinkoRegStep:step},'',location.href);}catch(e){}
 }
 
-async function nextRegStep(step){
-if(isCheckingStep3Email)return;
+function nextRegStep(step){
 authStatus('');
 if(!validateRegStep(step))return;
-
-if(step===3){
-const email=filterEmailCharacters(document.getElementById('registerEmail').value).trim().toLowerCase();
-const nextBtn=document.getElementById('regStep3NextBtn');
-isCheckingStep3Email=true;
-if(nextBtn)nextBtn.disabled=true;
-
-try{
-const exists=await isEmailAlreadyRegistered(email);
-if(exists){
-authStatus('এই ইমেইল ঠিকানা দিয়ে ইতোমধ্যে একটি অ্যাকাউন্ট তৈরি করা হয়েছে। অনুগ্রহ করে লগইন করুন।','error');
-return;
-}
-}finally{
-isCheckingStep3Email=false;
-if(nextBtn)nextBtn.disabled=false;
-}
-}
-
 saveAuthDraft('register');
 completedRegSteps.add(step);
 currentRegStep=Math.min(step+1,5);
@@ -2536,7 +2486,10 @@ toast('অভিনন্দন! আপনার অ্যাকাউন্ট 
 }catch(e){
 console.error(e);
 let msg='আপনার অ্যাকাউন্ট তৈরি করা সম্ভব হয়নি। অনুগ্রহ করে আবার চেষ্টা করুন।';
-if(e.code==='auth/network-request-failed'){
+if(e.code==='auth/email-already-in-use'){
+msg='এই ইমেইল ঠিকানা দিয়ে ইতোমধ্যে একটি অ্যাকাউন্ট তৈরি করা হয়েছে। অনুগ্রহ করে লগইন করুন।';
+goToRegStep(3);
+}else if(e.code==='auth/network-request-failed'){
 msg='আপনার ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।';
 }else if(e.code==='auth/operation-not-allowed'){
 msg='আপনার অ্যাকাউন্ট তৈরি করা সম্ভব হয়নি। অনুগ্রহ করে আবার চেষ্টা করুন।';
