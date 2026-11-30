@@ -510,15 +510,17 @@ background:rgba(255,255,255,0.06);color:#fff;font-weight:700;margin-top:10px;
 }
 
 /* MAIN APP */
-.app-shell{max-width:560px;margin:auto;padding:76px 8px 92px;background:#000000;will-change:transform}
+.app-shell{max-width:560px;margin:auto;padding:76px 8px 92px;background:#000000}
+.app-content{will-change:transform}
 header{
-position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:45;
+position:fixed;top:0;left:0;right:0;z-index:45;
 width:100%;max-width:560px;
 display:flex;align-items:center;justify-content:space-between;gap:8px;
-margin:0;padding:6px 10px 6px 4px;
-background:rgba(0,0,0,0.72);
-backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+margin:0 auto;padding:6px 10px 6px 4px;
+background:rgba(0,0,0,0.82);
+backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
 border-bottom:1px solid rgba(195,95,115,0.18);
+transform:translateZ(0);
 pointer-events:auto;
 }
 .logo{font:800 17px Poppins;letter-spacing:.2px;line-height:1;display:inline-flex;align-items:center}
@@ -1046,6 +1048,7 @@ header .logo .flinko-wordmark{font-size:29px}
 </div>
 </header>
 
+<div id="appContent" class="app-content">
 <!-- HOME DASHBOARD -->
 <main id="homePage" class="page active">
 </main>
@@ -1097,6 +1100,7 @@ header .logo .flinko-wordmark{font-size:29px}
 <button class="logout" onclick="logout()">Log Out</button>
 </div>
 </main>
+</div>
 </div>
 
 <nav class="bottom-nav" id="bottomNav" style="display:none">
@@ -2753,6 +2757,7 @@ toast('ডেটাবেস সংযোগে সমস্যা হয়েছ�
 const ptr=document.getElementById('ptrIndicator');
 const circle=document.getElementById('ptrCircle');
 const appShell=document.getElementById('appScreen');
+const appContent=document.getElementById('appContent')||appShell;
 const maxCircumference=66;
 const threshold=82;
 
@@ -2763,7 +2768,7 @@ let refreshing=false;
 let pullDistance=0;
 
 function canPull(){
-if(refreshing||!ptr||!circle||!appShell)return false;
+if(refreshing||!ptr||!circle||!appShell||!appContent)return false;
 if(!currentUser)return false;
 if(document.body.classList.contains('auth-refresh-locked'))return false;
 if(appShell.style.display==='none')return false;
@@ -2780,7 +2785,7 @@ startX=e.touches[0].clientX;
 if(!canPull())return;
 pulling=true;
 pullDistance=0;
-appShell.style.transition='none';
+appContent.style.transition='none';
 ptr.style.transition='opacity .1s ease';
 },{passive:true});
 
@@ -2809,7 +2814,7 @@ if(moveY<=0){
 pullDistance=0;
 ptr.style.opacity='0';
 ptr.style.top='-65px';
-appShell.style.transform='translateY(0px)';
+appContent.style.transform='translateY(0px)';
 return;
 }
 
@@ -2823,7 +2828,7 @@ ptr.style.opacity=String(Math.min(progress*1.3,1));
 ptr.style.top=topPos+'px';
 circle.style.strokeDashoffset=String(maxCircumference-(maxCircumference*0.78*progress));
 circle.parentElement.style.transform=`rotate(${-90+progress*270}deg)`;
-appShell.style.transform=`translateY(${pullDistance*0.42}px)`;
+appContent.style.transform=`translateY(${pullDistance*0.42}px)`;
 }
 },{passive:false});
 
@@ -2831,7 +2836,7 @@ document.addEventListener('touchend',async()=>{
 if(!pulling)return;
 pulling=false;
 
-appShell.style.transition='transform .25s ease';
+appContent.style.transition='transform .25s ease';
 ptr.style.transition='top .25s ease, opacity .25s ease';
 
 if(pullDistance>=threshold&&!refreshing){
@@ -2839,7 +2844,7 @@ refreshing=true;
 ptr.classList.add('ptr-refreshing');
 ptr.style.top='20px';
 ptr.style.opacity='1';
-appShell.style.transform='translateY(36px)';
+appContent.style.transform='translateY(36px)';
 
 await refreshCurrentPageData();
 
@@ -2847,14 +2852,14 @@ setTimeout(()=>{
 ptr.classList.remove('ptr-refreshing');
 ptr.style.top='-65px';
 ptr.style.opacity='0';
-appShell.style.transform='translateY(0px)';
+appContent.style.transform='translateY(0px)';
 circle.style.strokeDashoffset=String(maxCircumference);
 refreshing=false;
 },350);
 }else{
 ptr.style.top='-65px';
 ptr.style.opacity='0';
-appShell.style.transform='translateY(0px)';
+appContent.style.transform='translateY(0px)';
 circle.style.strokeDashoffset=String(maxCircumference);
 }
 pullDistance=0;
