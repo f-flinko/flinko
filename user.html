@@ -591,24 +591,24 @@ overscroll-behavior-y:none;
 }
 @keyframes fade{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}
 
-/* HOME STORIES STRIP & CARDS */
+/* HOME STORIES STRIP & APP-MATCHED STORY CARDS */
 .stories-section{
 margin-bottom:14px;
 }
 .stories-card-shell{
 border:1px solid rgba(195,95,115,0.32);
 border-radius:22px;
-padding:12px 10px 13px;
+padding:10px 8px;
 background:linear-gradient(165deg,rgba(145,30,52,0.28),rgba(34,34,38,0.58));
 backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
 box-shadow:0 11px 26px #000c,inset 0 1px 0 rgba(255,255,255,0.12);
 }
 .stories-row{
-display:flex;align-items:flex-start;gap:11px;
+display:flex;align-items:flex-start;gap:9px;
 overflow-x:auto;
 scrollbar-width:none;
 -ms-overflow-style:none;
-padding:2px 2px 2px;
+padding:2px 2px;
 }
 .stories-row::-webkit-scrollbar{display:none}
 .story-tile{
@@ -616,76 +616,105 @@ position:relative;
 width:104px;min-width:104px;height:176px;
 border-radius:18px;
 overflow:hidden;
-border:1px solid rgba(196,96,116,0.34);
+border:1px solid rgba(196,96,116,0.36);
 background:linear-gradient(165deg,rgba(62,24,42,0.72),rgba(24,22,30,0.92));
-box-shadow:0 8px 20px rgba(0,0,0,0.58),inset 0 1px 0 rgba(255,255,255,0.1);
-display:flex;flex-direction:column;justify-content:space-between;
-padding:7px;
-text-align:left;
+box-shadow:0 8px 20px rgba(0,0,0,0.62),inset 0 1px 0 rgba(255,255,255,0.12);
+display:flex;flex-direction:column;
+padding:0;
+text-align:center;
 transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
 flex-shrink:0;
 }
-.story-tile:active{transform:scale(.96)}
+.story-tile:active{transform:scale(.965)}
 .story-tile.has-story{
-border-color:transparent;
-background-clip:padding-box;
-box-shadow:0 0 0 2px #ffd45a,0 0 16px rgba(255,212,90,0.28),0 8px 20px rgba(0,0,0,0.65);
+border-color:#ffd45a;
+box-shadow:0 0 0 1.5px rgba(255,212,90,0.45),0 8px 20px rgba(0,0,0,0.68);
 }
 .story-tile.has-story.seen{
-box-shadow:0 0 0 1.8px rgba(189,117,255,0.55),0 8px 18px rgba(0,0,0,0.6);
+border-color:rgba(189,117,255,0.58);
+box-shadow:0 0 0 1px rgba(189,117,255,0.28),0 8px 18px rgba(0,0,0,0.62);
 }
-.story-tile-bg{
-position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.82;
-}
-.story-tile-bg-text{
-position:absolute;inset:0;z-index:0;
+
+/* TOP PHOTO / MEDIA ZONE (REFERENCE LAYOUT WITH APP COLOUR) */
+.story-top-media{
+position:relative;
+flex:1 1 auto;
+width:100%;
+min-height:0;
+overflow:hidden;
+background:linear-gradient(165deg,rgba(154,32,56,0.34),rgba(34,34,38,0.86));
 display:flex;align-items:center;justify-content:center;
-padding:10px 8px;text-align:center;
-font-size:11px;font-weight:700;line-height:1.3;color:#fff6dc;
-word-break:break-word;overflow:hidden;
 }
-.story-tile-scrim{
-position:absolute;inset:0;z-index:1;
-background:linear-gradient(180deg,rgba(0,0,0,0.15) 0%,rgba(0,0,0,0.25) 48%,rgba(0,0,0,0.84) 100%);
+.story-top-media img{
+width:100%;height:100%;object-fit:cover;display:block;
+}
+.story-top-text-bg{
+width:100%;height:100%;
+padding:10px 8px 26px;
+display:flex;align-items:center;justify-content:center;
+font-size:11.5px;font-weight:700;line-height:1.3;color:#fff6dc;
+word-break:break-word;overflow:hidden;
+background:radial-gradient(circle at top,rgba(189,117,255,0.24),rgba(145,30,52,0.28) 55%,rgba(22,20,28,0.94) 100%);
+}
+.story-top-scrim{
+position:absolute;inset:0;
+background:linear-gradient(180deg,rgba(0,0,0,0.06) 55%,rgba(0,0,0,0.42) 100%);
 pointer-events:none;
 }
-.story-tile-top{
-position:relative;z-index:2;
-display:flex;align-items:center;justify-content:space-between;width:100%;
-}
-.story-avatar-ring{
-width:34px;height:34px;border-radius:50%;padding:2px;
+
+/* FLOATING AVATAR RING FOR PUBLISHED STORY CARDS */
+.story-floating-avatar{
+position:absolute;top:7px;left:7px;z-index:2;
+width:30px;height:30px;border-radius:50%;padding:2px;
 background:linear-gradient(135deg,#ffd45a,#ff7b93,#bd75ff);
-display:flex;align-items:center;justify-content:center;
-box-shadow:0 4px 10px rgba(0,0,0,0.5);
+box-shadow:0 4px 10px rgba(0,0,0,0.65);
 }
-.story-tile.seen .story-avatar-ring{
-background:linear-gradient(135deg,rgba(197,180,217,0.55),rgba(125,53,209,0.45));
+.story-tile.seen .story-floating-avatar{
+background:linear-gradient(135deg,rgba(197,180,217,0.65),rgba(125,53,209,0.55));
 }
-.story-avatar-ring img{
+.story-floating-avatar img{
 width:100%;height:100%;border-radius:50%;object-fit:cover;
-border:1.5px solid #14101c;background:#1c1626;
+border:1.5px solid #16121e;background:#1c1626;
 }
-.story-plus-badge{
-width:24px;height:24px;border-radius:50%;
-background:linear-gradient(120deg,#ffe17a,#ffb82e);
-color:#241306;font-size:16px;font-weight:800;line-height:1;
-display:inline-flex;align-items:center;justify-content:center;
-border:2px solid #1a1220;box-shadow:0 4px 10px rgba(0,0,0,0.55);
+
+/* CENTERED OVERLAPPING + BUTTON (MATCHED TO APP CRIMSON-GOLD-PURPLE THEME) */
+.story-center-plus{
+position:absolute;
+left:50%;top:114px;transform:translate(-50%,-50%);
+z-index:4;
+width:36px;height:36px;border-radius:50%;
+display:flex;align-items:center;justify-content:center;
+background:linear-gradient(165deg,rgba(176,38,64,0.88) 0%,rgba(92,28,52,0.92) 55%,rgba(44,26,42,0.96) 100%);
+border:2.5px solid rgba(24,20,28,0.95);
+box-shadow:0 0 0 1px rgba(255,212,90,0.52),0 6px 14px rgba(0,0,0,0.75),inset 0 1px 0 rgba(255,212,90,0.35);
+color:#ffd45a;
+transition:transform .16s ease,box-shadow .16s ease;
 }
-.story-create-bottom{
+.story-center-plus:active{
+transform:translate(-50%,-50%) scale(.9);
+}
+.story-center-plus svg{
+width:17px;height:17px;
+filter:drop-shadow(0 0 6px rgba(255,212,90,0.45));
+}
+
+/* BOTTOM PANEL (MATCHED TO APP DARK CRIMSON-GLASS THEME) */
+.story-bottom-bar{
 position:relative;z-index:2;
-background:rgba(20,16,26,0.92);
+height:60px;width:100%;
+padding:18px 6px 8px;
+display:flex;align-items:center;justify-content:center;
+background:linear-gradient(180deg,rgba(42,20,28,0.94) 0%,rgba(24,22,26,0.98) 100%);
 border-top:1px solid rgba(196,96,116,0.28);
-margin:-7px;padding:8px 6px 9px;
-text-align:center;
+}
+.story-tile:not(.is-create-card) .story-bottom-bar{
+height:44px;padding:6px 6px;
 }
 .story-tile-label{
-position:relative;z-index:2;
-font-size:11.5px;font-weight:700;color:#ffffff;
-line-height:1.2;
+font-size:12.5px;font-weight:700;color:#f5eaed;
+line-height:1.15;letter-spacing:0.1px;
 overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-text-shadow:0 1px 6px rgba(0,0,0,0.95);
+max-width:100%;
 }
 
 /* STORY MODAL & FULLSCREEN VIEWER */
@@ -2398,6 +2427,7 @@ const translations={
 'পাসওয়ার্ড লুকান':'Hide password',
 'পাসওয়ার্ড দেখুন':'Show password',
 'রিফ্রেশ সম্পন্ন হয়েছে':'Refreshed',
+'Create story':'Create story',
 'Your Story':'Your Story',
 'Text Story':'Text Story',
 'Photo / Video':'Photo / Video',
@@ -2542,8 +2572,18 @@ if(currentUser?.email)return String(currentUser.email).split('@')[0];
 return 'User';
 }
 
+function hasCustomUserPhoto(){
+const raw=String((userData&&userData.photoURL)||currentUser?.photoURL||'').trim();
+if(!raw)return false;
+if(raw.includes('placeholder.com'))return false;
+return true;
+}
+
 function getCurrentUserAvatar(){
-return (userData&&userData.photoURL)||currentUser?.photoURL||'https://via.placeholder.com/100';
+if(hasCustomUserPhoto()){
+return String((userData&&userData.photoURL)||currentUser?.photoURL||'').trim();
+}
+return 'https://via.placeholder.com/100';
 }
 
 function getLocalStoriesKey(){
@@ -2664,83 +2704,76 @@ const row=document.getElementById('storiesRow');
 if(!row)return;
 
 const myName=getCurrentUserDisplayName();
+const hasProfilePic=hasCustomUserPhoto();
 const myAvatar=getCurrentUserAvatar();
+const createLabel=currentLanguage==='en'?'Create story':'স্টোরি তৈরি করুন';
 const yourStoryLabel=currentLanguage==='en'?'Your Story':'আপনার স্টোরি';
 const latestStory=userStoriesList[0]||null;
 const hasUnseen=userStoriesList.some(s=>!seenStoryIds.has(String(s.id)));
 
 row.innerHTML='';
 
-/* 1. YOUR STORY CARD (ALWAYS FIRST ON HOME PAGE) */
-const yourCard=document.createElement('button');
-yourCard.type='button';
-yourCard.className='story-tile'+(latestStory?(' has-story'+(hasUnseen?'':' seen')):'');
-yourCard.setAttribute('aria-label',yourStoryLabel);
-yourCard.onclick=()=>{
+/* 1. CREATE STORY CARD (PROFILE PIC ABOVE + WHEN ADDED, USER NAME WHEN NOT ADDED) */
+const createCard=document.createElement('button');
+createCard.type='button';
+createCard.className='story-tile is-create-card'+(latestStory?(' has-story'+(hasUnseen?'':' seen')):'');
+createCard.setAttribute('aria-label',createLabel);
+createCard.onclick=()=>{
 if(userStoriesList.length>0){
 openStoryViewer(userStoriesList,0);
 }else{
-openStoryComposer();
+openStoryComposer('text');
 }
 };
 
-if(latestStory&&latestStory.type==='media'&&latestStory.mediaUrl&&latestStory.mediaKind!=='video'){
-const bgImg=document.createElement('img');
-bgImg.className='story-tile-bg';
-bgImg.src=latestStory.mediaUrl;
-bgImg.alt='';
-yourCard.appendChild(bgImg);
-}else if(latestStory&&latestStory.caption){
-const bgTxt=document.createElement('div');
-bgTxt.className='story-tile-bg-text';
-bgTxt.textContent=latestStory.caption;
-yourCard.appendChild(bgTxt);
+const topMedia=document.createElement('div');
+topMedia.className='story-top-media';
+
+if(hasProfilePic){
+const avImg=document.createElement('img');
+avImg.src=myAvatar;
+avImg.alt=myName;
+avImg.onerror=()=>{
+avImg.remove();
+const fallbackTxt=document.createElement('div');
+fallbackTxt.className='story-top-text-bg';
+fallbackTxt.textContent=myName;
+topMedia.prepend(fallbackTxt);
+};
+topMedia.appendChild(avImg);
+}else{
+const nameBg=document.createElement('div');
+nameBg.className='story-top-text-bg';
+nameBg.textContent=myName;
+topMedia.appendChild(nameBg);
 }
 
-const scrim=document.createElement('div');
-scrim.className='story-tile-scrim';
-yourCard.appendChild(scrim);
-
-const topBar=document.createElement('div');
-topBar.className='story-tile-top';
-
-const ring=document.createElement('span');
-ring.className='story-avatar-ring';
-const avatarImg=document.createElement('img');
-avatarImg.src=myAvatar;
-avatarImg.alt=myName;
-ring.appendChild(avatarImg);
+const topScrim=document.createElement('div');
+topScrim.className='story-top-scrim';
+topMedia.appendChild(topScrim);
+createCard.appendChild(topMedia);
 
 const plusBtn=document.createElement('span');
-plusBtn.className='story-plus-badge';
-plusBtn.textContent='+';
-plusBtn.title=currentLanguage==='en'?'Add Story':'স্টোরি যোগ করুন';
+plusBtn.className='story-center-plus';
+plusBtn.title=createLabel;
+plusBtn.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>`;
 plusBtn.onclick=(ev)=>{
 ev.stopPropagation();
-openStoryComposer();
+openStoryComposer('text');
 };
+createCard.appendChild(plusBtn);
 
-topBar.append(ring,plusBtn);
-yourCard.appendChild(topBar);
-
-if(!latestStory){
-const bottomBox=document.createElement('div');
-bottomBox.className='story-create-bottom';
+const bottomBar=document.createElement('div');
+bottomBar.className='story-bottom-bar';
 const lbl=document.createElement('div');
 lbl.className='story-tile-label';
-lbl.textContent=yourStoryLabel;
-bottomBox.appendChild(lbl);
-yourCard.appendChild(bottomBox);
-}else{
-const lbl=document.createElement('div');
-lbl.className='story-tile-label';
-lbl.textContent=yourStoryLabel;
-yourCard.appendChild(lbl);
-}
+lbl.textContent=latestStory?yourStoryLabel:createLabel;
+bottomBar.appendChild(lbl);
+createCard.appendChild(bottomBar);
 
-row.appendChild(yourCard);
+row.appendChild(createCard);
 
-/* 2. USER'S PUBLISHED STORY CARDS RIGHT BESIDE YOUR STORY CARD */
+/* 2. PUBLISHED STORY CARDS RIGHT BESIDE CREATE CARD */
 userStoriesList.forEach((story,idx)=>{
 const tile=document.createElement('button');
 tile.type='button';
@@ -2749,38 +2782,41 @@ tile.className='story-tile has-story'+(isSeen?' seen':'');
 tile.setAttribute('aria-label',story.authorName||myName);
 tile.onclick=()=>openStoryViewer(userStoriesList,idx);
 
+const mediaBox=document.createElement('div');
+mediaBox.className='story-top-media';
+
 if(story.type==='media'&&story.mediaUrl&&story.mediaKind!=='video'){
 const img=document.createElement('img');
-img.className='story-tile-bg';
 img.src=story.mediaUrl;
 img.alt='';
-tile.appendChild(img);
-}else if(story.caption){
+mediaBox.appendChild(img);
+}else{
 const txtBg=document.createElement('div');
-txtBg.className='story-tile-bg-text';
-txtBg.textContent=story.caption;
-tile.appendChild(txtBg);
+txtBg.className='story-top-text-bg';
+txtBg.textContent=story.caption||story.authorName||myName;
+mediaBox.appendChild(txtBg);
 }
 
 const tileScrim=document.createElement('div');
-tileScrim.className='story-tile-scrim';
-tile.appendChild(tileScrim);
+tileScrim.className='story-top-scrim';
+mediaBox.appendChild(tileScrim);
+tile.appendChild(mediaBox);
 
-const tileTop=document.createElement('div');
-tileTop.className='story-tile-top';
-const tileRing=document.createElement('span');
-tileRing.className='story-avatar-ring';
+const floatingRing=document.createElement('span');
+floatingRing.className='story-floating-avatar';
 const tileAvatar=document.createElement('img');
 tileAvatar.src=story.authorPhoto||myAvatar;
 tileAvatar.alt=story.authorName||myName;
-tileRing.appendChild(tileAvatar);
-tileTop.appendChild(tileRing);
-tile.appendChild(tileTop);
+floatingRing.appendChild(tileAvatar);
+tile.appendChild(floatingRing);
 
+const tileBottom=document.createElement('div');
+tileBottom.className='story-bottom-bar';
 const tileLbl=document.createElement('div');
 tileLbl.className='story-tile-label';
 tileLbl.textContent=story.caption||story.authorName||myName;
-tile.appendChild(tileLbl);
+tileBottom.appendChild(tileLbl);
+tile.appendChild(tileBottom);
 
 row.appendChild(tile);
 });
