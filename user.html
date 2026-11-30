@@ -20,6 +20,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;background:#000000}
 html,body{overscroll-behavior-y:contain}
+html.upload-ptr-locked,body.upload-ptr-locked{overscroll-behavior-y:none}
 body{
 min-height:100vh;
 background:#000000;
@@ -522,9 +523,11 @@ background:rgba(255,255,255,0.06);color:#fff;font-weight:700;margin-top:10px;
 .app-shell{max-width:560px;margin:auto;padding:76px 8px 92px;background:#000000}
 .app-shell.upload-fullscreen-mode{
 padding:14px 12px 24px;min-height:100dvh;display:flex;flex-direction:column;
+overscroll-behavior-y:none;
 }
 .app-shell.upload-fullscreen-mode .app-content{
 flex:1 1 auto;display:flex;flex-direction:column;
+overscroll-behavior-y:none;
 }
 .app-shell.upload-fullscreen-mode header,
 .app-shell.upload-fullscreen-mode ~ .bottom-nav{
@@ -582,6 +585,7 @@ filter:drop-shadow(0 0 8px rgba(255,140,165,0.55)) drop-shadow(0 0 10px rgba(189
 .page#uploadPage.active{
 flex:1 1 auto;min-height:calc(100dvh - 38px);
 display:flex;flex-direction:column;
+overscroll-behavior-y:none;
 }
 @keyframes fade{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}
 
@@ -1196,7 +1200,7 @@ header .logo .flinko-wordmark{font-size:29px}
 
 <!-- SEARCH -->
 <main id="searchPage" class="page">
-<div class="topline"><button class="back" onclick="openPage('homePage')" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="appBackGradSearch" x1="4" y1="4" x2="20" y2="20" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffd45a"/><stop offset="52%" stop-color="#ff7b93"/><stop offset="100%" stop-color="#bd75ff"/></linearGradient></defs><path d="M19 12H5" stroke="url(#appBackGradSearch)"/><path d="m12 19-7-7 7-7" stroke="url(#appBackGradSearch)"/></svg></button><h2>Search</h2></div>
+<div class="topline"><button class="back" onclick="handleBackAction()" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="appBackGradSearch" x1="4" y1="4" x2="20" y2="20" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffd45a"/><stop offset="52%" stop-color="#ff7b93"/><stop offset="100%" stop-color="#bd75ff"/></linearGradient></defs><path d="M19 12H5" stroke="url(#appBackGradSearch)"/><path d="m12 19-7-7 7-7" stroke="url(#appBackGradSearch)"/></svg></button><h2>Search</h2></div>
 <div class="card">
 <input class="field" id="headerSearchInput" type="search" placeholder="Search people, posts or shorts..." aria-label="Search">
 <div class="empty" id="searchResultsEmpty">Search results will appear here.</div>
@@ -1205,26 +1209,26 @@ header .logo .flinko-wordmark{font-size:29px}
 
 <!-- NOTIFICATION -->
 <main id="notificationPage" class="page">
-<div class="topline"><button class="back" onclick="openPage('homePage')" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="appBackGradNotif" x1="4" y1="4" x2="20" y2="20" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffd45a"/><stop offset="52%" stop-color="#ff7b93"/><stop offset="100%" stop-color="#bd75ff"/></linearGradient></defs><path d="M19 12H5" stroke="url(#appBackGradNotif)"/><path d="m12 19-7-7 7-7" stroke="url(#appBackGradNotif)"/></svg></button><h2>Notifications</h2></div>
+<div class="topline"><button class="back" onclick="handleBackAction()" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="appBackGradNotif" x1="4" y1="4" x2="20" y2="20" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffd45a"/><stop offset="52%" stop-color="#ff7b93"/><stop offset="100%" stop-color="#bd75ff"/></linearGradient></defs><path d="M19 12H5" stroke="url(#appBackGradNotif)"/><path d="m12 19-7-7 7-7" stroke="url(#appBackGradNotif)"/></svg></button><h2>Notifications</h2></div>
 <div class="card"><div class="empty">No notifications yet.</div></div>
 </main>
 
 <!-- INBOX -->
 <main id="inboxPage" class="page">
-<div class="topline"><button class="back" onclick="openPage('homePage')" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="appBackGradInbox" x1="4" y1="4" x2="20" y2="20" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffd45a"/><stop offset="52%" stop-color="#ff7b93"/><stop offset="100%" stop-color="#bd75ff"/></linearGradient></defs><path d="M19 12H5" stroke="url(#appBackGradInbox)"/><path d="m12 19-7-7 7-7" stroke="url(#appBackGradInbox)"/></svg></button><h2>Inbox</h2></div>
+<div class="topline"><button class="back" onclick="handleBackAction()" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="appBackGradInbox" x1="4" y1="4" x2="20" y2="20" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffd45a"/><stop offset="52%" stop-color="#ff7b93"/><stop offset="100%" stop-color="#bd75ff"/></linearGradient></defs><path d="M19 12H5" stroke="url(#appBackGradInbox)"/><path d="m12 19-7-7 7-7" stroke="url(#appBackGradInbox)"/></svg></button><h2>Inbox</h2></div>
 <div class="card"><div class="empty">No messages yet.</div></div>
 </main>
 
 <!-- SHORT -->
 <main id="shortPage" class="page">
-<div class="topline"><button class="back" onclick="openPage('homePage')" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="appBackGradShort" x1="4" y1="4" x2="20" y2="20" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffd45a"/><stop offset="52%" stop-color="#ff7b93"/><stop offset="100%" stop-color="#bd75ff"/></linearGradient></defs><path d="M19 12H5" stroke="url(#appBackGradShort)"/><path d="m12 19-7-7 7-7" stroke="url(#appBackGradShort)"/></svg></button><h2>Short</h2></div>
+<div class="topline"><button class="back" onclick="handleBackAction()" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="appBackGradShort" x1="4" y1="4" x2="20" y2="20" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffd45a"/><stop offset="52%" stop-color="#ff7b93"/><stop offset="100%" stop-color="#bd75ff"/></linearGradient></defs><path d="M19 12H5" stroke="url(#appBackGradShort)"/><path d="m12 19-7-7 7-7" stroke="url(#appBackGradShort)"/></svg></button><h2>Short</h2></div>
 <div class="card"><div class="empty">No shorts yet.</div></div>
 </main>
 
 <!-- UPLOAD -->
 <main id="uploadPage" class="page">
 <div class="topline upload-topline">
-<button type="button" class="back upload-back-circle" onclick="openPage('homePage')" aria-label="Back">
+<button type="button" class="back upload-back-circle" onclick="handleBackAction()" aria-label="Back">
 <svg viewBox="0 0 24 24" fill="none" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <defs>
 <linearGradient id="uploadBackIconGrad" x1="4" y1="4" x2="20" y2="20" gradientUnits="userSpaceOnUse">
@@ -1337,12 +1341,12 @@ header .logo .flinko-wordmark{font-size:29px}
 
 <!-- FRIEND -->
 <main id="friendPage" class="page">
-<div class="topline"><button class="back" onclick="openPage('homePage')" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="appBackGradFriend" x1="4" y1="4" x2="20" y2="20" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffd45a"/><stop offset="52%" stop-color="#ff7b93"/><stop offset="100%" stop-color="#bd75ff"/></linearGradient></defs><path d="M19 12H5" stroke="url(#appBackGradFriend)"/><path d="m12 19-7-7 7-7" stroke="url(#appBackGradFriend)"/></svg></button><h2>Friend</h2></div>
+<div class="topline"><button class="back" onclick="handleBackAction()" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="appBackGradFriend" x1="4" y1="4" x2="20" y2="20" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffd45a"/><stop offset="52%" stop-color="#ff7b93"/><stop offset="100%" stop-color="#bd75ff"/></linearGradient></defs><path d="M19 12H5" stroke="url(#appBackGradFriend)"/><path d="m12 19-7-7 7-7" stroke="url(#appBackGradFriend)"/></svg></button><h2>Friend</h2></div>
 <div class="card"><div class="empty">No friends list yet.</div></div>
 </main>
 
 <main id="profilePage" class="page">
-<div class="topline"><button class="back" onclick="openPage('homePage')" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="appBackGradProfile" x1="4" y1="4" x2="20" y2="20" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffd45a"/><stop offset="52%" stop-color="#ff7b93"/><stop offset="100%" stop-color="#bd75ff"/></linearGradient></defs><path d="M19 12H5" stroke="url(#appBackGradProfile)"/><path d="m12 19-7-7 7-7" stroke="url(#appBackGradProfile)"/></svg></button><h2>⚙️ Settings</h2></div>
+<div class="topline"><button class="back" onclick="handleBackAction()" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="appBackGradProfile" x1="4" y1="4" x2="20" y2="20" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffd45a"/><stop offset="52%" stop-color="#ff7b93"/><stop offset="100%" stop-color="#bd75ff"/></linearGradient></defs><path d="M19 12H5" stroke="url(#appBackGradProfile)"/><path d="m12 19-7-7 7-7" stroke="url(#appBackGradProfile)"/></svg></button><h2>⚙️ Settings</h2></div>
 <div class="card">
 <div style="text-align:center">
 <img id="profilePhoto" src="https://via.placeholder.com/100" style="width:76px;height:76px;border-radius:50%;object-fit:cover" alt="">
@@ -2233,6 +2237,80 @@ let currentAppPage='homePage';
 let userData={};
 let hasHandledInitialAuthState=false;
 
+/* APP PAGE STACK & BACK NAVIGATION */
+const ALLOWED_APP_PAGES=['homePage','searchPage','notificationPage','inboxPage','shortPage','uploadPage','friendPage','profilePage'];
+let appPageStack=['homePage'];
+let uploadOriginPage='homePage';
+let ignoringAppPopstate=false;
+
+function getPageStackStorageKey(uid){
+return uid?('flinko_page_stack_'+uid):'';
+}
+
+function saveAppPageStack(){
+if(!currentUser)return;
+try{
+const key=getPageStackStorageKey(currentUser.uid);
+if(key){
+sessionStorage.setItem(key,JSON.stringify({
+stack:appPageStack,
+uploadOrigin:uploadOriginPage
+}));
+}
+sessionStorage.setItem('flinko_page_'+currentUser.uid,currentAppPage);
+}catch(e){}
+}
+
+function restoreAppPageStack(uid){
+appPageStack=['homePage'];
+uploadOriginPage='homePage';
+let fallbackPage='homePage';
+try{
+const rawStack=sessionStorage.getItem(getPageStackStorageKey(uid));
+if(rawStack){
+const parsed=JSON.parse(rawStack);
+if(Array.isArray(parsed.stack)&&parsed.stack.length){
+const cleanStack=parsed.stack.filter(p=>ALLOWED_APP_PAGES.includes(p));
+if(cleanStack.length){
+appPageStack=cleanStack;
+fallbackPage=cleanStack[cleanStack.length-1];
+}
+}
+if(parsed.uploadOrigin&&ALLOWED_APP_PAGES.includes(parsed.uploadOrigin)&&parsed.uploadOrigin!=='uploadPage'){
+uploadOriginPage=parsed.uploadOrigin;
+}
+}else{
+const savedSingle=sessionStorage.getItem('flinko_page_'+uid);
+if(savedSingle&&ALLOWED_APP_PAGES.includes(savedSingle)){
+fallbackPage=savedSingle;
+appPageStack=(savedSingle==='homePage')?['homePage']:['homePage',savedSingle];
+}
+}
+}catch(e){
+appPageStack=['homePage'];
+uploadOriginPage='homePage';
+fallbackPage='homePage';
+}
+return fallbackPage;
+}
+
+function pushAppHistorySentinel(){
+try{
+history.pushState({flinkoAppNav:true,page:currentAppPage,uid:currentUser?.uid||''},'',location.href);
+}catch(e){}
+}
+
+function syncUploadScrollLock(isUpload){
+document.documentElement.classList.toggle('upload-ptr-locked',Boolean(isUpload));
+document.body.classList.toggle('upload-ptr-locked',Boolean(isUpload));
+if(isUpload){
+const ptr=document.getElementById('ptrIndicator');
+const appContent=document.getElementById('appContent')||document.getElementById('appScreen');
+if(ptr){ptr.style.opacity='0';ptr.style.top='-65px';}
+if(appContent){appContent.style.transform='translateY(0px)';}
+}
+}
+
 /* NAME VALIDATION */
 const NAME_ALLOWED_REGEX=/^[A-Za-z\u0981-\u0983\u0985-\u09B9\u09BC\u09BE-\u09CD\u09CE\u09D7\u09DC-\u09DF\u09E0-\u09E3\u09F0-\u09F1 ]+$/u;
 const NAME_FILTER_REGEX=/[^A-Za-z\u0981-\u0983\u0985-\u09B9\u09BC\u09BE-\u09CD\u09CE\u09D7\u09DC-\u09DF\u09E0-\u09E3\u09F0-\u09F1 ]/gu;
@@ -2634,7 +2712,15 @@ closeCustomPicker(true);
 return;
 }
 
-if(currentUser)return;
+if(currentUser){
+if(ignoringAppPopstate){
+ignoringAppPopstate=false;
+return;
+}
+stepBackInApp(true);
+return;
+}
+
 const loginVisible=document.getElementById('loginScreen').style.display!=='none';
 if(!loginVisible)return;
 
@@ -2835,8 +2921,8 @@ authStatus(msg,'error');
 }finally{btn.disabled=false}
 }
 
-/* NAVIGATION */
-function openPage(id,savePage=true){
+/* NAVIGATION + ONE-PAGE STEP BACK + UPLOAD ORIGIN MEMORY */
+function renderAppPageVisual(id){
 const page=document.getElementById(id);
 if(!page)return;
 
@@ -2849,6 +2935,7 @@ document.querySelectorAll('.header-icon-btn').forEach(b=>b.classList.remove('act
 const isUploadPage=(id==='uploadPage');
 const appShell=document.getElementById('appScreen');
 const bottomNav=document.getElementById('bottomNav');
+syncUploadScrollLock(isUploadPage);
 if(appShell){
 appShell.classList.toggle('upload-fullscreen-mode',isUploadPage);
 }
@@ -2873,10 +2960,91 @@ document.querySelector('.header-icon-btn[data-top-btn="notification"]')?.classLi
 document.querySelector('.header-icon-btn[data-top-btn="inbox"]')?.classList.add('active');
 }
 
-if(savePage&&currentUser){
-try{sessionStorage.setItem('flinko_page_'+currentUser.uid,id)}catch(e){}
-}
+saveAppPageStack();
 window.scrollTo(0,0);
+}
+
+function openPage(id,savePage=true,fromHistory=false){
+if(!ALLOWED_APP_PAGES.includes(id))return;
+const prevPage=currentAppPage;
+
+if(!fromHistory){
+if(id==='uploadPage'){
+if(prevPage && prevPage!=='uploadPage'){
+uploadOriginPage=prevPage;
+}else if(appPageStack.length>1){
+const prior=appPageStack[appPageStack.length-2];
+uploadOriginPage=(prior && prior!=='uploadPage')?prior:'homePage';
+}else{
+uploadOriginPage='homePage';
+}
+
+if(appPageStack[appPageStack.length-1]!=='uploadPage'){
+appPageStack.push('uploadPage');
+}
+}else if(id==='homePage'){
+appPageStack=['homePage'];
+}else{
+if(appPageStack[appPageStack.length-1]!==id){
+appPageStack.push(id);
+}
+}
+
+if(currentUser && prevPage!==id){
+pushAppHistorySentinel();
+}
+}
+
+renderAppPageVisual(id);
+}
+
+function stepBackInApp(fromPopstate=false){
+if(!currentUser)return;
+
+if(currentAppPage==='uploadPage'){
+const target=(uploadOriginPage && uploadOriginPage!=='uploadPage' && ALLOWED_APP_PAGES.includes(uploadOriginPage))
+?uploadOriginPage
+:'homePage';
+
+if(appPageStack.length>1 && appPageStack[appPageStack.length-1]==='uploadPage'){
+appPageStack.pop();
+if(appPageStack[appPageStack.length-1]!==target){
+appPageStack.push(target);
+}
+}else{
+appPageStack=(target==='homePage')?['homePage']:['homePage',target];
+}
+
+renderAppPageVisual(target);
+if(!fromPopstate){
+ignoringAppPopstate=true;
+try{history.back();}catch(e){ignoringAppPopstate=false;}
+}
+return;
+}
+
+if(currentAppPage==='homePage'){
+if(!fromPopstate){
+ignoringAppPopstate=true;
+try{history.back();}catch(e){ignoringAppPopstate=false;}
+}
+return;
+}
+
+if(appPageStack.length>1){
+appPageStack.pop();
+}
+const nextPage=appPageStack[appPageStack.length-1]||'homePage';
+renderAppPageVisual(nextPage);
+
+if(!fromPopstate){
+ignoringAppPopstate=true;
+try{history.back();}catch(e){ignoringAppPopstate=false;}
+}
+}
+
+function handleBackAction(){
+stepBackInApp(false);
 }
 
 function showLoginScreenSafe(){
@@ -2887,6 +3055,9 @@ const nav=document.getElementById('bottomNav');
 const alreadyOnLogin=Boolean(login&&login.style.display==='flex'&&!currentUser);
 
 currentUser=null;
+appPageStack=['homePage'];
+uploadOriginPage='homePage';
+syncUploadScrollLock(false);
 document.body.classList.remove('in-dashboard');
 if(app)app.classList.remove('upload-fullscreen-mode');
 if(loading)loading.style.display='none';
@@ -2962,16 +3133,14 @@ document.getElementById('profileEmail').textContent=user.email||'';
 document.getElementById('profileUid').textContent=user.uid;
 document.getElementById('accountType').textContent='Email & Password';
 
-let savedPage='homePage';
-try{savedPage=sessionStorage.getItem('flinko_page_'+user.uid)||'homePage'}catch(e){}
-const allowedPages=['homePage','searchPage','notificationPage','inboxPage','shortPage','uploadPage','friendPage','profilePage'];
-const restorePage=allowedPages.includes(savedPage)?savedPage:'homePage';
+const restorePage=restoreAppPageStack(user.uid);
 
 document.body.classList.add('in-dashboard');
 if(app)app.style.display='block';
 if(nav)nav.style.display=(restorePage==='uploadPage')?'none':'grid';
 applyLanguage();
-openPage(restorePage,false);
+renderAppPageVisual(restorePage);
+pushAppHistorySentinel();
 if(loading)loading.style.display='none';
 
 if(!dbOk){
@@ -2985,7 +3154,7 @@ if(app)app.style.display='block';
 if(nav)nav.style.display='grid';
 if(login)login.style.display='none';
 if(loading)loading.style.display='none';
-openPage('homePage',false);
+renderAppPageVisual('homePage');
 }else{
 showLoginScreenSafe();
 }
@@ -3014,7 +3183,7 @@ displayAuthForm('login',true);
 
 /* REFRESH CURRENT APP DATA */
 async function refreshCurrentPageData(){
-if(!currentUser||!db)return;
+if(!currentUser||!db||currentAppPage==='uploadPage')return;
 try{
 const fresh=await withTimeout(db.collection('users').doc(currentUser.uid).get(),4500);
 if(fresh.exists){
@@ -3030,7 +3199,7 @@ toast('ডেটাবেস সংযোগে সমস্যা হয়েছ�
 }
 }
 
-/* PULL TO REFRESH & AUTH REFRESH GUARD */
+/* PULL TO REFRESH & AUTH REFRESH GUARD (DISABLED ON UPLOAD PAGE) */
 (function initTouchHandlers(){
 const ptr=document.getElementById('ptrIndicator');
 const circle=document.getElementById('ptrCircle');
@@ -3045,9 +3214,14 @@ let pulling=false;
 let refreshing=false;
 let pullDistance=0;
 
+function isUploadPageActive(){
+return currentAppPage==='uploadPage'||Boolean(appShell&&appShell.classList.contains('upload-fullscreen-mode'));
+}
+
 function canPull(){
 if(refreshing||!ptr||!circle||!appShell||!appContent)return false;
 if(!currentUser)return false;
+if(isUploadPageActive())return false;
 if(document.body.classList.contains('auth-refresh-locked'))return false;
 if(appShell.style.display==='none')return false;
 if(document.getElementById('languageConfirm')?.style.display==='flex')return false;
@@ -3075,8 +3249,8 @@ const currentX=e.touches[0].clientX;
 const moveY=currentY-startY;
 const moveX=currentX-startX;
 
-if(document.body.classList.contains('auth-refresh-locked')){
-if(window.scrollY<=0&&moveY>8&&Math.abs(moveY)>Math.abs(moveX)&&e.cancelable){
+if(isUploadPageActive()||document.body.classList.contains('auth-refresh-locked')){
+if(window.scrollY<=0&&moveY>4&&Math.abs(moveY)>Math.abs(moveX)&&e.cancelable){
 e.preventDefault();
 }
 return;
@@ -3147,7 +3321,10 @@ pullDistance=0;
 /* LOGOUT */
 async function logout(){
 if(currentUser){
-try{sessionStorage.removeItem('flinko_page_'+currentUser.uid)}catch(e){}
+try{
+sessionStorage.removeItem('flinko_page_'+currentUser.uid);
+sessionStorage.removeItem(getPageStackStorageKey(currentUser.uid));
+}catch(e){}
 }
 try{sessionStorage.removeItem(AUTH_PAGE_KEY)}catch(e){}
 clearAllAuthInputs();
