@@ -27,7 +27,7 @@ background:#000000;
 color:#fff;
 font-family:'Hind Siliguri',Poppins,sans-serif;
 }
-button,input,select{font:inherit}
+button,input,select,textarea{font:inherit}
 button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 
 /* TIGHT CONNECTED FLINKO LOGO (F LOGO + linko) */
@@ -591,6 +591,211 @@ overscroll-behavior-y:none;
 }
 @keyframes fade{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}
 
+/* HOME STORIES STRIP & CARDS */
+.stories-section{
+margin-bottom:14px;
+}
+.stories-card-shell{
+border:1px solid rgba(195,95,115,0.32);
+border-radius:22px;
+padding:12px 10px 13px;
+background:linear-gradient(165deg,rgba(145,30,52,0.28),rgba(34,34,38,0.58));
+backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+box-shadow:0 11px 26px #000c,inset 0 1px 0 rgba(255,255,255,0.12);
+}
+.stories-row{
+display:flex;align-items:flex-start;gap:11px;
+overflow-x:auto;
+scrollbar-width:none;
+-ms-overflow-style:none;
+padding:2px 2px 2px;
+}
+.stories-row::-webkit-scrollbar{display:none}
+.story-tile{
+position:relative;
+width:90px;min-width:90px;height:176px;
+border-radius:18px;
+overflow:hidden;
+border:1px solid rgba(196,96,116,0.34);
+background:linear-gradient(165deg,rgba(62,24,42,0.72),rgba(24,22,30,0.92));
+box-shadow:0 8px 20px rgba(0,0,0,0.58),inset 0 1px 0 rgba(255,255,255,0.1);
+display:flex;flex-direction:column;justify-content:space-between;
+padding:7px;
+text-align:left;
+transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
+flex-shrink:0;
+}
+.story-tile:active{transform:scale(.96)}
+.story-tile.has-story{
+border-color:transparent;
+background-clip:padding-box;
+box-shadow:0 0 0 2px #ffd45a,0 0 16px rgba(255,212,90,0.28),0 8px 20px rgba(0,0,0,0.65);
+}
+.story-tile.has-story.seen{
+box-shadow:0 0 0 1.8px rgba(189,117,255,0.55),0 8px 18px rgba(0,0,0,0.6);
+}
+.story-tile-bg{
+position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.82;
+}
+.story-tile-bg-text{
+position:absolute;inset:0;z-index:0;
+display:flex;align-items:center;justify-content:center;
+padding:10px 8px;text-align:center;
+font-size:11px;font-weight:700;line-height:1.3;color:#fff6dc;
+word-break:break-word;overflow:hidden;
+}
+.story-tile-scrim{
+position:absolute;inset:0;z-index:1;
+background:linear-gradient(180deg,rgba(0,0,0,0.15) 0%,rgba(0,0,0,0.25) 48%,rgba(0,0,0,0.84) 100%);
+pointer-events:none;
+}
+.story-tile-top{
+position:relative;z-index:2;
+display:flex;align-items:center;justify-content:space-between;width:100%;
+}
+.story-avatar-ring{
+width:34px;height:34px;border-radius:50%;padding:2px;
+background:linear-gradient(135deg,#ffd45a,#ff7b93,#bd75ff);
+display:flex;align-items:center;justify-content:center;
+box-shadow:0 4px 10px rgba(0,0,0,0.5);
+}
+.story-tile.seen .story-avatar-ring{
+background:linear-gradient(135deg,rgba(197,180,217,0.55),rgba(125,53,209,0.45));
+}
+.story-avatar-ring img{
+width:100%;height:100%;border-radius:50%;object-fit:cover;
+border:1.5px solid #14101c;background:#1c1626;
+}
+.story-plus-badge{
+width:24px;height:24px;border-radius:50%;
+background:linear-gradient(120deg,#ffe17a,#ffb82e);
+color:#241306;font-size:16px;font-weight:800;line-height:1;
+display:inline-flex;align-items:center;justify-content:center;
+border:2px solid #1a1220;box-shadow:0 4px 10px rgba(0,0,0,0.55);
+}
+.story-create-bottom{
+position:relative;z-index:2;
+background:rgba(20,16,26,0.92);
+border-top:1px solid rgba(196,96,116,0.28);
+margin:-7px;padding:8px 6px 9px;
+text-align:center;
+}
+.story-tile-label{
+position:relative;z-index:2;
+font-size:11.5px;font-weight:700;color:#ffffff;
+line-height:1.2;
+overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+text-shadow:0 1px 6px rgba(0,0,0,0.95);
+}
+
+/* STORY MODAL & FULLSCREEN VIEWER */
+.story-modal-backdrop{
+position:fixed;inset:0;z-index:11600;
+display:none;align-items:center;justify-content:center;padding:16px;
+background:rgba(0,0,0,0.82);
+backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+overscroll-behavior:contain;
+}
+.story-modal-backdrop.open{
+display:flex;animation:fade .16s ease;
+}
+.story-modal-card{
+width:100%;max-width:420px;max-height:86vh;
+display:flex;flex-direction:column;overflow:hidden;
+border-radius:24px;
+border:1px solid rgba(195,95,115,0.42);
+background:linear-gradient(165deg,rgba(145,30,52,0.42) 0%,rgba(54,24,34,0.82) 45%,rgba(22,22,26,0.95) 100%);
+backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+box-shadow:0 22px 55px rgba(0,0,0,0.9),inset 0 1px 0 rgba(255,255,255,0.14);
+}
+.story-modal-header{
+display:flex;align-items:center;justify-content:space-between;gap:10px;
+padding:14px 18px;
+border-bottom:1px solid rgba(195,95,115,0.26);
+flex-shrink:0;
+}
+.story-modal-title{font-size:16px;font-weight:700;color:#ffd45a}
+.story-modal-body{
+padding:14px 18px 20px;overflow-y:auto;-webkit-overflow-scrolling:touch;
+}
+.story-mode-tabs{
+display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;
+}
+.story-mode-tab{
+padding:9px 10px;border-radius:12px;font-size:12.5px;font-weight:700;
+border:1px solid rgba(195,95,115,0.32);
+background:rgba(255,255,255,0.06);color:#e8d6dc;
+}
+.story-mode-tab.active{
+background:linear-gradient(120deg,#ffe17a,#ffb82e);
+color:#241306;border-color:#fff0a6;
+}
+.story-textarea{
+width:100%;min-height:84px;resize:vertical;
+background:rgba(255,255,255,0.06);
+border:1px solid rgba(255,255,255,0.15);border-radius:14px;
+color:#fff;padding:12px;margin-top:8px;outline:none;font-size:14px;
+}
+.story-textarea:focus{border-color:#ffd56c;box-shadow:0 0 0 3px #ffce5a20}
+.story-preview-box{
+margin-top:12px;border-radius:16px;overflow:hidden;
+border:1px solid rgba(195,95,115,0.34);
+background:rgba(14,12,20,0.88);
+min-height:130px;max-height:220px;
+display:flex;align-items:center;justify-content:center;position:relative;
+padding:12px;text-align:center;
+}
+.story-preview-box img,.story-preview-box video{
+max-width:100%;max-height:196px;border-radius:12px;object-fit:contain;
+}
+
+/* FULLSCREEN STORY VIEWER */
+.story-viewer-backdrop{
+position:fixed;inset:0;z-index:11700;
+display:none;flex-direction:column;justify-content:space-between;
+background:#050408;padding:14px 14px 24px;
+}
+.story-viewer-backdrop.open{display:flex;animation:fade .16s ease}
+.story-progress-bars{
+display:flex;gap:5px;width:100%;max-width:460px;margin:0 auto 10px;
+}
+.story-progress-track{
+flex:1;height:3px;border-radius:999px;background:rgba(255,255,255,0.24);overflow:hidden;
+}
+.story-progress-fill{
+width:100%;height:100%;background:linear-gradient(90deg,#ffd45a,#ff7b93,#bd75ff);
+transform-origin:left;transform:scaleX(1);
+}
+.story-viewer-top{
+display:flex;align-items:center;justify-content:space-between;gap:10px;
+width:100%;max-width:460px;margin:0 auto;z-index:2;
+}
+.story-viewer-user{display:flex;align-items:center;gap:10px;min-width:0}
+.story-viewer-user img{
+width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid #ffd45a;
+}
+.story-viewer-user strong{display:block;font-size:14px;color:#fff}
+.story-viewer-user small{display:block;font-size:11px;color:#d6c2c8}
+.story-viewer-stage{
+flex:1;width:100%;max-width:460px;margin:12px auto;
+border-radius:22px;overflow:hidden;
+border:1px solid rgba(195,95,115,0.34);
+background:radial-gradient(circle at top,rgba(145,30,52,0.35),rgba(18,16,26,0.96));
+display:flex;flex-direction:column;align-items:center;justify-content:center;
+position:relative;padding:20px;text-align:center;
+}
+.story-viewer-stage img,.story-viewer-stage video{
+max-width:100%;max-height:66vh;border-radius:14px;object-fit:contain;
+}
+.story-viewer-caption{
+margin-top:14px;font-size:16px;font-weight:600;color:#fff6dc;
+line-height:1.45;word-break:break-word;
+}
+.story-viewer-nav{
+display:grid;grid-template-columns:1fr 1fr;gap:10px;
+width:100%;max-width:460px;margin:0 auto;
+}
+
 /* INNER PAGES */
 .topline{display:flex;align-items:center;gap:10px;margin:5px 0 20px}
 .upload-topline{margin:4px 0 16px}
@@ -890,6 +1095,65 @@ header .logo .flinko-wordmark{font-size:29px}
 <button type="button" class="picker-modal-close" id="pickerModalClose" onclick="closeCustomPicker()" aria-label="Close">✕</button>
 </div>
 <div id="pickerOptionsList" class="picker-options-list"></div>
+</div>
+</div>
+
+<!-- STORY COMPOSER MODAL -->
+<div id="storyComposerModal" class="story-modal-backdrop" onclick="if(event.target===this)closeStoryComposer()">
+<div class="story-modal-card" role="dialog" aria-modal="true" aria-labelledby="storyComposerTitle">
+<div class="story-modal-header">
+<span id="storyComposerTitle" class="story-modal-title">Add Story</span>
+<button type="button" class="picker-modal-close" onclick="closeStoryComposer()" aria-label="Close">✕</button>
+</div>
+<div class="story-modal-body">
+<div class="story-mode-tabs">
+<button type="button" class="story-mode-tab active" id="storyTabText" onclick="setStoryMode('text')">Text Story</button>
+<button type="button" class="story-mode-tab" id="storyTabMedia" onclick="setStoryMode('media')">Photo / Video</button>
+</div>
+
+<div id="storyMediaControls" style="display:none">
+<label for="storyFileInput">Choose Photo / Video</label>
+<input class="field" id="storyFileInput" type="file" accept="image/*,video/*" onchange="handleStoryFileChange(event)">
+<label for="storyMediaUrlInput">Or Image / Video URL</label>
+<input class="field" id="storyMediaUrlInput" type="url" placeholder="https://..." oninput="updateStoryPreview()">
+</div>
+
+<label for="storyCaptionInput">Story Message / Caption</label>
+<textarea id="storyCaptionInput" class="story-textarea" maxlength="220" placeholder="Write what's on your mind..." oninput="updateStoryPreview()"></textarea>
+
+<div class="story-preview-box" id="storyPreviewBox">
+<span style="font-size:12.5px;color:#c5b4d9">Preview will appear here</span>
+</div>
+
+<button type="button" class="action" id="publishStoryBtn" onclick="publishUserStory()">Share Story</button>
+</div>
+</div>
+</div>
+
+<!-- FULLSCREEN STORY VIEWER -->
+<div id="storyViewerModal" class="story-viewer-backdrop" onclick="if(event.target===this)closeStoryViewer()">
+<div>
+<div class="story-progress-bars" id="storyProgressBars"></div>
+<div class="story-viewer-top">
+<div class="story-viewer-user">
+<img id="viewerAvatar" src="https://via.placeholder.com/100" alt="">
+<div>
+<strong id="viewerName">User</strong>
+<small id="viewerTime">Just now</small>
+</div>
+</div>
+<div style="display:flex;gap:8px;align-items:center">
+<button type="button" class="picker-modal-close" onclick="openStoryComposer()" aria-label="Add Story" title="Add Story">+</button>
+<button type="button" class="picker-modal-close" onclick="closeStoryViewer()" aria-label="Close">✕</button>
+</div>
+</div>
+</div>
+
+<div class="story-viewer-stage" id="storyViewerStage"></div>
+
+<div class="story-viewer-nav">
+<button type="button" class="wizard-btn-back" style="margin-top:0" onclick="prevViewerStory()">← Previous</button>
+<button type="button" class="wizard-btn-primary" style="margin-top:0" onclick="nextViewerStory()">Next →</button>
 </div>
 </div>
 
@@ -1198,6 +1462,11 @@ header .logo .flinko-wordmark{font-size:29px}
 <div id="appContent" class="app-content">
 <!-- HOME DASHBOARD -->
 <main id="homePage" class="page active">
+<section class="stories-section" aria-label="Stories">
+<div class="stories-card-shell">
+<div class="stories-row" id="storiesRow"></div>
+</div>
+</section>
 </main>
 
 <!-- SEARCH -->
@@ -2128,7 +2397,16 @@ const translations={
 'আপনার অ্যাকাউন্ট লোড হচ্ছে...':'Loading your account...',
 'পাসওয়ার্ড লুকান':'Hide password',
 'পাসওয়ার্ড দেখুন':'Show password',
-'রিফ্রেশ সম্পন্ন হয়েছে':'Refreshed'
+'রিফ্রেশ সম্পন্ন হয়েছে':'Refreshed',
+'Your Story':'Your Story',
+'Text Story':'Text Story',
+'Photo / Video':'Photo / Video',
+'Share Story':'Share Story',
+'Story added!':'Story added!',
+'Write a story or choose media first.':'Write a story or choose media first.',
+'Just now':'Just now',
+'Previous':'Previous',
+'Next':'Next'
 };
 
 function getTranslation(value,target){
@@ -2182,6 +2460,7 @@ if(continueBtn)continueBtn.textContent=currentLanguage==='en'?'Send Reset Link':
 updateDobDayOptions(true);
 syncAllCustomPickers();
 applyConfirmLanguage();
+renderStoriesRow();
 }catch(e){console.error('Language apply error:',e)}
 }
 
@@ -2245,6 +2524,495 @@ let currentUser=null;
 let currentAppPage='homePage';
 let userData={};
 let hasHandledInitialAuthState=false;
+
+/* STORIES STATE, FIRESTORE SYNC, COMPOSER & VIEWER */
+const STORY_TTL_MS=24*60*60*1000;
+let userStoriesList=[];
+let seenStoryIds=new Set();
+let storiesUnsubscribe=null;
+let storyMode='text';
+let storyUploadedDataUrl='';
+let viewerQueue=[];
+let viewerIndex=0;
+
+function getCurrentUserDisplayName(){
+if(userData?.name)return String(userData.name).trim();
+if(currentUser?.displayName)return String(currentUser.displayName).trim();
+if(currentUser?.email)return String(currentUser.email).split('@')[0];
+return 'User';
+}
+
+function getCurrentUserAvatar(){
+return (userData&&userData.photoURL)||currentUser?.photoURL||'https://via.placeholder.com/100';
+}
+
+function getLocalStoriesKey(){
+return currentUser?('flinko_stories_'+currentUser.uid):'flinko_stories_guest';
+}
+
+function getSeenStoriesKey(){
+return currentUser?('flinko_seen_stories_'+currentUser.uid):'flinko_seen_stories_guest';
+}
+
+function loadSeenStoryIds(){
+seenStoryIds=new Set();
+try{
+const raw=JSON.parse(localStorage.getItem(getSeenStoriesKey())||'[]');
+if(Array.isArray(raw))raw.forEach(id=>seenStoryIds.add(String(id)));
+}catch(e){}
+}
+
+function markStorySeen(storyId){
+if(!storyId)return;
+seenStoryIds.add(String(storyId));
+try{
+localStorage.setItem(getSeenStoriesKey(),JSON.stringify(Array.from(seenStoryIds)));
+}catch(e){}
+renderStoriesRow();
+}
+
+function readLocalStories(){
+try{
+const raw=JSON.parse(localStorage.getItem(getLocalStoriesKey())||'[]');
+if(!Array.isArray(raw))return [];
+const now=Date.now();
+return raw.filter(item=>item&&(now-Number(item.createdAtMs||0))<STORY_TTL_MS);
+}catch(e){return []}
+}
+
+function writeLocalStories(list){
+try{
+const now=Date.now();
+const valid=list.filter(item=>item&&(now-Number(item.createdAtMs||0))<STORY_TTL_MS);
+localStorage.setItem(getLocalStoriesKey(),JSON.stringify(valid));
+}catch(e){}
+}
+
+function mergeAndSortStories(cloudItems,localItems){
+const map=new Map();
+(localItems||[]).forEach(item=>{
+if(item&&item.id)map.set(String(item.id),item);
+});
+(cloudItems||[]).forEach(item=>{
+if(item&&item.id)map.set(String(item.id),item);
+});
+return Array.from(map.values()).sort((a,b)=>Number(b.createdAtMs||0)-Number(a.createdAtMs||0));
+}
+
+function formatStoryTime(createdAtMs){
+const diffSec=Math.max(0,Math.floor((Date.now()-Number(createdAtMs||Date.now()))/1000));
+if(diffSec<60)return currentLanguage==='en'?'Just now':'এইমাত্র';
+const mins=Math.floor(diffSec/60);
+if(mins<60)return currentLanguage==='en'?`${mins}m ago`:`${mins} মিনিট আগে`;
+const hrs=Math.floor(mins/60);
+return currentLanguage==='en'?`${hrs}h ago`:`${hrs} ঘণ্টা আগে`;
+}
+
+function subscribeUserStories(){
+if(storiesUnsubscribe){
+try{storiesUnsubscribe();}catch(e){}
+storiesUnsubscribe=null;
+}
+loadSeenStoryIds();
+const localList=readLocalStories();
+userStoriesList=mergeAndSortStories([],localList);
+renderStoriesRow();
+
+if(!currentUser||!db)return;
+
+try{
+storiesUnsubscribe=db.collection('stories')
+.where('uid','==',currentUser.uid)
+.onSnapshot(snap=>{
+const cloudList=[];
+const cutoff=Date.now()-STORY_TTL_MS;
+snap.forEach(doc=>{
+const d=doc.data()||{};
+const createdAtMs=d.createdAt&&typeof d.createdAt.toMillis==='function'
+?d.createdAt.toMillis()
+:Number(d.createdAtMs||Date.now());
+if(createdAtMs>=cutoff){
+cloudList.push({
+id:doc.id,
+uid:d.uid||currentUser.uid,
+authorName:d.authorName||getCurrentUserDisplayName(),
+authorPhoto:d.authorPhoto||getCurrentUserAvatar(),
+type:d.type||(d.mediaUrl?'media':'text'),
+mediaUrl:d.mediaUrl||'',
+mediaKind:d.mediaKind||'image',
+caption:d.caption||'',
+createdAtMs:createdAtMs
+});
+}
+});
+const freshLocal=readLocalStories();
+userStoriesList=mergeAndSortStories(cloudList,freshLocal);
+writeLocalStories(userStoriesList);
+renderStoriesRow();
+},err=>{
+console.warn('Stories snapshot fallback to local:',err);
+userStoriesList=mergeAndSortStories([],readLocalStories());
+renderStoriesRow();
+});
+}catch(e){
+console.warn('Stories subscribe error:',e);
+}
+}
+
+function renderStoriesRow(){
+const row=document.getElementById('storiesRow');
+if(!row)return;
+
+const myName=getCurrentUserDisplayName();
+const myAvatar=getCurrentUserAvatar();
+const yourStoryLabel=currentLanguage==='en'?'Your Story':'আপনার স্টোরি';
+const latestStory=userStoriesList[0]||null;
+const hasUnseen=userStoriesList.some(s=>!seenStoryIds.has(String(s.id)));
+
+row.innerHTML='';
+
+/* 1. YOUR STORY CARD (ALWAYS FIRST ON HOME PAGE) */
+const yourCard=document.createElement('button');
+yourCard.type='button';
+yourCard.className='story-tile'+(latestStory?(' has-story'+(hasUnseen?'':' seen')):'');
+yourCard.setAttribute('aria-label',yourStoryLabel);
+yourCard.onclick=()=>{
+if(userStoriesList.length>0){
+openStoryViewer(userStoriesList,0);
+}else{
+openStoryComposer();
+}
+};
+
+if(latestStory&&latestStory.type==='media'&&latestStory.mediaUrl&&latestStory.mediaKind!=='video'){
+const bgImg=document.createElement('img');
+bgImg.className='story-tile-bg';
+bgImg.src=latestStory.mediaUrl;
+bgImg.alt='';
+yourCard.appendChild(bgImg);
+}else if(latestStory&&latestStory.caption){
+const bgTxt=document.createElement('div');
+bgTxt.className='story-tile-bg-text';
+bgTxt.textContent=latestStory.caption;
+yourCard.appendChild(bgTxt);
+}
+
+const scrim=document.createElement('div');
+scrim.className='story-tile-scrim';
+yourCard.appendChild(scrim);
+
+const topBar=document.createElement('div');
+topBar.className='story-tile-top';
+
+const ring=document.createElement('span');
+ring.className='story-avatar-ring';
+const avatarImg=document.createElement('img');
+avatarImg.src=myAvatar;
+avatarImg.alt=myName;
+ring.appendChild(avatarImg);
+
+const plusBtn=document.createElement('span');
+plusBtn.className='story-plus-badge';
+plusBtn.textContent='+';
+plusBtn.title=currentLanguage==='en'?'Add Story':'স্টোরি যোগ করুন';
+plusBtn.onclick=(ev)=>{
+ev.stopPropagation();
+openStoryComposer();
+};
+
+topBar.append(ring,plusBtn);
+yourCard.appendChild(topBar);
+
+if(!latestStory){
+const bottomBox=document.createElement('div');
+bottomBox.className='story-create-bottom';
+const lbl=document.createElement('div');
+lbl.className='story-tile-label';
+lbl.textContent=yourStoryLabel;
+bottomBox.appendChild(lbl);
+yourCard.appendChild(bottomBox);
+}else{
+const lbl=document.createElement('div');
+lbl.className='story-tile-label';
+lbl.textContent=yourStoryLabel;
+yourCard.appendChild(lbl);
+}
+
+row.appendChild(yourCard);
+
+/* 2. USER'S PUBLISHED STORY CARDS RIGHT BESIDE YOUR STORY CARD */
+userStoriesList.forEach((story,idx)=>{
+const tile=document.createElement('button');
+tile.type='button';
+const isSeen=seenStoryIds.has(String(story.id));
+tile.className='story-tile has-story'+(isSeen?' seen':'');
+tile.setAttribute('aria-label',story.authorName||myName);
+tile.onclick=()=>openStoryViewer(userStoriesList,idx);
+
+if(story.type==='media'&&story.mediaUrl&&story.mediaKind!=='video'){
+const img=document.createElement('img');
+img.className='story-tile-bg';
+img.src=story.mediaUrl;
+img.alt='';
+tile.appendChild(img);
+}else if(story.caption){
+const txtBg=document.createElement('div');
+txtBg.className='story-tile-bg-text';
+txtBg.textContent=story.caption;
+tile.appendChild(txtBg);
+}
+
+const tileScrim=document.createElement('div');
+tileScrim.className='story-tile-scrim';
+tile.appendChild(tileScrim);
+
+const tileTop=document.createElement('div');
+tileTop.className='story-tile-top';
+const tileRing=document.createElement('span');
+tileRing.className='story-avatar-ring';
+const tileAvatar=document.createElement('img');
+tileAvatar.src=story.authorPhoto||myAvatar;
+tileAvatar.alt=story.authorName||myName;
+tileRing.appendChild(tileAvatar);
+tileTop.appendChild(tileRing);
+tile.appendChild(tileTop);
+
+const tileLbl=document.createElement('div');
+tileLbl.className='story-tile-label';
+tileLbl.textContent=story.caption||story.authorName||myName;
+tile.appendChild(tileLbl);
+
+row.appendChild(tile);
+});
+}
+
+function setStoryMode(mode){
+storyMode=mode==='media'?'media':'text';
+document.getElementById('storyTabText')?.classList.toggle('active',storyMode==='text');
+document.getElementById('storyTabMedia')?.classList.toggle('active',storyMode==='media');
+const mediaCtrl=document.getElementById('storyMediaControls');
+if(mediaCtrl)mediaCtrl.style.display=storyMode==='media'?'block':'none';
+updateStoryPreview();
+}
+
+function handleStoryFileChange(event){
+const file=event?.target?.files?.[0];
+if(!file){
+storyUploadedDataUrl='';
+updateStoryPreview();
+return;
+}
+if(file.size>1.8*1024*1024){
+toast(currentLanguage==='en'?'Please choose a file under 1.8 MB or paste a URL.':'১.৮ MB-এর কম ফাইল দিন অথবা URL ব্যবহার করুন।','warning');
+}
+const reader=new FileReader();
+reader.onload=()=>{
+storyUploadedDataUrl=String(reader.result||'');
+updateStoryPreview();
+};
+reader.readAsDataURL(file);
+}
+
+function getActiveStoryMediaSource(){
+const fileInput=document.getElementById('storyFileInput');
+const urlInput=document.getElementById('storyMediaUrlInput');
+const typedUrl=(urlInput?.value||'').trim();
+if(storyUploadedDataUrl)return storyUploadedDataUrl;
+if(typedUrl)return typedUrl;
+return '';
+}
+
+function updateStoryPreview(){
+const box=document.getElementById('storyPreviewBox');
+if(!box)return;
+const caption=(document.getElementById('storyCaptionInput')?.value||'').trim();
+const mediaSrc=storyMode==='media'?getActiveStoryMediaSource():'';
+
+box.innerHTML='';
+if(mediaSrc){
+const isVideo=mediaSrc.startsWith('data:video/')||/\.(mp4|webm|ogg)(\?|$)/i.test(mediaSrc);
+if(isVideo){
+const vid=document.createElement('video');
+vid.src=mediaSrc;
+vid.controls=true;
+vid.muted=true;
+box.appendChild(vid);
+}else{
+const img=document.createElement('img');
+img.src=mediaSrc;
+img.alt='';
+box.appendChild(img);
+}
+if(caption){
+const cap=document.createElement('div');
+cap.style.cssText='position:absolute;bottom:8px;left:8px;right:8px;background:rgba(0,0,0,0.72);padding:5px 8px;border-radius:10px;font-size:12px;color:#fff6dc';
+cap.textContent=caption;
+box.appendChild(cap);
+}
+return;
+}
+
+if(caption){
+const txt=document.createElement('div');
+txt.style.cssText='font-size:15px;font-weight:700;color:#fff6dc;line-height:1.4;word-break:break-word';
+txt.textContent=caption;
+box.appendChild(txt);
+return;
+}
+
+const hint=document.createElement('span');
+hint.style.cssText='font-size:12.5px;color:#c5b4d9';
+hint.textContent=currentLanguage==='en'?'Preview will appear here':'প্রিভিউ এখানে দেখা যাবে';
+box.appendChild(hint);
+}
+
+function openStoryComposer(defaultMode='text'){
+storyUploadedDataUrl='';
+const fileInput=document.getElementById('storyFileInput');
+const urlInput=document.getElementById('storyMediaUrlInput');
+const capInput=document.getElementById('storyCaptionInput');
+if(fileInput)fileInput.value='';
+if(urlInput)urlInput.value='';
+if(capInput)capInput.value='';
+setStoryMode(defaultMode);
+document.getElementById('storyComposerModal')?.classList.add('open');
+}
+
+function closeStoryComposer(){
+document.getElementById('storyComposerModal')?.classList.remove('open');
+}
+
+async function publishUserStory(){
+const caption=(document.getElementById('storyCaptionInput')?.value||'').trim();
+const mediaUrl=storyMode==='media'?getActiveStoryMediaSource():'';
+
+if(!caption && !mediaUrl){
+toast('Write a story or choose media first.','error');
+return;
+}
+
+const btn=document.getElementById('publishStoryBtn');
+if(btn)btn.disabled=true;
+
+const nowMs=Date.now();
+const storyId='story_'+nowMs+'_'+Math.random().toString(36).slice(2,7);
+const isVideo=Boolean(mediaUrl&&(mediaUrl.startsWith('data:video/')||/\.(mp4|webm|ogg)(\?|$)/i.test(mediaUrl)));
+
+const newStory={
+id:storyId,
+uid:currentUser?.uid||'local',
+authorName:getCurrentUserDisplayName(),
+authorPhoto:getCurrentUserAvatar(),
+type:mediaUrl?'media':'text',
+mediaUrl:mediaUrl,
+mediaKind:isVideo?'video':'image',
+caption:caption,
+createdAtMs:nowMs
+};
+
+try{
+if(currentUser && db && mediaUrl.length<750000){
+await withTimeout(db.collection('stories').doc(storyId).set({
+...newStory,
+createdAt:firebase.firestore.FieldValue.serverTimestamp()
+}),4000);
+}
+}catch(e){
+console.warn('Firestore story save fallback to local:',e);
+}
+
+const existing=readLocalStories();
+const merged=mergeAndSortStories([newStory],existing);
+writeLocalStories(merged);
+userStoriesList=merged;
+renderStoriesRow();
+closeStoryComposer();
+toast('Story added!','success');
+if(btn)btn.disabled=false;
+}
+
+function openStoryViewer(list,startIndex=0){
+if(!Array.isArray(list)||!list.length)return;
+viewerQueue=list;
+viewerIndex=Math.min(Math.max(Number(startIndex)||0,0),list.length-1);
+document.getElementById('storyViewerModal')?.classList.add('open');
+renderViewerStory();
+}
+
+function closeStoryViewer(){
+document.getElementById('storyViewerModal')?.classList.remove('open');
+}
+
+function renderViewerStory(){
+const story=viewerQueue[viewerIndex];
+if(!story)return;
+markStorySeen(story.id);
+
+const bars=document.getElementById('storyProgressBars');
+if(bars){
+bars.innerHTML='';
+viewerQueue.forEach((_,i)=>{
+const track=document.createElement('div');
+track.className='story-progress-track';
+const fill=document.createElement('div');
+fill.className='story-progress-fill';
+fill.style.transform=i<=viewerIndex?'scaleX(1)':'scaleX(0)';
+track.appendChild(fill);
+bars.appendChild(track);
+});
+}
+
+const avatarEl=document.getElementById('viewerAvatar');
+const nameEl=document.getElementById('viewerName');
+const timeEl=document.getElementById('viewerTime');
+const stageEl=document.getElementById('storyViewerStage');
+
+if(avatarEl)avatarEl.src=story.authorPhoto||getCurrentUserAvatar();
+if(nameEl)nameEl.textContent=story.authorName||getCurrentUserDisplayName();
+if(timeEl)timeEl.textContent=formatStoryTime(story.createdAtMs);
+
+if(stageEl){
+stageEl.innerHTML='';
+if(story.type==='media'&&story.mediaUrl){
+if(story.mediaKind==='video'){
+const vid=document.createElement('video');
+vid.src=story.mediaUrl;
+vid.controls=true;
+vid.autoplay=true;
+stageEl.appendChild(vid);
+}else{
+const img=document.createElement('img');
+img.src=story.mediaUrl;
+img.alt='';
+stageEl.appendChild(img);
+}
+}
+if(story.caption){
+const cap=document.createElement('div');
+cap.className='story-viewer-caption';
+cap.textContent=story.caption;
+stageEl.appendChild(cap);
+}
+}
+}
+
+function prevViewerStory(){
+if(viewerIndex>0){
+viewerIndex-=1;
+renderViewerStory();
+}else{
+closeStoryViewer();
+}
+}
+
+function nextViewerStory(){
+if(viewerIndex<viewerQueue.length-1){
+viewerIndex+=1;
+renderViewerStory();
+}else{
+closeStoryViewer();
+}
+}
 
 /* APP PAGE STACK & BACK NAVIGATION */
 const ALLOWED_APP_PAGES=['homePage','searchPage','notificationPage','inboxPage','shortPage','uploadPage','friendPage','profilePage'];
@@ -2353,7 +3121,7 @@ text.includes('যোগ হয়েছে')||text.includes('জমা হয়ে�
 text.includes('কপি হয়েছে')||text.includes('সম্পন্ন হয়েছে')||
 text.includes('Congratulations')||text.includes('successfully')||
 text.includes('submitted')||text.includes('copied')||
-text.includes('Refreshed')
+text.includes('Refreshed')||text.includes('Story added')
 )return 'success';
 
 if(
@@ -2383,6 +3151,10 @@ window.toastTimer=setTimeout(()=>t.style.display='none',3000);
 }
 
 function openUploadAction(label){
+if(label==='Add Story'){
+openStoryComposer('text');
+return;
+}
 toast(label,'info');
 }
 
@@ -2711,6 +3483,15 @@ displayAuthForm('forgot',true);
 }
 
 window.addEventListener('popstate',function(event){
+if(document.getElementById('storyViewerModal')?.classList.contains('open')){
+closeStoryViewer();
+return;
+}
+if(document.getElementById('storyComposerModal')?.classList.contains('open')){
+closeStoryComposer();
+return;
+}
+
 if(closingPickerFromHistory){
 closingPickerFromHistory=false;
 return;
@@ -3063,6 +3844,13 @@ const app=document.getElementById('appScreen');
 const nav=document.getElementById('bottomNav');
 const alreadyOnLogin=Boolean(login&&login.style.display==='flex'&&!currentUser);
 
+if(storiesUnsubscribe){
+try{storiesUnsubscribe();}catch(e){}
+storiesUnsubscribe=null;
+}
+userStoriesList=[];
+renderStoriesRow();
+
 currentUser=null;
 appPageStack=['homePage'];
 uploadOriginPage='homePage';
@@ -3144,6 +3932,8 @@ document.getElementById('profileEmail').textContent=user.email||'';
 document.getElementById('profileUid').textContent=user.uid;
 document.getElementById('accountType').textContent='Email & Password';
 
+subscribeUserStories();
+
 const restorePage=restoreAppPageStack(user.uid);
 
 document.body.classList.add('in-dashboard');
@@ -3205,6 +3995,7 @@ const finalName=userData.name||currentUser.displayName||currentUser.email?.split
 document.getElementById('profilePhoto').src=userData.photoURL||'https://via.placeholder.com/100';
 document.getElementById('profileName').textContent=finalName;
 }
+renderStoriesRow();
 toast('রিফ্রেশ সম্পন্ন হয়েছে','success');
 }catch(e){
 console.error('Refresh error:',e);
@@ -3239,12 +4030,14 @@ if(document.body.classList.contains('auth-refresh-locked'))return false;
 if(appShell.style.display==='none')return false;
 if(document.getElementById('languageConfirm')?.style.display==='flex')return false;
 if(document.getElementById('customPickerModal')?.classList.contains('open'))return false;
+if(document.getElementById('storyComposerModal')?.classList.contains('open'))return false;
+if(document.getElementById('storyViewerModal')?.classList.contains('open'))return false;
 return window.scrollY<=0;
 }
 
 document.addEventListener('touchstart',e=>{
 if(e.touches.length!==1)return;
-if(e.target&&e.target.closest('#customPickerModal'))return;
+if(e.target&&e.target.closest('#customPickerModal,#storyComposerModal,#storyViewerModal'))return;
 startY=e.touches[0].clientY;
 startX=e.touches[0].clientX;
 if(!canPull())return;
@@ -3256,7 +4049,7 @@ ptr.style.transition='opacity .1s ease';
 
 document.addEventListener('touchmove',e=>{
 if(e.touches.length!==1)return;
-if(e.target&&e.target.closest('#customPickerModal'))return;
+if(e.target&&e.target.closest('#customPickerModal,#storyComposerModal,#storyViewerModal'))return;
 const currentY=e.touches[0].clientY;
 const currentX=e.touches[0].clientX;
 const moveY=currentY-startY;
@@ -3333,6 +4126,10 @@ pullDistance=0;
 
 /* LOGOUT */
 async function logout(){
+if(storiesUnsubscribe){
+try{storiesUnsubscribe();}catch(e){}
+storiesUnsubscribe=null;
+}
 if(currentUser){
 try{
 sessionStorage.removeItem('flinko_page_'+currentUser.uid);
