@@ -541,6 +541,7 @@ transition:transform .18s ease,border-color .18s ease,background .18s ease,box-s
 width:20px;height:20px;
 transition:transform .2s ease,filter .2s ease;
 }
+.header-icon-btn[data-top-btn="notification"] svg,
 .header-icon-btn[data-top-btn="inbox"] svg{
 width:22px;height:22px;
 }
@@ -714,6 +715,7 @@ header .logo .flinko-logo-box{width:50px;height:50px;margin-right:-8px}
 header .logo .flinko-wordmark{font-size:29px}
 .header-icon-btn{width:39px;height:39px}
 .header-icon-btn svg{width:18px;height:18px}
+.header-icon-btn[data-top-btn="notification"] svg,
 .header-icon-btn[data-top-btn="inbox"] svg{width:20px;height:20px}
 .header-actions{gap:6px}
 .bottom-nav{width:calc(100% - 26px);height:50px;min-height:50px;padding:3px 6px}
@@ -1055,6 +1057,23 @@ header .logo .flinko-wordmark{font-size:29px}
 <path d="m20 20-3.8-3.8" stroke="url(#topSearchGrad)"></path>
 </svg>
 </button>
+<button type="button" class="header-icon-btn" data-top-btn="notification" onclick="openPage('notificationPage')" aria-label="Notifications" title="Notifications">
+<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+<defs>
+<linearGradient id="topNotifGrad" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse">
+<stop offset="0%" stop-color="#ffd45a"/>
+<stop offset="52%" stop-color="#ff7b93"/>
+<stop offset="100%" stop-color="#bd75ff"/>
+</linearGradient>
+<linearGradient id="topNotifClapperGrad" x1="9.5" y1="19" x2="14.5" y2="21.5" gradientUnits="userSpaceOnUse">
+<stop offset="0%" stop-color="#ffffff"/>
+<stop offset="100%" stop-color="#ffd45a"/>
+</linearGradient>
+</defs>
+<path d="M12 3.5a2.1 2.1 0 0 0-2.1 2.1v.45A6.8 6.8 0 0 0 5.4 12.4v3.4l-1.5 2.1a.9.9 0 0 0 .73 1.42h14.74a.9.9 0 0 0 .73-1.42l-1.5-2.1v-3.4a6.8 6.8 0 0 0-4.5-6.25V5.6A2.1 2.1 0 0 0 12 3.5Z" stroke="url(#topNotifGrad)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.8 19.4a2.4 2.4 0 0 0 4.4 0" stroke="url(#topNotifClapperGrad)" stroke-width="2.1" stroke-linecap="round"/>
+</svg>
+</button>
 <button type="button" class="header-icon-btn" data-top-btn="inbox" onclick="openPage('inboxPage')" aria-label="Inbox" title="Inbox">
 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
 <defs>
@@ -1089,6 +1108,12 @@ header .logo .flinko-wordmark{font-size:29px}
 <input class="field" id="headerSearchInput" type="search" placeholder="Search people, posts or shorts..." aria-label="Search">
 <div class="empty" id="searchResultsEmpty">Search results will appear here.</div>
 </div>
+</main>
+
+<!-- NOTIFICATION -->
+<main id="notificationPage" class="page">
+<div class="topline"><button class="back" onclick="openPage('homePage')">←</button><h2>Notifications</h2></div>
+<div class="card"><div class="empty">No notifications yet.</div></div>
 </main>
 
 <!-- INBOX -->
@@ -1871,6 +1896,8 @@ const translations={
 'পাসওয়ার্ড তৈরি করুন':'Create Password',
 'পাসওয়ার্ড নিশ্চিত করুন':'Confirm Password',
 'Search':'Search',
+'Notifications':'Notifications',
+'No notifications yet.':'No notifications yet.',
 'Inbox':'Inbox',
 'Search people, posts or shorts...':'Search people, posts or shorts...',
 'Search results will appear here.':'Search results will appear here.',
@@ -2621,6 +2648,8 @@ if(nav)nav.classList.add('active');
 
 if(id==='searchPage'){
 document.querySelector('.header-icon-btn[data-top-btn="search"]')?.classList.add('active');
+}else if(id==='notificationPage'){
+document.querySelector('.header-icon-btn[data-top-btn="notification"]')?.classList.add('active');
 }else if(id==='inboxPage'){
 document.querySelector('.header-icon-btn[data-top-btn="inbox"]')?.classList.add('active');
 }
@@ -2715,7 +2744,7 @@ document.getElementById('accountType').textContent='Email & Password';
 
 let savedPage='homePage';
 try{savedPage=sessionStorage.getItem('flinko_page_'+user.uid)||'homePage'}catch(e){}
-const allowedPages=['homePage','searchPage','inboxPage','shortPage','uploadPage','friendPage','profilePage'];
+const allowedPages=['homePage','searchPage','notificationPage','inboxPage','shortPage','uploadPage','friendPage','profilePage'];
 const restorePage=allowedPages.includes(savedPage)?savedPage:'homePage';
 
 document.body.classList.add('in-dashboard');
