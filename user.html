@@ -2278,7 +2278,7 @@ let currentAppPage='homePage';
 let userData={};
 let hasHandledInitialAuthState=false;
 
-/* APP PAGE STACK & BACK NAVIGATION */
+/* APP PAGE STACK & BACK NAVIGATION (UPDATED FOR 3 RULES) */
 const ALLOWED_APP_PAGES=['homePage','searchPage','notificationPage','inboxPage','shortPage','uploadPage','friendPage','profilePage'];
 let appPageStack=['homePage'];
 let uploadOriginPage='homePage';
@@ -2342,6 +2342,7 @@ return fallbackPage;
 
 function pushAppHistorySentinel(){
 if(!currentUser)return;
+if(currentAppPage==='homePage')return;
 try{
 history.pushState({flinkoAppTrap:true,page:currentAppPage,uid:currentUser.uid,slot:'A'},'',location.href);
 history.pushState({flinkoAppNav:true,page:currentAppPage,uid:currentUser.uid,slot:'B'},'',location.href);
@@ -2351,14 +2352,19 @@ history.pushState({flinkoAppNav:true,page:currentAppPage,uid:currentUser.uid,slo
 function syncAppHistoryForStack(){
 if(!currentUser)return;
 try{
-const stepsDepth=Math.max(appPageStack.length-1,0);
 history.replaceState({flinkoAppBase:true,page:'homePage',uid:currentUser.uid},'',location.href);
-for(let i=1;i<=stepsDepth;i++){
-const p=appPageStack[i]||currentAppPage;
+if(currentAppPage==='homePage'){
+appPageStack=['homePage'];
+saveAppPageStack();
+return;
+}
+for(let i=1;i<appPageStack.length;i++){
+const p=appPageStack[i];
+if(p && p!=='homePage'){
 history.pushState({flinkoAppStep:true,index:i,page:p,uid:currentUser.uid},'',location.href);
 }
-history.pushState({flinkoAppTrap:true,page:currentAppPage,uid:currentUser.uid,slot:'A'},'',location.href);
-history.pushState({flinkoAppNav:true,page:currentAppPage,uid:currentUser.uid,slot:'B'},'',location.href);
+}
+pushAppHistorySentinel();
 }catch(e){}
 }
 
@@ -2983,7 +2989,7 @@ authStatus(msg,'error');
 }finally{btn.disabled=false}
 }
 
-/* NAVIGATION + ONE-PAGE STEP BACK + UPLOAD ORIGIN MEMORY */
+/* NAVIGATION + ONE-PAGE STEP BACK + UPLOAD ORIGIN MEMORY (UPDATED FOR 3 RULES) */
 function renderAppPageVisual(id){
 const page=document.getElementById(id);
 if(!page)return;
@@ -3055,13 +3061,20 @@ appPageStack.push(id);
 
 renderAppPageVisual(id);
 
-if(!fromHistory && currentUser && prevPage!==id){
+if(!fromHistory && currentUser && id!=='homePage'){
 pushAppHistorySentinel();
 }
 }
 
 function stepBackInApp(fromPopstate=false){
 if(!currentUser)return;
+
+if(currentAppPage==='homePage'){
+if(!fromPopstate){
+try{history.back();}catch(e){}
+}
+return;
+}
 
 if(currentAppPage==='uploadPage'){
 const target=(uploadOriginPage && uploadOriginPage!=='uploadPage' && ALLOWED_APP_PAGES.includes(uploadOriginPage))
@@ -3079,16 +3092,8 @@ appPageStack=(target==='homePage')?['homePage']:['homePage',target];
 
 renderAppPageVisual(target);
 if(fromPopstate){
-pushAppHistorySentinel();
+if(target!=='homePage')pushAppHistorySentinel();
 }else{
-skipNextAppPopstate++;
-try{history.back();}catch(e){skipNextAppPopstate=Math.max(0,skipNextAppPopstate-1);}
-}
-return;
-}
-
-if(currentAppPage==='homePage'){
-if(!fromPopstate){
 skipNextAppPopstate++;
 try{history.back();}catch(e){skipNextAppPopstate=Math.max(0,skipNextAppPopstate-1);}
 }
@@ -3102,7 +3107,7 @@ const nextPage=appPageStack[appPageStack.length-1]||'homePage';
 renderAppPageVisual(nextPage);
 
 if(fromPopstate){
-pushAppHistorySentinel();
+if(nextPage!=='homePage')pushAppHistorySentinel();
 }else{
 skipNextAppPopstate++;
 try{history.back();}catch(e){skipNextAppPopstate=Math.max(0,skipNextAppPopstate-1);}
