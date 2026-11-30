@@ -1474,47 +1474,6 @@ new Promise((_,reject)=>setTimeout(()=>reject(new Error('Request timeout')),ms))
 ]);
 }
 
-/* TRACK RELOAD VS FULL RE-ENTRY */
-const IS_BROWSER_RELOAD=(function detectBrowserReload(){
-try{
-if(typeof performance!=='undefined'&&typeof performance.getEntriesByType==='function'){
-const navEntries=performance.getEntriesByType('navigation');
-if(navEntries&&navEntries.length>0&&navEntries[0].type==='reload'){
-return true;
-}
-}
-if(typeof performance!=='undefined'&&performance.navigation&&performance.navigation.type===1){
-return true;
-}
-}catch(e){}
-return false;
-})();
-
-const ACTIVE_TAB_TOKEN_KEY='flinko_active_tab_token';
-const WAS_FULL_EXIT_REOPEN=(function detectFullExitReopen(){
-try{
-const hasToken=sessionStorage.getItem(ACTIVE_TAB_TOKEN_KEY)==='1';
-sessionStorage.setItem(ACTIVE_TAB_TOKEN_KEY,'1');
-if(!IS_BROWSER_RELOAD && !hasToken){
-return true;
-}
-}catch(e){}
-return false;
-})();
-
-if(WAS_FULL_EXIT_REOPEN){
-try{
-sessionStorage.removeItem('flinko_auth_page');
-sessionStorage.removeItem('flinko_auth_drafts');
-sessionStorage.removeItem('flinko_reg_step');
-Object.keys(sessionStorage).forEach(k=>{
-if(k.startsWith('flinko_page_')||k.startsWith('flinko_page_stack_')){
-sessionStorage.removeItem(k);
-}
-});
-}catch(e){}
-}
-
 /* MOUNT FLINKO LOGO */
 (function mountFlinkoLogo(){
 try{
@@ -2278,11 +2237,11 @@ let currentAppPage='homePage';
 let userData={};
 let hasHandledInitialAuthState=false;
 
-/* APP PAGE STACK & BACK NAVIGATION (UPDATED FOR 3 RULES) */
+/* APP PAGE STACK & BACK NAVIGATION */
 const ALLOWED_APP_PAGES=['homePage','searchPage','notificationPage','inboxPage','shortPage','uploadPage','friendPage','profilePage'];
 let appPageStack=['homePage'];
 let uploadOriginPage='homePage';
-let skipNextAppPopstate=0;
+let ignoringAppPopstate=false;
 
 function getPageStackStorageKey(uid){
 return uid?('flinko_page_stack_'+uid):'';
@@ -2306,11 +2265,6 @@ function restoreAppPageStack(uid){
 appPageStack=['homePage'];
 uploadOriginPage='homePage';
 let fallbackPage='homePage';
-
-if(WAS_FULL_EXIT_REOPEN){
-return 'homePage';
-}
-
 try{
 const rawStack=sessionStorage.getItem(getPageStackStorageKey(uid));
 if(rawStack){
@@ -2341,30 +2295,8 @@ return fallbackPage;
 }
 
 function pushAppHistorySentinel(){
-if(!currentUser)return;
-if(currentAppPage==='homePage')return;
 try{
-history.pushState({flinkoAppTrap:true,page:currentAppPage,uid:currentUser.uid,slot:'A'},'',location.href);
-history.pushState({flinkoAppNav:true,page:currentAppPage,uid:currentUser.uid,slot:'B'},'',location.href);
-}catch(e){}
-}
-
-function syncAppHistoryForStack(){
-if(!currentUser)return;
-try{
-history.replaceState({flinkoAppBase:true,page:'homePage',uid:currentUser.uid},'',location.href);
-if(currentAppPage==='homePage'){
-appPageStack=['homePage'];
-saveAppPageStack();
-return;
-}
-for(let i=1;i<appPageStack.length;i++){
-const p=appPageStack[i];
-if(p && p!=='homePage'){
-history.pushState({flinkoAppStep:true,index:i,page:p,uid:currentUser.uid},'',location.href);
-}
-}
-pushAppHistorySentinel();
+history.pushState({flinkoAppNav:true,page:currentAppPage,uid:currentUser?.uid||''},'',location.href);
 }catch(e){}
 }
 
@@ -2781,8 +2713,8 @@ return;
 }
 
 if(currentUser){
-if(skipNextAppPopstate>0){
-skipNextAppPopstate--;
+if(ignoringAppPopstate){
+ignoringAppPopstate=false;
 return;
 }
 stepBackInApp(true);
@@ -2989,7 +2921,7 @@ authStatus(msg,'error');
 }finally{btn.disabled=false}
 }
 
-/* NAVIGATION + ONE-PAGE STEP BACK + UPLOAD ORIGIN MEMORY (UPDATED FOR 3 RULES) */
+/* NAVIGATION + ONE-PAGE STEP BACK + UPLOAD ORIGIN MEMORY */
 function renderAppPageVisual(id){
 const page=document.getElementById(id);
 if(!page)return;
@@ -3057,24 +2989,17 @@ if(appPageStack[appPageStack.length-1]!==id){
 appPageStack.push(id);
 }
 }
-}
 
-renderAppPageVisual(id);
-
-if(!fromHistory && currentUser && id!=='homePage'){
+if(currentUser && prevPage!==id){
 pushAppHistorySentinel();
 }
 }
 
+renderAppPageVisual(id);
+}
+
 function stepBackInApp(fromPopstate=false){
 if(!currentUser)return;
-
-if(currentAppPage==='homePage'){
-if(!fromPopstate){
-try{history.back();}catch(e){}
-}
-return;
-}
 
 if(currentAppPage==='uploadPage'){
 const target=(uploadOriginPage && uploadOriginPage!=='uploadPage' && ALLOWED_APP_PAGES.includes(uploadOriginPage))
@@ -3091,11 +3016,17 @@ appPageStack=(target==='homePage')?['homePage']:['homePage',target];
 }
 
 renderAppPageVisual(target);
-if(fromPopstate){
-if(target!=='homePage')pushAppHistorySentinel();
-}else{
-skipNextAppPopstate++;
-try{history.back();}catch(e){skipNextAppPopstate=Math.max(0,skipNextAppPopstate-1);}
+if(!fromPopstate){
+ignoringAppPopstate=true;
+try{history.back();}catch(e){ignoringAppPopstate=false;}
+}
+return;
+}
+
+if(currentAppPage==='homePage'){
+if(!fromPopstate){
+ignoringAppPopstate=true;
+try{history.back();}catch(e){ignoringAppPopstate=false;}
 }
 return;
 }
@@ -3106,11 +3037,9 @@ appPageStack.pop();
 const nextPage=appPageStack[appPageStack.length-1]||'homePage';
 renderAppPageVisual(nextPage);
 
-if(fromPopstate){
-if(nextPage!=='homePage')pushAppHistorySentinel();
-}else{
-skipNextAppPopstate++;
-try{history.back();}catch(e){skipNextAppPopstate=Math.max(0,skipNextAppPopstate-1);}
+if(!fromPopstate){
+ignoringAppPopstate=true;
+try{history.back();}catch(e){ignoringAppPopstate=false;}
 }
 }
 
@@ -3126,7 +3055,6 @@ const nav=document.getElementById('bottomNav');
 const alreadyOnLogin=Boolean(login&&login.style.display==='flex'&&!currentUser);
 
 currentUser=null;
-skipNextAppPopstate=0;
 appPageStack=['homePage'];
 uploadOriginPage='homePage';
 syncUploadScrollLock(false);
@@ -3137,9 +3065,7 @@ if(app)app.style.display='none';
 if(nav)nav.style.display='none';
 if(login)login.style.display='flex';
 setAuthRefreshProtection(true);
-if(WAS_FULL_EXIT_REOPEN){
-displayAuthForm('login',true);
-}else if(!alreadyOnLogin){
+if(!alreadyOnLogin){
 restoreAuthPage();
 }
 }
@@ -3214,7 +3140,7 @@ if(app)app.style.display='block';
 if(nav)nav.style.display=(restorePage==='uploadPage')?'none':'grid';
 applyLanguage();
 renderAppPageVisual(restorePage);
-syncAppHistoryForStack();
+pushAppHistorySentinel();
 if(loading)loading.style.display='none';
 
 if(!dbOk){
@@ -3241,10 +3167,6 @@ showLoginScreenSafe();
 /* INITIAL AUTH PAGE RESTORE */
 function restoreAuthPage(){
 try{
-if(WAS_FULL_EXIT_REOPEN){
-displayAuthForm('login',true);
-return;
-}
 const saved=sessionStorage.getItem(AUTH_PAGE_KEY);
 const page=['register','forgot'].includes(saved)?saved:'login';
 
