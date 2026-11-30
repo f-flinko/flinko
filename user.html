@@ -73,10 +73,10 @@ width:54px;height:54px;margin-right:-8px;
 font-size:30px;margin-left:-2px;
 }
 header .logo .flinko-logo-box{
-width:48px;height:48px;margin-right:-8px;
+width:56px;height:56px;margin-right:-9px;
 }
 header .logo .flinko-wordmark{
-font-size:27px;margin-left:-1px;
+font-size:32px;margin-left:-1px;
 }
 .step-brand-title .flinko-logo-wrap{
 display:inline-flex;align-items:center;gap:0;
@@ -510,17 +510,44 @@ background:rgba(255,255,255,0.06);color:#fff;font-weight:700;margin-top:10px;
 }
 
 /* MAIN APP */
-.app-shell{max-width:560px;margin:auto;padding:66px 8px 92px;background:#000000;will-change:transform}
+.app-shell{max-width:560px;margin:auto;padding:76px 8px 92px;background:#000000;will-change:transform}
 header{
-position:fixed;top:4px;left:0px;z-index:45;
-display:inline-flex;align-items:center;justify-content:flex-start;
-margin:0;padding:2px 8px 2px 0;
-background:rgba(0,0,0,0.55);
-backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-border-radius:0 14px 14px 0;
+position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:45;
+width:100%;max-width:560px;
+display:flex;align-items:center;justify-content:space-between;gap:8px;
+margin:0;padding:6px 10px 6px 4px;
+background:rgba(0,0,0,0.72);
+backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+border-bottom:1px solid rgba(195,95,115,0.18);
 pointer-events:auto;
 }
 .logo{font:800 17px Poppins;letter-spacing:.2px;line-height:1;display:inline-flex;align-items:center}
+.header-actions{
+display:inline-flex;align-items:center;gap:8px;flex-shrink:0;
+}
+.header-icon-btn{
+position:relative;
+width:42px;height:42px;border-radius:50%;
+display:inline-flex;align-items:center;justify-content:center;
+border:1px solid rgba(196,96,116,0.36);
+background:linear-gradient(165deg,rgba(154,32,56,0.34),rgba(34,34,38,0.72));
+backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+color:#f8ecef;
+box-shadow:0 6px 18px rgba(0,0,0,0.55),inset 0 1px 0 rgba(255,255,255,0.12);
+transition:.18s ease;
+}
+.header-icon-btn svg{
+width:20px;height:20px;
+}
+.header-icon-btn:active{
+transform:scale(.94);
+}
+.header-icon-btn.active{
+border-color:#ffd45a;
+color:#ffd45a;
+box-shadow:0 0 14px rgba(255,212,90,0.28);
+}
+
 .page{display:none;animation:fade .2s ease}
 .page.active{display:block}
 @keyframes fade{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}
@@ -672,10 +699,13 @@ max-width:90%;text-align:center;box-shadow:0 8px 30px #000a;
 .toast.toast-info{background:rgba(16,39,68,0.88);border-color:#4b9bff;color:#d8eaff}
 
 @media(max-width:390px){
-.app-shell{padding-left:6px;padding-right:6px;padding-top:62px}
-header{top:3px;left:0px}
-header .logo .flinko-logo-box{width:44px;height:44px;margin-right:-7px}
-header .logo .flinko-wordmark{font-size:25px}
+.app-shell{padding-left:6px;padding-right:6px;padding-top:70px}
+header{padding:5px 8px 5px 2px}
+header .logo .flinko-logo-box{width:50px;height:50px;margin-right:-8px}
+header .logo .flinko-wordmark{font-size:29px}
+.header-icon-btn{width:39px;height:39px}
+.header-icon-btn svg{width:18px;height:18px}
+.header-actions{gap:6px}
 .bottom-nav{width:calc(100% - 26px);height:50px;min-height:50px;padding:3px 6px}
 .nav-btn{min-height:40px;height:40px}
 .nav-btn b svg{width:20px;height:20px}
@@ -1001,10 +1031,38 @@ header .logo .flinko-wordmark{font-size:25px}
 <div id="appScreen" class="app-shell" style="display:none">
 <header>
 <div class="logo"><span class="js-logo-slot"></span></div>
+<div class="header-actions">
+<button type="button" class="header-icon-btn" data-top-btn="search" onclick="openPage('searchPage')" aria-label="Search" title="Search">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="11" cy="11" r="7"></circle>
+<path d="m20 20-3.8-3.8"></path>
+</svg>
+</button>
+<button type="button" class="header-icon-btn" data-top-btn="inbox" onclick="openPage('inboxPage')" aria-label="Inbox" title="Inbox">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+</svg>
+</button>
+</div>
 </header>
 
 <!-- HOME DASHBOARD -->
 <main id="homePage" class="page active">
+</main>
+
+<!-- SEARCH -->
+<main id="searchPage" class="page">
+<div class="topline"><button class="back" onclick="openPage('homePage')">←</button><h2>Search</h2></div>
+<div class="card">
+<input class="field" id="headerSearchInput" type="search" placeholder="Search people, posts or shorts..." aria-label="Search">
+<div class="empty" id="searchResultsEmpty">Search results will appear here.</div>
+</div>
+</main>
+
+<!-- INBOX -->
+<main id="inboxPage" class="page">
+<div class="topline"><button class="back" onclick="openPage('homePage')">←</button><h2>Inbox</h2></div>
+<div class="card"><div class="empty">No messages yet.</div></div>
 </main>
 
 <!-- SHORT -->
@@ -1779,6 +1837,11 @@ const translations={
 'পাসওয়ার্ড':'Password',
 'পাসওয়ার্ড তৈরি করুন':'Create Password',
 'পাসওয়ার্ড নিশ্চিত করুন':'Confirm Password',
+'Search':'Search',
+'Inbox':'Inbox',
+'Search people, posts or shorts...':'Search people, posts or shorts...',
+'Search results will appear here.':'Search results will appear here.',
+'No messages yet.':'No messages yet.',
 'Home':'Home',
 'Short':'Short',
 'Upload':'Upload',
@@ -2512,6 +2575,7 @@ currentAppPage=id;
 document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
 page.classList.add('active');
 document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+document.querySelectorAll('.header-icon-btn').forEach(b=>b.classList.remove('active'));
 
 let navName='home';
 if(id==='shortPage')navName='short';
@@ -2521,6 +2585,12 @@ else if(id==='profilePage')navName='me';
 
 const nav=document.querySelector('.nav-btn[data-nav="'+navName+'"]');
 if(nav)nav.classList.add('active');
+
+if(id==='searchPage'){
+document.querySelector('.header-icon-btn[data-top-btn="search"]')?.classList.add('active');
+}else if(id==='inboxPage'){
+document.querySelector('.header-icon-btn[data-top-btn="inbox"]')?.classList.add('active');
+}
 
 if(savePage&&currentUser){
 try{sessionStorage.setItem('flinko_page_'+currentUser.uid,id)}catch(e){}
@@ -2612,7 +2682,7 @@ document.getElementById('accountType').textContent='Email & Password';
 
 let savedPage='homePage';
 try{savedPage=sessionStorage.getItem('flinko_page_'+user.uid)||'homePage'}catch(e){}
-const allowedPages=['homePage','shortPage','uploadPage','friendPage','profilePage'];
+const allowedPages=['homePage','searchPage','inboxPage','shortPage','uploadPage','friendPage','profilePage'];
 const restorePage=allowedPages.includes(savedPage)?savedPage:'homePage';
 
 document.body.classList.add('in-dashboard');
