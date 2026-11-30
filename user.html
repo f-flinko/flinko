@@ -1474,6 +1474,47 @@ new Promise((_,reject)=>setTimeout(()=>reject(new Error('Request timeout')),ms))
 ]);
 }
 
+/* TRACK RELOAD VS FULL RE-ENTRY */
+const IS_BROWSER_RELOAD=(function detectBrowserReload(){
+try{
+if(typeof performance!=='undefined'&&typeof performance.getEntriesByType==='function'){
+const navEntries=performance.getEntriesByType('navigation');
+if(navEntries&&navEntries.length>0&&navEntries[0].type==='reload'){
+return true;
+}
+}
+if(typeof performance!=='undefined'&&performance.navigation&&performance.navigation.type===1){
+return true;
+}
+}catch(e){}
+return false;
+})();
+
+const ACTIVE_TAB_TOKEN_KEY='flinko_active_tab_token';
+const WAS_FULL_EXIT_REOPEN=(function detectFullExitReopen(){
+try{
+const hasToken=sessionStorage.getItem(ACTIVE_TAB_TOKEN_KEY)==='1';
+sessionStorage.setItem(ACTIVE_TAB_TOKEN_KEY,'1');
+if(!IS_BROWSER_RELOAD && !hasToken){
+return true;
+}
+}catch(e){}
+return false;
+})();
+
+if(WAS_FULL_EXIT_REOPEN){
+try{
+sessionStorage.removeItem('flinko_auth_page');
+sessionStorage.removeItem('flinko_auth_drafts');
+sessionStorage.removeItem('flinko_reg_step');
+Object.keys(sessionStorage).forEach(k=>{
+if(k.startsWith('flinko_page_')||k.startsWith('flinko_page_stack_')){
+sessionStorage.removeItem(k);
+}
+});
+}catch(e){}
+}
+
 /* MOUNT FLINKO LOGO */
 (function mountFlinkoLogo(){
 try{
@@ -2241,7 +2282,7 @@ let hasHandledInitialAuthState=false;
 const ALLOWED_APP_PAGES=['homePage','searchPage','notificationPage','inboxPage','shortPage','uploadPage','friendPage','profilePage'];
 let appPageStack=['homePage'];
 let uploadOriginPage='homePage';
-let ignoringAppPopstate=false;
+let skipNextAppPopstate=0;
 
 function getPageStackStorageKey(uid){
 return uid?('flinko_page_stack_'+uid):'';
@@ -2265,6 +2306,11 @@ function restoreAppPageStack(uid){
 appPageStack=['homePage'];
 uploadOriginPage='homePage';
 let fallbackPage='homePage';
+
+if(WAS_FULL_EXIT_REOPEN){
+return 'homePage';
+}
+
 try{
 const rawStack=sessionStorage.getItem(getPageStackStorageKey(uid));
 if(rawStack){
@@ -2295,8 +2341,24 @@ return fallbackPage;
 }
 
 function pushAppHistorySentinel(){
+if(!currentUser)return;
 try{
-history.pushState({flinkoAppNav:true,page:currentAppPage,uid:currentUser?.uid||''},'',location.href);
+history.pushState({flinkoAppTrap:true,page:currentAppPage,uid:currentUser.uid,slot:'A'},'',location.href);
+history.pushState({flinkoAppNav:true,page:currentAppPage,uid:currentUser.uid,slot:'B'},'',location.href);
+}catch(e){}
+}
+
+function syncAppHistoryForStack(){
+if(!currentUser)return;
+try{
+const stepsDepth=Math.max(appPageStack.length-1,0);
+history.replaceState({flinkoAppBase:true,page:'homePage',uid:currentUser.uid},'',location.href);
+for(let i=1;i<=stepsDepth;i++){
+const p=appPageStack[i]||currentAppPage;
+history.pushState({flinkoAppStep:true,index:i,page:p,uid:currentUser.uid},'',location.href);
+}
+history.pushState({flinkoAppTrap:true,page:currentAppPage,uid:currentUser.uid,slot:'A'},'',location.href);
+history.pushState({flinkoAppNav:true,page:currentAppPage,uid:currentUser.uid,slot:'B'},'',location.href);
 }catch(e){}
 }
 
@@ -2713,8 +2775,8 @@ return;
 }
 
 if(currentUser){
-if(ignoringAppPopstate){
-ignoringAppPopstate=false;
+if(skipNextAppPopstate>0){
+skipNextAppPopstate--;
 return;
 }
 stepBackInApp(true);
@@ -2989,13 +3051,13 @@ if(appPageStack[appPageStack.length-1]!==id){
 appPageStack.push(id);
 }
 }
-
-if(currentUser && prevPage!==id){
-pushAppHistorySentinel();
-}
 }
 
 renderAppPageVisual(id);
+
+if(!fromHistory && currentUser && prevPage!==id){
+pushAppHistorySentinel();
+}
 }
 
 function stepBackInApp(fromPopstate=false){
@@ -3016,17 +3078,19 @@ appPageStack=(target==='homePage')?['homePage']:['homePage',target];
 }
 
 renderAppPageVisual(target);
-if(!fromPopstate){
-ignoringAppPopstate=true;
-try{history.back();}catch(e){ignoringAppPopstate=false;}
+if(fromPopstate){
+pushAppHistorySentinel();
+}else{
+skipNextAppPopstate++;
+try{history.back();}catch(e){skipNextAppPopstate=Math.max(0,skipNextAppPopstate-1);}
 }
 return;
 }
 
 if(currentAppPage==='homePage'){
 if(!fromPopstate){
-ignoringAppPopstate=true;
-try{history.back();}catch(e){ignoringAppPopstate=false;}
+skipNextAppPopstate++;
+try{history.back();}catch(e){skipNextAppPopstate=Math.max(0,skipNextAppPopstate-1);}
 }
 return;
 }
@@ -3037,9 +3101,11 @@ appPageStack.pop();
 const nextPage=appPageStack[appPageStack.length-1]||'homePage';
 renderAppPageVisual(nextPage);
 
-if(!fromPopstate){
-ignoringAppPopstate=true;
-try{history.back();}catch(e){ignoringAppPopstate=false;}
+if(fromPopstate){
+pushAppHistorySentinel();
+}else{
+skipNextAppPopstate++;
+try{history.back();}catch(e){skipNextAppPopstate=Math.max(0,skipNextAppPopstate-1);}
 }
 }
 
@@ -3055,6 +3121,7 @@ const nav=document.getElementById('bottomNav');
 const alreadyOnLogin=Boolean(login&&login.style.display==='flex'&&!currentUser);
 
 currentUser=null;
+skipNextAppPopstate=0;
 appPageStack=['homePage'];
 uploadOriginPage='homePage';
 syncUploadScrollLock(false);
@@ -3065,7 +3132,9 @@ if(app)app.style.display='none';
 if(nav)nav.style.display='none';
 if(login)login.style.display='flex';
 setAuthRefreshProtection(true);
-if(!alreadyOnLogin){
+if(WAS_FULL_EXIT_REOPEN){
+displayAuthForm('login',true);
+}else if(!alreadyOnLogin){
 restoreAuthPage();
 }
 }
@@ -3140,7 +3209,7 @@ if(app)app.style.display='block';
 if(nav)nav.style.display=(restorePage==='uploadPage')?'none':'grid';
 applyLanguage();
 renderAppPageVisual(restorePage);
-pushAppHistorySentinel();
+syncAppHistoryForStack();
 if(loading)loading.style.display='none';
 
 if(!dbOk){
@@ -3167,6 +3236,10 @@ showLoginScreenSafe();
 /* INITIAL AUTH PAGE RESTORE */
 function restoreAuthPage(){
 try{
+if(WAS_FULL_EXIT_REOPEN){
+displayAuthForm('login',true);
+return;
+}
 const saved=sessionStorage.getItem(AUTH_PAGE_KEY);
 const page=['register','forgot'].includes(saved)?saved:'login';
 
