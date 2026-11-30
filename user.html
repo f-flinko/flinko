@@ -2237,11 +2237,12 @@ let currentAppPage='homePage';
 let userData={};
 let hasHandledInitialAuthState=false;
 
-/* APP PAGE STACK & BACK NAVIGATION */
+/* APP PAGE STACK & BACK NAVIGATION (SURVIVES BROWSER REFRESH) */
 const ALLOWED_APP_PAGES=['homePage','searchPage','notificationPage','inboxPage','shortPage','uploadPage','friendPage','profilePage'];
 let appPageStack=['homePage'];
 let uploadOriginPage='homePage';
 let ignoringAppPopstate=false;
+let pendingPopstateCount=0;
 
 function getPageStackStorageKey(uid){
 return uid?('flinko_page_stack_'+uid):'';
@@ -2291,13 +2292,42 @@ appPageStack=['homePage'];
 uploadOriginPage='homePage';
 fallbackPage='homePage';
 }
+if(!uploadOriginPage||uploadOriginPage==='uploadPage'){
+const priorNonUpload=[...appPageStack].reverse().find(p=>p && p!=='uploadPage');
+uploadOriginPage=priorNonUpload||'homePage';
+}
 return fallbackPage;
 }
 
-function pushAppHistorySentinel(){
+function pushAppHistorySentinel(pageName=currentAppPage,level=0){
 try{
-history.pushState({flinkoAppNav:true,page:currentAppPage,uid:currentUser?.uid||''},'',location.href);
+history.pushState({
+flinkoAppNav:true,
+page:pageName,
+level:level,
+uid:currentUser?.uid||''
+},'',location.href);
 }catch(e){}
+}
+
+/* After a full browser refresh, browser history has 1 entry for the reloaded page.
+   Push one sentinel per step above homePage so pressing Back steps one page at a time
+   instead of jumping straight out of the app. */
+function syncHistoryForCurrentStack(isPostReload=false){
+if(!currentUser)return;
+const depth=Math.max(0,appPageStack.length-1);
+try{
+history.replaceState({
+flinkoAppNav:true,
+page:currentAppPage,
+level:0,
+uid:currentUser.uid,
+restored:Boolean(isPostReload)
+},'',location.href);
+}catch(e){}
+for(let i=1;i<=depth;i++){
+pushAppHistorySentinel(appPageStack[i]||currentAppPage,i);
+}
 }
 
 function syncUploadScrollLock(isUpload){
@@ -2713,6 +2743,10 @@ return;
 }
 
 if(currentUser){
+if(pendingPopstateCount>0){
+pendingPopstateCount=Math.max(0,pendingPopstateCount-1);
+return;
+}
 if(ignoringAppPopstate){
 ignoringAppPopstate=false;
 return;
@@ -2991,7 +3025,7 @@ appPageStack.push(id);
 }
 
 if(currentUser && prevPage!==id){
-pushAppHistorySentinel();
+pushAppHistorySentinel(id,Math.max(0,appPageStack.length-1));
 }
 }
 
@@ -3057,6 +3091,7 @@ const alreadyOnLogin=Boolean(login&&login.style.display==='flex'&&!currentUser);
 currentUser=null;
 appPageStack=['homePage'];
 uploadOriginPage='homePage';
+pendingPopstateCount=0;
 syncUploadScrollLock(false);
 document.body.classList.remove('in-dashboard');
 if(app)app.classList.remove('upload-fullscreen-mode');
@@ -3092,6 +3127,7 @@ showLoginScreenSafe();
 return;
 }
 
+const isInitialRestore=!hasHandledInitialAuthState;
 hasHandledInitialAuthState=true;
 setAuthRefreshProtection(false);
 try{sessionStorage.removeItem(AUTH_PAGE_KEY)}catch(e){}
@@ -3140,7 +3176,7 @@ if(app)app.style.display='block';
 if(nav)nav.style.display=(restorePage==='uploadPage')?'none':'grid';
 applyLanguage();
 renderAppPageVisual(restorePage);
-pushAppHistorySentinel();
+syncHistoryForCurrentStack(isInitialRestore);
 if(loading)loading.style.display='none';
 
 if(!dbOk){
