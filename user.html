@@ -143,7 +143,9 @@ background:linear-gradient(160deg,rgba(145,30,52,0.38),rgba(34,34,38,0.68));
 backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
 box-shadow:0 4px 15px #0008;
 }
-body.in-dashboard .language-selector{
+body.in-dashboard .language-selector,
+body.auth-loading-active .language-selector,
+body:has(#authLoading:not([style*="display: none"])) .language-selector{
 display:none;
 }
 .language-selector button{
@@ -829,7 +831,7 @@ header .logo .flinko-wordmark{font-size:29px}
 </style>
 </head>
 
-<body>
+<body class="auth-loading-active">
 
 <!-- SHARED FLINKO LOGO TEMPLATE (6695_2.jpg AS F + CONNECTED linko) -->
 <template id="flinkoLogoTpl">
@@ -1467,6 +1469,13 @@ header .logo .flinko-wordmark{font-size:29px}
 <div id="toast" class="toast"></div>
 
 <script>
+function syncAuthLoadingVisibility(){
+const loading=document.getElementById('authLoading');
+const isLoading=Boolean(loading && getComputedStyle(loading).display!=='none');
+document.body.classList.toggle('auth-loading-active',isLoading);
+}
+syncAuthLoadingVisibility();
+
 function withTimeout(promise,ms=5000){
 return Promise.race([
 promise,
@@ -3061,6 +3070,7 @@ syncUploadScrollLock(false);
 document.body.classList.remove('in-dashboard');
 if(app)app.classList.remove('upload-fullscreen-mode');
 if(loading)loading.style.display='none';
+syncAuthLoadingVisibility();
 if(app)app.style.display='none';
 if(nav)nav.style.display='none';
 if(login)login.style.display='flex';
@@ -3099,6 +3109,7 @@ clearAllAuthInputs();
 clearAuthDrafts();
 
 if(loading)loading.style.display='flex';
+syncAuthLoadingVisibility();
 if(login)login.style.display='none';
 if(app)app.style.display='none';
 if(nav)nav.style.display='none';
@@ -3142,6 +3153,7 @@ applyLanguage();
 renderAppPageVisual(restorePage);
 pushAppHistorySentinel();
 if(loading)loading.style.display='none';
+syncAuthLoadingVisibility();
 
 if(!dbOk){
 toast('ডেটাবেস সংযোগে সমস্যা হয়েছে','error');
@@ -3154,6 +3166,7 @@ if(app)app.style.display='block';
 if(nav)nav.style.display='grid';
 if(login)login.style.display='none';
 if(loading)loading.style.display='none';
+syncAuthLoadingVisibility();
 renderAppPageVisual('homePage');
 }else{
 showLoginScreenSafe();
