@@ -593,7 +593,24 @@ min-width:43px;min-height:42px;
 border:1px solid rgba(195,95,115,0.34);
 background:linear-gradient(165deg,rgba(145,30,52,0.34),rgba(34,34,38,0.62));
 backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-color:#f5eaed;border-radius:14px;padding:8px 13px;font-size:19px
+color:#f5eaed;border-radius:14px;padding:8px 13px;font-size:19px;
+display:inline-flex;align-items:center;justify-content:center;
+transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.back svg{
+width:21px;height:21px;
+filter:drop-shadow(0 0 7px rgba(255,140,165,0.42)) drop-shadow(0 0 9px rgba(189,117,255,0.26));
+}
+.back:active{
+transform:scale(.94);
+}
+.upload-back-circle{
+width:44px;height:44px;min-width:44px;min-height:44px;padding:0;
+border-radius:50%;
+display:inline-flex;align-items:center;justify-content:center;
+}
+.upload-back-circle svg{
+width:22px;height:22px;
 }
 .page h2{font-size:22px;color:#f5eaed}
 .page-desc{font-size:13px;color:#bfb2b6;margin:5px 0 16px}
@@ -781,6 +798,8 @@ max-width:90%;text-align:center;box-shadow:0 8px 30px #000a;
 header{padding:5px 8px 5px 2px}
 header .logo .flinko-logo-box{width:50px;height:50px;margin-right:-8px}
 header .logo .flinko-wordmark{font-size:29px}
+.upload-back-circle{width:40px;height:40px;min-width:40px;min-height:40px}
+.upload-back-circle svg{width:20px;height:20px}
 .upload-brand-header .flinko-logo-box{width:40px;height:40px;margin-right:-6px}
 .upload-brand-header .flinko-wordmark{font-size:22px}
 .upload-option-btn{padding:16px 15px;border-radius:20px;gap:14px}
@@ -1177,7 +1196,7 @@ header .logo .flinko-wordmark{font-size:29px}
 
 <!-- SEARCH -->
 <main id="searchPage" class="page">
-<div class="topline"><button class="back" onclick="openPage('homePage')">←</button><h2>Search</h2></div>
+<div class="topline"><button class="back" onclick="openPage('homePage')" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="appBackGradSearch" x1="4" y1="4" x2="20" y2="20" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffd45a"/><stop offset="52%" stop-color="#ff7b93"/><stop offset="100%" stop-color="#bd75ff"/></linearGradient></defs><path d="M19 12H5" stroke="url(#appBackGradSearch)"/><path d="m12 19-7-7 7-7" stroke="url(#appBackGradSearch)"/></svg></button><h2>Search</h2></div>
 <div class="card">
 <input class="field" id="headerSearchInput" type="search" placeholder="Search people, posts or shorts..." aria-label="Search">
 <div class="empty" id="searchResultsEmpty">Search results will appear here.</div>
@@ -1186,26 +1205,38 @@ header .logo .flinko-wordmark{font-size:29px}
 
 <!-- NOTIFICATION -->
 <main id="notificationPage" class="page">
-<div class="topline"><button class="back" onclick="openPage('homePage')">←</button><h2>Notifications</h2></div>
+<div class="topline"><button class="back" onclick="openPage('homePage')" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="appBackGradNotif" x1="4" y1="4" x2="20" y2="20" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffd45a"/><stop offset="52%" stop-color="#ff7b93"/><stop offset="100%" stop-color="#bd75ff"/></linearGradient></defs><path d="M19 12H5" stroke="url(#appBackGradNotif)"/><path d="m12 19-7-7 7-7" stroke="url(#appBackGradNotif)"/></svg></button><h2>Notifications</h2></div>
 <div class="card"><div class="empty">No notifications yet.</div></div>
 </main>
 
 <!-- INBOX -->
 <main id="inboxPage" class="page">
-<div class="topline"><button class="back" onclick="openPage('homePage')">←</button><h2>Inbox</h2></div>
+<div class="topline"><button class="back" onclick="openPage('homePage')" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="appBackGradInbox" x1="4" y1="4" x2="20" y2="20" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffd45a"/><stop offset="52%" stop-color="#ff7b93"/><stop offset="100%" stop-color="#bd75ff"/></linearGradient></defs><path d="M19 12H5" stroke="url(#appBackGradInbox)"/><path d="m12 19-7-7 7-7" stroke="url(#appBackGradInbox)"/></svg></button><h2>Inbox</h2></div>
 <div class="card"><div class="empty">No messages yet.</div></div>
 </main>
 
 <!-- SHORT -->
 <main id="shortPage" class="page">
-<div class="topline"><button class="back" onclick="openPage('homePage')">←</button><h2>Short</h2></div>
+<div class="topline"><button class="back" onclick="openPage('homePage')" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="appBackGradShort" x1="4" y1="4" x2="20" y2="20" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffd45a"/><stop offset="52%" stop-color="#ff7b93"/><stop offset="100%" stop-color="#bd75ff"/></linearGradient></defs><path d="M19 12H5" stroke="url(#appBackGradShort)"/><path d="m12 19-7-7 7-7" stroke="url(#appBackGradShort)"/></svg></button><h2>Short</h2></div>
 <div class="card"><div class="empty">No shorts yet.</div></div>
 </main>
 
 <!-- UPLOAD -->
 <main id="uploadPage" class="page">
 <div class="topline upload-topline">
-<button type="button" class="back" onclick="openPage('homePage')">←</button>
+<button type="button" class="back upload-back-circle" onclick="openPage('homePage')" aria-label="Back">
+<svg viewBox="0 0 24 24" fill="none" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<defs>
+<linearGradient id="uploadBackIconGrad" x1="4" y1="4" x2="20" y2="20" gradientUnits="userSpaceOnUse">
+<stop offset="0%" stop-color="#ffd45a"/>
+<stop offset="52%" stop-color="#ff7b93"/>
+<stop offset="100%" stop-color="#bd75ff"/>
+</linearGradient>
+</defs>
+<path d="M19 12H5" stroke="url(#uploadBackIconGrad)"/>
+<path d="m12 19-7-7 7-7" stroke="url(#uploadBackIconGrad)"/>
+</svg>
+</button>
 <div class="upload-brand-header"><span class="js-logo-slot"></span></div>
 </div>
 
@@ -1306,12 +1337,12 @@ header .logo .flinko-wordmark{font-size:29px}
 
 <!-- FRIEND -->
 <main id="friendPage" class="page">
-<div class="topline"><button class="back" onclick="openPage('homePage')">←</button><h2>Friend</h2></div>
+<div class="topline"><button class="back" onclick="openPage('homePage')" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="appBackGradFriend" x1="4" y1="4" x2="20" y2="20" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffd45a"/><stop offset="52%" stop-color="#ff7b93"/><stop offset="100%" stop-color="#bd75ff"/></linearGradient></defs><path d="M19 12H5" stroke="url(#appBackGradFriend)"/><path d="m12 19-7-7 7-7" stroke="url(#appBackGradFriend)"/></svg></button><h2>Friend</h2></div>
 <div class="card"><div class="empty">No friends list yet.</div></div>
 </main>
 
 <main id="profilePage" class="page">
-<div class="topline"><button class="back" onclick="openPage('homePage')">←</button><h2>⚙️ Settings</h2></div>
+<div class="topline"><button class="back" onclick="openPage('homePage')" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="appBackGradProfile" x1="4" y1="4" x2="20" y2="20" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffd45a"/><stop offset="52%" stop-color="#ff7b93"/><stop offset="100%" stop-color="#bd75ff"/></linearGradient></defs><path d="M19 12H5" stroke="url(#appBackGradProfile)"/><path d="m12 19-7-7 7-7" stroke="url(#appBackGradProfile)"/></svg></button><h2>⚙️ Settings</h2></div>
 <div class="card">
 <div style="text-align:center">
 <img id="profilePhoto" src="https://via.placeholder.com/100" style="width:76px;height:76px;border-radius:50%;object-fit:cover" alt="">
