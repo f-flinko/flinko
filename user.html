@@ -584,7 +584,8 @@ filter:drop-shadow(0 0 8px rgba(255,140,165,0.55)) drop-shadow(0 0 10px rgba(189
 
 .page{display:none;animation:fade .2s ease}
 .page.active{display:block}
-.page#uploadPage.active{
+.page#uploadPage.active,
+.page#storyCreatePage.active{
 flex:1 1 auto;min-height:calc(100dvh - 38px);
 display:flex;flex-direction:column;
 overscroll-behavior-y:none;
@@ -717,50 +718,49 @@ overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 max-width:100%;
 }
 
-/* STORY MODAL & FULLSCREEN VIEWER */
-.story-modal-backdrop{
-position:fixed;inset:0;z-index:11600;
-display:none;align-items:center;justify-content:center;padding:16px;
-background:rgba(0,0,0,0.82);
-backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-overscroll-behavior:contain;
+/* DEDICATED STORY CREATE PAGE (TEXT & GALLERY OPTIONS) */
+.story-create-stage{
+flex:1 1 auto;width:100%;max-width:460px;margin:0 auto;
+display:flex;flex-direction:column;justify-content:center;gap:14px;
+padding:8px 0 16px;
 }
-.story-modal-backdrop.open{
-display:flex;animation:fade .16s ease;
+.story-type-cards{
+display:grid;grid-template-columns:1fr 1fr;gap:12px;
 }
-.story-modal-card{
-width:100%;max-width:420px;max-height:86vh;
-display:flex;flex-direction:column;overflow:hidden;
-border-radius:24px;
-border:1px solid rgba(195,95,115,0.42);
-background:linear-gradient(165deg,rgba(145,30,52,0.42) 0%,rgba(54,24,34,0.82) 45%,rgba(22,22,26,0.95) 100%);
-backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
-box-shadow:0 22px 55px rgba(0,0,0,0.9),inset 0 1px 0 rgba(255,255,255,0.14);
+.story-type-card{
+padding:18px 14px;border-radius:22px;
+display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+text-align:center;
+border:1px solid rgba(196,96,116,0.36);
+background:linear-gradient(165deg,rgba(154,32,56,0.30),rgba(34,34,38,0.72));
+backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+box-shadow:0 10px 24px rgba(0,0,0,0.68),inset 0 1px 0 rgba(255,255,255,0.12);
+color:#f5eaed;
+transition:transform .18s ease,border-color .18s ease,background .18s ease;
 }
-.story-modal-header{
-display:flex;align-items:center;justify-content:space-between;gap:10px;
-padding:14px 18px;
-border-bottom:1px solid rgba(195,95,115,0.26);
-flex-shrink:0;
+.story-type-card:active{transform:scale(.97)}
+.story-type-card.active{
+border-color:#ffd45a;
+background:linear-gradient(165deg,rgba(176,38,64,0.48),rgba(54,36,48,0.86));
+box-shadow:0 0 0 1px rgba(255,212,90,0.35),0 12px 26px rgba(0,0,0,0.75);
 }
-.story-modal-title{font-size:16px;font-weight:700;color:#ffd45a}
-.story-modal-body{
-padding:14px 18px 20px;overflow-y:auto;-webkit-overflow-scrolling:touch;
+.story-type-card strong{font-size:16px;font-weight:700;color:#fff}
+.story-type-card span{font-size:11.5px;color:#d6c2c8;line-height:1.25}
+.story-editor-card{
+border:1px solid rgba(195,95,115,0.34);border-radius:22px;padding:16px;
+background:linear-gradient(165deg,rgba(145,30,52,0.28),rgba(34,34,38,0.66));
+backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+box-shadow:0 11px 26px #000c,inset 0 1px 0 rgba(255,255,255,0.12);
 }
-.story-mode-tabs{
-display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;
-}
-.story-mode-tab{
-padding:9px 10px;border-radius:12px;font-size:12.5px;font-weight:700;
-border:1px solid rgba(195,95,115,0.32);
-background:rgba(255,255,255,0.06);color:#e8d6dc;
-}
-.story-mode-tab.active{
-background:linear-gradient(120deg,#ffe17a,#ffb82e);
-color:#241306;border-color:#fff0a6;
+.picker-modal-close{
+width:32px;height:32px;border-radius:50%;
+border:1px solid rgba(195,95,115,0.36);
+background:rgba(255,255,255,0.08);color:#f5eaed;
+display:flex;align-items:center;justify-content:center;
+font-size:15px;font-weight:700;flex-shrink:0;
 }
 .story-textarea{
-width:100%;min-height:84px;resize:vertical;
+width:100%;min-height:92px;resize:vertical;
 background:rgba(255,255,255,0.06);
 border:1px solid rgba(255,255,255,0.15);border-radius:14px;
 color:#fff;padding:12px;margin-top:8px;outline:none;font-size:14px;
@@ -770,12 +770,12 @@ color:#fff;padding:12px;margin-top:8px;outline:none;font-size:14px;
 margin-top:12px;border-radius:16px;overflow:hidden;
 border:1px solid rgba(195,95,115,0.34);
 background:rgba(14,12,20,0.88);
-min-height:130px;max-height:220px;
+min-height:140px;max-height:230px;
 display:flex;align-items:center;justify-content:center;position:relative;
 padding:12px;text-align:center;
 }
 .story-preview-box img,.story-preview-box video{
-max-width:100%;max-height:196px;border-radius:12px;object-fit:contain;
+max-width:100%;max-height:204px;border-radius:12px;object-fit:contain;
 }
 
 /* FULLSCREEN STORY VIEWER */
@@ -1127,38 +1127,6 @@ header .logo .flinko-wordmark{font-size:29px}
 </div>
 </div>
 
-<!-- STORY COMPOSER MODAL -->
-<div id="storyComposerModal" class="story-modal-backdrop" onclick="if(event.target===this)closeStoryComposer()">
-<div class="story-modal-card" role="dialog" aria-modal="true" aria-labelledby="storyComposerTitle">
-<div class="story-modal-header">
-<span id="storyComposerTitle" class="story-modal-title">Add Story</span>
-<button type="button" class="picker-modal-close" onclick="closeStoryComposer()" aria-label="Close">✕</button>
-</div>
-<div class="story-modal-body">
-<div class="story-mode-tabs">
-<button type="button" class="story-mode-tab active" id="storyTabText" onclick="setStoryMode('text')">Text Story</button>
-<button type="button" class="story-mode-tab" id="storyTabMedia" onclick="setStoryMode('media')">Photo / Video</button>
-</div>
-
-<div id="storyMediaControls" style="display:none">
-<label for="storyFileInput">Choose Photo / Video</label>
-<input class="field" id="storyFileInput" type="file" accept="image/*,video/*" onchange="handleStoryFileChange(event)">
-<label for="storyMediaUrlInput">Or Image / Video URL</label>
-<input class="field" id="storyMediaUrlInput" type="url" placeholder="https://..." oninput="updateStoryPreview()">
-</div>
-
-<label for="storyCaptionInput">Story Message / Caption</label>
-<textarea id="storyCaptionInput" class="story-textarea" maxlength="220" placeholder="Write what's on your mind..." oninput="updateStoryPreview()"></textarea>
-
-<div class="story-preview-box" id="storyPreviewBox">
-<span style="font-size:12.5px;color:#c5b4d9">Preview will appear here</span>
-</div>
-
-<button type="button" class="action" id="publishStoryBtn" onclick="publishUserStory()">Share Story</button>
-</div>
-</div>
-</div>
-
 <!-- FULLSCREEN STORY VIEWER -->
 <div id="storyViewerModal" class="story-viewer-backdrop" onclick="if(event.target===this)closeStoryViewer()">
 <div>
@@ -1172,7 +1140,7 @@ header .logo .flinko-wordmark{font-size:29px}
 </div>
 </div>
 <div style="display:flex;gap:8px;align-items:center">
-<button type="button" class="picker-modal-close" onclick="openStoryComposer()" aria-label="Add Story" title="Add Story">+</button>
+<button type="button" class="picker-modal-close" onclick="closeStoryViewer();openStoryCreatePage('text')" aria-label="Add Story" title="Add Story">+</button>
 <button type="button" class="picker-modal-close" onclick="closeStoryViewer()" aria-label="Close">✕</button>
 </div>
 </div>
@@ -1496,6 +1464,83 @@ header .logo .flinko-wordmark{font-size:29px}
 <div class="stories-row" id="storiesRow"></div>
 </div>
 </section>
+</main>
+
+<!-- DEDICATED ADD STORY PAGE (TEXT & GALLERY OPTIONS) -->
+<main id="storyCreatePage" class="page">
+<div class="topline upload-topline">
+<button type="button" class="back upload-back-circle" onclick="handleBackAction()" aria-label="Back">
+<svg viewBox="0 0 24 24" fill="none" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<defs>
+<linearGradient id="storyPageBackGrad" x1="4" y1="4" x2="20" y2="20" gradientUnits="userSpaceOnUse">
+<stop offset="0%" stop-color="#ffd45a"/>
+<stop offset="52%" stop-color="#ff7b93"/>
+<stop offset="100%" stop-color="#bd75ff"/>
+</linearGradient>
+</defs>
+<path d="M19 12H5" stroke="url(#storyPageBackGrad)"/>
+<path d="m12 19-7-7 7-7" stroke="url(#storyPageBackGrad)"/>
+</svg>
+</button>
+<div class="upload-brand-header"><span class="js-logo-slot"></span></div>
+</div>
+
+<div class="story-create-stage">
+<div>
+<h2 id="storyPageTitle">Add Story</h2>
+<p class="page-desc" id="storyPageDesc" style="margin:4px 0 0">Choose Text or Gallery to create your story.</p>
+</div>
+
+<div class="story-type-cards">
+<button type="button" class="story-type-card active" id="storyOptionTextBtn" onclick="selectStoryPageOption('text')">
+<svg viewBox="0 0 28 28" width="28" height="28" fill="none" aria-hidden="true">
+<defs>
+<linearGradient id="storyTextOptGrad" x1="4" y1="4" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+<stop offset="0%" stop-color="#ffd45a"/>
+<stop offset="52%" stop-color="#ff7b93"/>
+<stop offset="100%" stop-color="#bd75ff"/>
+</linearGradient>
+</defs>
+<path d="M6 7.5H22M14 7.5V21.5M10 21.5H18" stroke="url(#storyTextOptGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<strong id="storyOptionTextTitle">Text</strong>
+<span id="storyOptionTextSub">Write a text story</span>
+</button>
+
+<button type="button" class="story-type-card" id="storyOptionGalleryBtn" onclick="selectStoryPageOption('gallery')">
+<svg viewBox="0 0 28 28" width="28" height="28" fill="none" aria-hidden="true">
+<defs>
+<linearGradient id="storyGalleryOptGrad" x1="4" y1="4" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+<stop offset="0%" stop-color="#ffd45a"/>
+<stop offset="52%" stop-color="#ff7b93"/>
+<stop offset="100%" stop-color="#bd75ff"/>
+</linearGradient>
+</defs>
+<rect x="4.5" y="6" width="19" height="16" rx="3.5" stroke="url(#storyGalleryOptGrad)" stroke-width="2.1"/>
+<circle cx="10.2" cy="11.5" r="1.7" fill="url(#storyGalleryOptGrad)"/>
+<path d="M6.5 19.5L12.5 14L16.5 17.6L19.5 15L21.8 17.5" stroke="url(#storyGalleryOptGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<strong id="storyOptionGalleryTitle">Gallery</strong>
+<span id="storyOptionGallerySub">Pick photo or video</span>
+</button>
+</div>
+
+<div class="story-editor-card">
+<div id="storyGalleryPickerSection" style="display:none">
+<label for="storyFileInput" style="margin-top:0" id="storyGalleryLabel">Select from Gallery</label>
+<input class="field" id="storyFileInput" type="file" accept="image/*,video/*" onchange="handleStoryFileChange(event)">
+</div>
+
+<label for="storyCaptionInput" id="storyCaptionLabel">Story Text / Caption</label>
+<textarea id="storyCaptionInput" class="story-textarea" maxlength="220" placeholder="Write what's on your mind..." oninput="updateStoryPreview()"></textarea>
+
+<div class="story-preview-box" id="storyPreviewBox">
+<span id="storyPreviewPlaceholder" style="font-size:12.5px;color:#c5b4d9">Preview will appear here</span>
+</div>
+
+<button type="button" class="action" id="publishStoryBtn" onclick="publishUserStory()">Share Story</button>
+</div>
+</div>
 </main>
 
 <!-- SEARCH -->
@@ -2429,8 +2474,13 @@ const translations={
 'রিফ্রেশ সম্পন্ন হয়েছে':'Refreshed',
 'Create story':'Create story',
 'Your Story':'Your Story',
-'Text Story':'Text Story',
-'Photo / Video':'Photo / Video',
+'Text':'Text',
+'Gallery':'Gallery',
+'Write a text story':'Write a text story',
+'Pick photo or video':'Pick photo or video',
+'Choose Text or Gallery to create your story.':'Choose Text or Gallery to create your story.',
+'Select from Gallery':'Select from Gallery',
+'Story Text / Caption':'Story Text / Caption',
 'Share Story':'Share Story',
 'Story added!':'Story added!',
 'Write a story or choose media first.':'Write a story or choose media first.',
@@ -2555,7 +2605,7 @@ let currentAppPage='homePage';
 let userData={};
 let hasHandledInitialAuthState=false;
 
-/* STORIES STATE, FIRESTORE SYNC, COMPOSER & VIEWER */
+/* STORIES STATE, FIRESTORE SYNC, DEDICATED STORY PAGE & VIEWER */
 const STORY_TTL_MS=24*60*60*1000;
 let userStoriesList=[];
 let seenStoryIds=new Set();
@@ -2722,7 +2772,7 @@ createCard.onclick=()=>{
 if(userStoriesList.length>0){
 openStoryViewer(userStoriesList,0);
 }else{
-openStoryComposer('text');
+openStoryCreatePage('text');
 }
 };
 
@@ -2759,7 +2809,7 @@ plusBtn.title=createLabel;
 plusBtn.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>`;
 plusBtn.onclick=(ev)=>{
 ev.stopPropagation();
-openStoryComposer('text');
+openStoryCreatePage('text');
 };
 createCard.appendChild(plusBtn);
 
@@ -2822,12 +2872,15 @@ row.appendChild(tile);
 });
 }
 
-function setStoryMode(mode){
-storyMode=mode==='media'?'media':'text';
-document.getElementById('storyTabText')?.classList.toggle('active',storyMode==='text');
-document.getElementById('storyTabMedia')?.classList.toggle('active',storyMode==='media');
-const mediaCtrl=document.getElementById('storyMediaControls');
-if(mediaCtrl)mediaCtrl.style.display=storyMode==='media'?'block':'none';
+function selectStoryPageOption(mode){
+storyMode=mode==='gallery'?'gallery':'text';
+document.getElementById('storyOptionTextBtn')?.classList.toggle('active',storyMode==='text');
+document.getElementById('storyOptionGalleryBtn')?.classList.toggle('active',storyMode==='gallery');
+const gallerySec=document.getElementById('storyGalleryPickerSection');
+if(gallerySec)gallerySec.style.display=storyMode==='gallery'?'block':'none';
+if(storyMode==='gallery'){
+document.getElementById('storyFileInput')?.click();
+}
 updateStoryPreview();
 }
 
@@ -2839,7 +2892,7 @@ updateStoryPreview();
 return;
 }
 if(file.size>1.8*1024*1024){
-toast(currentLanguage==='en'?'Please choose a file under 1.8 MB or paste a URL.':'১.৮ MB-এর কম ফাইল দিন অথবা URL ব্যবহার করুন।','warning');
+toast(currentLanguage==='en'?'Please choose a file under 1.8 MB.':'১.৮ MB-এর কম ফাইল নির্বাচন করুন।','warning');
 }
 const reader=new FileReader();
 reader.onload=()=>{
@@ -2849,20 +2902,11 @@ updateStoryPreview();
 reader.readAsDataURL(file);
 }
 
-function getActiveStoryMediaSource(){
-const fileInput=document.getElementById('storyFileInput');
-const urlInput=document.getElementById('storyMediaUrlInput');
-const typedUrl=(urlInput?.value||'').trim();
-if(storyUploadedDataUrl)return storyUploadedDataUrl;
-if(typedUrl)return typedUrl;
-return '';
-}
-
 function updateStoryPreview(){
 const box=document.getElementById('storyPreviewBox');
 if(!box)return;
 const caption=(document.getElementById('storyCaptionInput')?.value||'').trim();
-const mediaSrc=storyMode==='media'?getActiveStoryMediaSource():'';
+const mediaSrc=storyMode==='gallery'?storyUploadedDataUrl:'';
 
 box.innerHTML='';
 if(mediaSrc){
@@ -2902,25 +2946,27 @@ hint.textContent=currentLanguage==='en'?'Preview will appear here':'প্রি
 box.appendChild(hint);
 }
 
-function openStoryComposer(defaultMode='text'){
+function openStoryCreatePage(defaultMode='text'){
 storyUploadedDataUrl='';
 const fileInput=document.getElementById('storyFileInput');
-const urlInput=document.getElementById('storyMediaUrlInput');
 const capInput=document.getElementById('storyCaptionInput');
 if(fileInput)fileInput.value='';
-if(urlInput)urlInput.value='';
 if(capInput)capInput.value='';
-setStoryMode(defaultMode);
-document.getElementById('storyComposerModal')?.classList.add('open');
+storyMode=defaultMode==='gallery'?'gallery':'text';
+document.getElementById('storyOptionTextBtn')?.classList.toggle('active',storyMode==='text');
+document.getElementById('storyOptionGalleryBtn')?.classList.toggle('active',storyMode==='gallery');
+const gallerySec=document.getElementById('storyGalleryPickerSection');
+if(gallerySec)gallerySec.style.display=storyMode==='gallery'?'block':'none';
+updateStoryPreview();
+openPage('storyCreatePage');
+if(storyMode==='gallery'){
+requestAnimationFrame(()=>document.getElementById('storyFileInput')?.click());
 }
-
-function closeStoryComposer(){
-document.getElementById('storyComposerModal')?.classList.remove('open');
 }
 
 async function publishUserStory(){
 const caption=(document.getElementById('storyCaptionInput')?.value||'').trim();
-const mediaUrl=storyMode==='media'?getActiveStoryMediaSource():'';
+const mediaUrl=storyMode==='gallery'?storyUploadedDataUrl:'';
 
 if(!caption && !mediaUrl){
 toast('Write a story or choose media first.','error');
@@ -2962,7 +3008,7 @@ const merged=mergeAndSortStories([newStory],existing);
 writeLocalStories(merged);
 userStoriesList=merged;
 renderStoriesRow();
-closeStoryComposer();
+openPage('homePage');
 toast('Story added!','success');
 if(btn)btn.disabled=false;
 }
@@ -3051,7 +3097,8 @@ closeStoryViewer();
 }
 
 /* APP PAGE STACK & BACK NAVIGATION */
-const ALLOWED_APP_PAGES=['homePage','searchPage','notificationPage','inboxPage','shortPage','uploadPage','friendPage','profilePage'];
+const ALLOWED_APP_PAGES=['homePage','storyCreatePage','searchPage','notificationPage','inboxPage','shortPage','uploadPage','friendPage','profilePage'];
+const FULLSCREEN_APP_PAGES=['uploadPage','storyCreatePage'];
 let appPageStack=['homePage'];
 let uploadOriginPage='homePage';
 let ignoringAppPopstate=false;
@@ -3089,7 +3136,7 @@ appPageStack=cleanStack;
 fallbackPage=cleanStack[cleanStack.length-1];
 }
 }
-if(parsed.uploadOrigin&&ALLOWED_APP_PAGES.includes(parsed.uploadOrigin)&&parsed.uploadOrigin!=='uploadPage'){
+if(parsed.uploadOrigin&&ALLOWED_APP_PAGES.includes(parsed.uploadOrigin)&&!FULLSCREEN_APP_PAGES.includes(parsed.uploadOrigin)){
 uploadOriginPage=parsed.uploadOrigin;
 }
 }else{
@@ -3113,10 +3160,10 @@ history.pushState({flinkoAppNav:true,page:currentAppPage,uid:currentUser?.uid||'
 }catch(e){}
 }
 
-function syncUploadScrollLock(isUpload){
-document.documentElement.classList.toggle('upload-ptr-locked',Boolean(isUpload));
-document.body.classList.toggle('upload-ptr-locked',Boolean(isUpload));
-if(isUpload){
+function syncUploadScrollLock(isFullscreen){
+document.documentElement.classList.toggle('upload-ptr-locked',Boolean(isFullscreen));
+document.body.classList.toggle('upload-ptr-locked',Boolean(isFullscreen));
+if(isFullscreen){
 const ptr=document.getElementById('ptrIndicator');
 const appContent=document.getElementById('appContent')||document.getElementById('appScreen');
 if(ptr){ptr.style.opacity='0';ptr.style.top='-65px';}
@@ -3188,7 +3235,7 @@ window.toastTimer=setTimeout(()=>t.style.display='none',3000);
 
 function openUploadAction(label){
 if(label==='Add Story'){
-openStoryComposer('text');
+openStoryCreatePage('text');
 return;
 }
 toast(label,'info');
@@ -3523,10 +3570,6 @@ if(document.getElementById('storyViewerModal')?.classList.contains('open')){
 closeStoryViewer();
 return;
 }
-if(document.getElementById('storyComposerModal')?.classList.contains('open')){
-closeStoryComposer();
-return;
-}
 
 if(closingPickerFromHistory){
 closingPickerFromHistory=false;
@@ -3747,7 +3790,7 @@ authStatus(msg,'error');
 }finally{btn.disabled=false}
 }
 
-/* NAVIGATION + ONE-PAGE STEP BACK + UPLOAD ORIGIN MEMORY */
+/* NAVIGATION + ONE-PAGE STEP BACK + FULLSCREEN ORIGIN MEMORY */
 function renderAppPageVisual(id){
 const page=document.getElementById(id);
 if(!page)return;
@@ -3758,15 +3801,15 @@ page.classList.add('active');
 document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
 document.querySelectorAll('.header-icon-btn').forEach(b=>b.classList.remove('active'));
 
-const isUploadPage=(id==='uploadPage');
+const isFullscreenPage=FULLSCREEN_APP_PAGES.includes(id);
 const appShell=document.getElementById('appScreen');
 const bottomNav=document.getElementById('bottomNav');
-syncUploadScrollLock(isUploadPage);
+syncUploadScrollLock(isFullscreenPage);
 if(appShell){
-appShell.classList.toggle('upload-fullscreen-mode',isUploadPage);
+appShell.classList.toggle('upload-fullscreen-mode',isFullscreenPage);
 }
 if(bottomNav && currentUser){
-bottomNav.style.display=isUploadPage?'none':'grid';
+bottomNav.style.display=isFullscreenPage?'none':'grid';
 }
 
 let navName='home';
@@ -3795,18 +3838,18 @@ if(!ALLOWED_APP_PAGES.includes(id))return;
 const prevPage=currentAppPage;
 
 if(!fromHistory){
-if(id==='uploadPage'){
-if(prevPage && prevPage!=='uploadPage'){
+if(FULLSCREEN_APP_PAGES.includes(id)){
+if(prevPage && !FULLSCREEN_APP_PAGES.includes(prevPage)){
 uploadOriginPage=prevPage;
 }else if(appPageStack.length>1){
-const prior=appPageStack[appPageStack.length-2];
-uploadOriginPage=(prior && prior!=='uploadPage')?prior:'homePage';
+const prior=[...appPageStack].reverse().find(p=>!FULLSCREEN_APP_PAGES.includes(p));
+uploadOriginPage=prior||'homePage';
 }else{
 uploadOriginPage='homePage';
 }
 
-if(appPageStack[appPageStack.length-1]!=='uploadPage'){
-appPageStack.push('uploadPage');
+if(appPageStack[appPageStack.length-1]!==id){
+appPageStack.push(id);
 }
 }else if(id==='homePage'){
 appPageStack=['homePage'];
@@ -3827,12 +3870,12 @@ renderAppPageVisual(id);
 function stepBackInApp(fromPopstate=false){
 if(!currentUser)return;
 
-if(currentAppPage==='uploadPage'){
-const target=(uploadOriginPage && uploadOriginPage!=='uploadPage' && ALLOWED_APP_PAGES.includes(uploadOriginPage))
+if(FULLSCREEN_APP_PAGES.includes(currentAppPage)){
+const target=(uploadOriginPage && !FULLSCREEN_APP_PAGES.includes(uploadOriginPage) && ALLOWED_APP_PAGES.includes(uploadOriginPage))
 ?uploadOriginPage
 :'homePage';
 
-if(appPageStack.length>1 && appPageStack[appPageStack.length-1]==='uploadPage'){
+if(appPageStack.length>1 && FULLSCREEN_APP_PAGES.includes(appPageStack[appPageStack.length-1])){
 appPageStack.pop();
 if(appPageStack[appPageStack.length-1]!==target){
 appPageStack.push(target);
@@ -3974,7 +4017,7 @@ const restorePage=restoreAppPageStack(user.uid);
 
 document.body.classList.add('in-dashboard');
 if(app)app.style.display='block';
-if(nav)nav.style.display=(restorePage==='uploadPage')?'none':'grid';
+if(nav)nav.style.display=FULLSCREEN_APP_PAGES.includes(restorePage)?'none':'grid';
 applyLanguage();
 renderAppPageVisual(restorePage);
 pushAppHistorySentinel();
@@ -4022,7 +4065,7 @@ displayAuthForm('login',true);
 
 /* REFRESH CURRENT APP DATA */
 async function refreshCurrentPageData(){
-if(!currentUser||!db||currentAppPage==='uploadPage')return;
+if(!currentUser||!db||FULLSCREEN_APP_PAGES.includes(currentAppPage))return;
 try{
 const fresh=await withTimeout(db.collection('users').doc(currentUser.uid).get(),4500);
 if(fresh.exists){
@@ -4039,7 +4082,7 @@ toast('ডেটাবেস সংযোগে সমস্যা হয়েছ�
 }
 }
 
-/* PULL TO REFRESH & AUTH REFRESH GUARD (DISABLED ON UPLOAD PAGE) */
+/* PULL TO REFRESH & AUTH REFRESH GUARD (DISABLED ON FULLSCREEN PAGES) */
 (function initTouchHandlers(){
 const ptr=document.getElementById('ptrIndicator');
 const circle=document.getElementById('ptrCircle');
@@ -4054,26 +4097,25 @@ let pulling=false;
 let refreshing=false;
 let pullDistance=0;
 
-function isUploadPageActive(){
-return currentAppPage==='uploadPage'||Boolean(appShell&&appShell.classList.contains('upload-fullscreen-mode'));
+function isFullscreenPageActive(){
+return FULLSCREEN_APP_PAGES.includes(currentAppPage)||Boolean(appShell&&appShell.classList.contains('upload-fullscreen-mode'));
 }
 
 function canPull(){
 if(refreshing||!ptr||!circle||!appShell||!appContent)return false;
 if(!currentUser)return false;
-if(isUploadPageActive())return false;
+if(isFullscreenPageActive())return false;
 if(document.body.classList.contains('auth-refresh-locked'))return false;
 if(appShell.style.display==='none')return false;
 if(document.getElementById('languageConfirm')?.style.display==='flex')return false;
 if(document.getElementById('customPickerModal')?.classList.contains('open'))return false;
-if(document.getElementById('storyComposerModal')?.classList.contains('open'))return false;
 if(document.getElementById('storyViewerModal')?.classList.contains('open'))return false;
 return window.scrollY<=0;
 }
 
 document.addEventListener('touchstart',e=>{
 if(e.touches.length!==1)return;
-if(e.target&&e.target.closest('#customPickerModal,#storyComposerModal,#storyViewerModal'))return;
+if(e.target&&e.target.closest('#customPickerModal,#storyViewerModal'))return;
 startY=e.touches[0].clientY;
 startX=e.touches[0].clientX;
 if(!canPull())return;
@@ -4085,13 +4127,13 @@ ptr.style.transition='opacity .1s ease';
 
 document.addEventListener('touchmove',e=>{
 if(e.touches.length!==1)return;
-if(e.target&&e.target.closest('#customPickerModal,#storyComposerModal,#storyViewerModal'))return;
+if(e.target&&e.target.closest('#customPickerModal,#storyViewerModal'))return;
 const currentY=e.touches[0].clientY;
 const currentX=e.touches[0].clientX;
 const moveY=currentY-startY;
 const moveX=currentX-startX;
 
-if(isUploadPageActive()||document.body.classList.contains('auth-refresh-locked')){
+if(isFullscreenPageActive()||document.body.classList.contains('auth-refresh-locked')){
 if(window.scrollY<=0&&moveY>4&&Math.abs(moveY)>Math.abs(moveX)&&e.cancelable){
 e.preventDefault();
 }
