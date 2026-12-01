@@ -746,36 +746,12 @@ box-shadow:0 0 0 1px rgba(255,212,90,0.35),0 12px 26px rgba(0,0,0,0.75);
 }
 .story-type-card strong{font-size:16px;font-weight:700;color:#fff}
 .story-type-card span{font-size:11.5px;color:#d6c2c8;line-height:1.25}
-.story-editor-card{
-border:1px solid rgba(195,95,115,0.34);border-radius:22px;padding:16px;
-background:linear-gradient(165deg,rgba(145,30,52,0.28),rgba(34,34,38,0.66));
-backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-box-shadow:0 11px 26px #000c,inset 0 1px 0 rgba(255,255,255,0.12);
-}
 .picker-modal-close{
 width:32px;height:32px;border-radius:50%;
 border:1px solid rgba(195,95,115,0.36);
 background:rgba(255,255,255,0.08);color:#f5eaed;
 display:flex;align-items:center;justify-content:center;
 font-size:15px;font-weight:700;flex-shrink:0;
-}
-.story-textarea{
-width:100%;min-height:92px;resize:vertical;
-background:rgba(255,255,255,0.06);
-border:1px solid rgba(255,255,255,0.15);border-radius:14px;
-color:#fff;padding:12px;margin-top:8px;outline:none;font-size:14px;
-}
-.story-textarea:focus{border-color:#ffd56c;box-shadow:0 0 0 3px #ffce5a20}
-.story-preview-box{
-margin-top:12px;border-radius:16px;overflow:hidden;
-border:1px solid rgba(195,95,115,0.34);
-background:rgba(14,12,20,0.88);
-min-height:140px;max-height:230px;
-display:flex;align-items:center;justify-content:center;position:relative;
-padding:12px;text-align:center;
-}
-.story-preview-box img,.story-preview-box video{
-max-width:100%;max-height:204px;border-radius:12px;object-fit:contain;
 }
 
 /* FULLSCREEN STORY VIEWER */
@@ -1525,20 +1501,8 @@ header .logo .flinko-wordmark{font-size:29px}
 </button>
 </div>
 
-<div class="story-editor-card">
 <div id="storyGalleryPickerSection" style="display:none">
-<label for="storyFileInput" style="margin-top:0" id="storyGalleryLabel">Select from Gallery</label>
 <input class="field" id="storyFileInput" type="file" accept="image/*,video/*" onchange="handleStoryFileChange(event)">
-</div>
-
-<label for="storyCaptionInput" id="storyCaptionLabel">Story Text / Caption</label>
-<textarea id="storyCaptionInput" class="story-textarea" maxlength="220" placeholder="Write what's on your mind..." oninput="updateStoryPreview()"></textarea>
-
-<div class="story-preview-box" id="storyPreviewBox">
-<span id="storyPreviewPlaceholder" style="font-size:12.5px;color:#c5b4d9">Preview will appear here</span>
-</div>
-
-<button type="button" class="action" id="publishStoryBtn" onclick="publishUserStory()">Share Story</button>
 </div>
 </div>
 </main>
@@ -2479,11 +2443,7 @@ const translations={
 'Write a text story':'Write a text story',
 'Pick photo or video':'Pick photo or video',
 'Choose Text or Gallery to create your story.':'Choose Text or Gallery to create your story.',
-'Select from Gallery':'Select from Gallery',
-'Story Text / Caption':'Story Text / Caption',
-'Share Story':'Share Story',
 'Story added!':'Story added!',
-'Write a story or choose media first.':'Write a story or choose media first.',
 'Just now':'Just now',
 'Previous':'Previous',
 'Next':'Next'
@@ -2881,14 +2841,12 @@ if(gallerySec)gallerySec.style.display=storyMode==='gallery'?'block':'none';
 if(storyMode==='gallery'){
 document.getElementById('storyFileInput')?.click();
 }
-updateStoryPreview();
 }
 
 function handleStoryFileChange(event){
 const file=event?.target?.files?.[0];
 if(!file){
 storyUploadedDataUrl='';
-updateStoryPreview();
 return;
 }
 if(file.size>1.8*1024*1024){
@@ -2897,120 +2855,23 @@ toast(currentLanguage==='en'?'Please choose a file under 1.8 MB.':'১.৮ MB-�
 const reader=new FileReader();
 reader.onload=()=>{
 storyUploadedDataUrl=String(reader.result||'');
-updateStoryPreview();
 };
 reader.readAsDataURL(file);
-}
-
-function updateStoryPreview(){
-const box=document.getElementById('storyPreviewBox');
-if(!box)return;
-const caption=(document.getElementById('storyCaptionInput')?.value||'').trim();
-const mediaSrc=storyMode==='gallery'?storyUploadedDataUrl:'';
-
-box.innerHTML='';
-if(mediaSrc){
-const isVideo=mediaSrc.startsWith('data:video/')||/\.(mp4|webm|ogg)(\?|$)/i.test(mediaSrc);
-if(isVideo){
-const vid=document.createElement('video');
-vid.src=mediaSrc;
-vid.controls=true;
-vid.muted=true;
-box.appendChild(vid);
-}else{
-const img=document.createElement('img');
-img.src=mediaSrc;
-img.alt='';
-box.appendChild(img);
-}
-if(caption){
-const cap=document.createElement('div');
-cap.style.cssText='position:absolute;bottom:8px;left:8px;right:8px;background:rgba(0,0,0,0.72);padding:5px 8px;border-radius:10px;font-size:12px;color:#fff6dc';
-cap.textContent=caption;
-box.appendChild(cap);
-}
-return;
-}
-
-if(caption){
-const txt=document.createElement('div');
-txt.style.cssText='font-size:15px;font-weight:700;color:#fff6dc;line-height:1.4;word-break:break-word';
-txt.textContent=caption;
-box.appendChild(txt);
-return;
-}
-
-const hint=document.createElement('span');
-hint.style.cssText='font-size:12.5px;color:#c5b4d9';
-hint.textContent=currentLanguage==='en'?'Preview will appear here':'প্রিভিউ এখানে দেখা যাবে';
-box.appendChild(hint);
 }
 
 function openStoryCreatePage(defaultMode='text'){
 storyUploadedDataUrl='';
 const fileInput=document.getElementById('storyFileInput');
-const capInput=document.getElementById('storyCaptionInput');
 if(fileInput)fileInput.value='';
-if(capInput)capInput.value='';
 storyMode=defaultMode==='gallery'?'gallery':'text';
 document.getElementById('storyOptionTextBtn')?.classList.toggle('active',storyMode==='text');
 document.getElementById('storyOptionGalleryBtn')?.classList.toggle('active',storyMode==='gallery');
 const gallerySec=document.getElementById('storyGalleryPickerSection');
 if(gallerySec)gallerySec.style.display=storyMode==='gallery'?'block':'none';
-updateStoryPreview();
 openPage('storyCreatePage');
 if(storyMode==='gallery'){
 requestAnimationFrame(()=>document.getElementById('storyFileInput')?.click());
 }
-}
-
-async function publishUserStory(){
-const caption=(document.getElementById('storyCaptionInput')?.value||'').trim();
-const mediaUrl=storyMode==='gallery'?storyUploadedDataUrl:'';
-
-if(!caption && !mediaUrl){
-toast('Write a story or choose media first.','error');
-return;
-}
-
-const btn=document.getElementById('publishStoryBtn');
-if(btn)btn.disabled=true;
-
-const nowMs=Date.now();
-const storyId='story_'+nowMs+'_'+Math.random().toString(36).slice(2,7);
-const isVideo=Boolean(mediaUrl&&(mediaUrl.startsWith('data:video/')||/\.(mp4|webm|ogg)(\?|$)/i.test(mediaUrl)));
-
-const newStory={
-id:storyId,
-uid:currentUser?.uid||'local',
-authorName:getCurrentUserDisplayName(),
-authorPhoto:getCurrentUserAvatar(),
-type:mediaUrl?'media':'text',
-mediaUrl:mediaUrl,
-mediaKind:isVideo?'video':'image',
-caption:caption,
-createdAtMs:nowMs
-};
-
-try{
-if(currentUser && db && mediaUrl.length<750000){
-await withTimeout(db.collection('stories').doc(storyId).set({
-...newStory,
-createdAt:firebase.firestore.FieldValue.serverTimestamp()
-}),4000);
-}
-}catch(e){
-console.warn('Firestore story save fallback to local:',e);
-}
-
-const existing=readLocalStories();
-const merged=mergeAndSortStories([newStory],existing);
-writeLocalStories(merged);
-userStoriesList=merged;
-renderStoriesRow();
-openPage('homePage');
-toast('Story added!','success');
-if(btn)btn.disabled=false;
 }
 
 function openStoryViewer(list,startIndex=0){
