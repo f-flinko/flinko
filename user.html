@@ -625,24 +625,8 @@ transition:border-color .16s ease,transform .15s ease;
 transform:scale(.99);
 border-color:#ffd45a;
 }
-.quick-composer-media-btn{
-width:40px;height:40px;border-radius:13px;flex-shrink:0;
-border:1px solid rgba(196,96,116,0.38);
-background:linear-gradient(165deg,rgba(154,32,56,0.34),rgba(34,34,38,0.76));
-box-shadow:inset 0 1px 0 rgba(255,255,255,0.12),0 4px 12px rgba(0,0,0,0.45);
-display:inline-flex;align-items:center;justify-content:center;
-transition:transform .15s ease,border-color .15s ease;
-}
-.quick-composer-media-btn:active{
-transform:scale(.93);
-border-color:#ffd45a;
-}
-.quick-composer-media-btn svg{
-width:22px;height:22px;
-filter:drop-shadow(0 0 7px rgba(255,140,165,0.42)) drop-shadow(0 0 9px rgba(189,117,255,0.28));
-}
 
-/* HOME STORIES STRIP & APP-MATCHED STORY CARDS (UNCHANGED) */
+/* HOME STORIES STRIP & APP-MATCHED STORY CARDS */
 .stories-section{
 margin-bottom:14px;
 }
@@ -1485,30 +1469,12 @@ header .logo .flinko-wordmark{font-size:29px}
 <div id="appContent" class="app-content">
 <!-- HOME DASHBOARD -->
 <main id="homePage" class="page active">
-<div class="quick-composer-bar" role="group" aria-label="Quick post or story">
+<div class="quick-composer-bar" role="group" aria-label="Quick post">
 <button type="button" class="quick-composer-avatar" id="quickComposerAvatarBtn" onclick="openPage('profilePage')" aria-label="Me">
 <img id="quickComposerAvatarImg" src="https://via.placeholder.com/100" alt="">
 </button>
 <button type="button" class="quick-composer-pill" id="quickComposerPillBtn" onclick="openUploadAction('Create Post')">
 What's on your mind?
-</button>
-<button type="button" class="quick-composer-media-btn" id="quickComposerMediaBtn" onclick="openStoryCreatePage('gallery')" aria-label="Gallery" title="Gallery">
-<svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
-<defs>
-<linearGradient id="quickMediaGrad" x1="4" y1="5" x2="24" y2="23" gradientUnits="userSpaceOnUse">
-<stop offset="0%" stop-color="#ffd45a"/>
-<stop offset="52%" stop-color="#ff7b93"/>
-<stop offset="100%" stop-color="#bd75ff"/>
-</linearGradient>
-<linearGradient id="quickMediaSunGrad" x1="8" y1="9" x2="12" y2="13" gradientUnits="userSpaceOnUse">
-<stop offset="0%" stop-color="#ffffff"/>
-<stop offset="100%" stop-color="#ffd45a"/>
-</linearGradient>
-</defs>
-<rect x="4.5" y="6" width="19" height="16" rx="3.5" stroke="url(#quickMediaGrad)" stroke-width="2.1"/>
-<circle cx="10.2" cy="11.5" r="1.7" fill="url(#quickMediaSunGrad)"/>
-<path d="M6.5 19.5L12.5 14L16.5 17.6L19.5 15L21.8 17.5" stroke="url(#quickMediaGrad)" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
 </button>
 </div>
 
