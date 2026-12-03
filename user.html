@@ -968,11 +968,6 @@ display:inline-flex;align-items:center;justify-content:center;
 .post-option-icon svg{
 width:24px;height:24px;
 }
-.post-new-badge{
-padding:3px 10px;border-radius:999px;
-background:#2663eb;color:#ffffff;
-font-size:12px;font-weight:700;line-height:1.1;flex-shrink:0;
-}
 
 .post-bottom-cta-wrap{
 padding:12px 16px 16px;
@@ -1900,7 +1895,7 @@ What's on your mind?
 <button type="button" class="post-bg-toggle-btn" onclick="triggerPostMention()" title="Mention" aria-label="Mention">@</button>
 </div>
 
-<input type="file" id="postMediaInput" accept="image/*,video/*" style="display:none" onchange="handlePostMediaFile(event)">
+<input type="file" id="postMediaInput" accept="image/*" style="display:none" onchange="handlePostMediaFile(event)">
 
 <div class="post-option-list">
 <button type="button" class="post-option-row" onclick="triggerPostMediaPicker()">
@@ -1912,7 +1907,7 @@ What's on your mind?
 <path d="M5 17l4.5-4.5 3.2 3 2.8-2.5L19 17H5z" fill="#4ade80"/>
 </svg>
 </span>
-<span id="postOptMedia">Photos/videos</span>
+<span id="postOptMedia">Photos</span>
 </span>
 </button>
 
@@ -1927,7 +1922,6 @@ What's on your mind?
 </span>
 <span id="postOptMusic">Music</span>
 </span>
-<span class="post-new-badge">New</span>
 </button>
 
 <button type="button" class="post-option-row" onclick="selectPostOption('Tag people')">
@@ -1966,30 +1960,6 @@ What's on your mind?
 </svg>
 </span>
 <span id="postOptFeeling">Feeling/activity</span>
-</span>
-</button>
-
-<button type="button" class="post-option-row" onclick="selectPostOption('Create event')">
-<span class="post-option-left">
-<span class="post-option-icon" aria-hidden="true">
-<svg viewBox="0 0 24 24" fill="none">
-<rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="#f43f5e" fill-opacity="0.22" stroke="#fb7185" stroke-width="1.8"/>
-<path d="M3.5 10h17M8 3.5v3M16 3.5v3" stroke="#fb7185" stroke-width="1.8" stroke-linecap="round"/>
-</svg>
-</span>
-<span id="postOptEvent">Create event</span>
-</span>
-</button>
-
-<button type="button" class="post-option-row" onclick="selectPostOption('Go live')">
-<span class="post-option-left">
-<span class="post-option-icon" aria-hidden="true">
-<svg viewBox="0 0 24 24" fill="none">
-<rect x="2.5" y="6.5" width="13.5" height="11" rx="2.6" fill="#ef4444"/>
-<path d="M16 10.2l5.5-3v9.6l-5.5-3v-3.6Z" fill="#f87171"/>
-</svg>
-</span>
-<span id="postOptLive">Go live</span>
 </span>
 </button>
 </div>
@@ -3086,14 +3056,11 @@ const translations={
 'Friends':'Friends',
 'Public':'Public',
 'Only me':'Only me',
-'Photos/videos':'Photos/videos',
+'Photos':'Photos',
 'Music':'Music',
-'New':'New',
 'Tag people':'Tag people',
 'Add location':'Add location',
 'Feeling/activity':'Feeling/activity',
-'Create event':'Create event',
-'Go live':'Go live',
 'Post':'Post',
 'Post published!':'Post published!',
 'Account Info':'Account Info',
@@ -3474,10 +3441,14 @@ document.getElementById('postMediaInput')?.click();
 function handlePostMediaFile(event){
 const file=event?.target?.files?.[0];
 if(!file)return;
+if(!file.type.startsWith('image/')){
+toast(currentLanguage==='en'?'Please select an image file.':'একটি ছবি নির্বাচন করুন।','warning');
+return;
+}
 if(file.size>2.5*1024*1024){
 toast(currentLanguage==='en'?'Please select a file under 2.5 MB.':'২.৫ MB-এর কম ফাইল নির্বাচন করুন।','warning');
 }
-const kind=file.type.startsWith('video/')?'video':'image';
+const kind='image';
 const reader=new FileReader();
 reader.onload=()=>{
 postMediaDataUrl=String(reader.result||'');
@@ -3498,11 +3469,7 @@ wrap.innerHTML='';
 return;
 }
 wrap.style.display='block';
-if(postMediaKind==='video'){
-wrap.innerHTML=`<video src="${postMediaDataUrl}" controls playsinline></video><button type="button" class="post-media-remove" onclick="clearPostMedia()" aria-label="Remove">✕</button>`;
-}else{
 wrap.innerHTML=`<img src="${postMediaDataUrl}" alt=""><button type="button" class="post-media-remove" onclick="clearPostMedia()" aria-label="Remove">✕</button>`;
-}
 }
 
 function clearPostMedia(){
@@ -3537,9 +3504,7 @@ const labelMap={
 'Music':currentLanguage==='en'?'🎵 Music':'🎵 মিউজিক',
 'Tag people':currentLanguage==='en'?'👤 Tag people':'👤 ট্যাগ',
 'Add location':currentLanguage==='en'?'📍 Location':'📍 লোকেশন',
-'Feeling/activity':currentLanguage==='en'?'😊 Feeling':'😊 অনুভূতি',
-'Create event':currentLanguage==='en'?'📅 Event':'📅 ইভেন্ট',
-'Go live':currentLanguage==='en'?'🔴 Live':'🔴 লাইভ'
+'Feeling/activity':currentLanguage==='en'?'😊 Feeling':'😊 অনুভূতি'
 };
 const chipText=labelMap[optName]||optName;
 if(!postExtraTags.includes(chipText)){
@@ -4756,12 +4721,6 @@ syncAuthLoadingVisibility();
 document.getElementById('appScreen').style.display='none';
 document.getElementById('bottomNav').style.display='none';
 document.getElementById('loginScreen').style.display='flex';
-let savedPage='login';
-try{
-const sp=sessionStorage.getItem(AUTH_PAGE_KEY);
-if(sp==='login'||sp==='register'||sp==='forgot')savedPage=sp;
-}catch(e){}
-displayAuthForm(savedPage,true);
 hasHandledInitialAuthState=true;
 return;
 }
@@ -4771,209 +4730,201 @@ document.body.classList.add('in-dashboard');
 setAuthRefreshProtection(false);
 clearAllAuthInputs();
 clearAuthDrafts();
+authStatus('');
+document.getElementById('authLoading').style.display='none';
+syncAuthLoadingVisibility();
 document.getElementById('loginScreen').style.display='none';
 document.getElementById('appScreen').style.display='block';
 document.getElementById('bottomNav').style.display='grid';
-await loadUserProfile();
-subscribeUserStories();
+await loadUserProfile(user);
 const targetPage=restoreAppPageStack(user.uid);
-openPage(targetPage,{fromRestore:!hasHandledInitialAuthState});
-hasHandledInitialAuthState=true;
-document.getElementById('authLoading').style.display='none';
-syncAuthLoadingVisibility();
+openPage(targetPage,{recordHistory:false});
+pushAppHistorySentinel();
 }else{
-currentUser=null;
 if(storiesUnsubscribe){
 try{storiesUnsubscribe();}catch(e){}
 storiesUnsubscribe=null;
 }
 userStoriesList=[];
-seenStoryIds=new Set();
+currentUser=null;
+userData={};
 appPageStack=['homePage'];
 uploadOriginPage='homePage';
-currentAppPage='homePage';
 syncUploadScrollLock(false);
 document.body.classList.remove('in-dashboard');
 setAuthRefreshProtection(true);
+document.getElementById('authLoading').style.display='none';
+syncAuthLoadingVisibility();
 document.getElementById('appScreen').style.display='none';
 document.getElementById('bottomNav').style.display='none';
 document.getElementById('loginScreen').style.display='flex';
 let savedPage='login';
+if(hasHandledInitialAuthState){
 try{
-const sp=sessionStorage.getItem(AUTH_PAGE_KEY);
-if(sp==='login'||sp==='register'||sp==='forgot')savedPage=sp;
+const p=sessionStorage.getItem(AUTH_PAGE_KEY);
+if(p==='login'||p==='register'||p==='forgot')savedPage=p;
 }catch(e){}
-displayAuthForm(savedPage,true);
-hasHandledInitialAuthState=true;
-document.getElementById('authLoading').style.display='none';
-syncAuthLoadingVisibility();
+}
+displayAuthForm(savedPage);
 }
 }catch(err){
 console.error('Auth state error:',err);
 document.getElementById('authLoading').style.display='none';
 syncAuthLoadingVisibility();
+if(!currentUser){
+setAuthRefreshProtection(true);
 document.getElementById('loginScreen').style.display='flex';
-displayAuthForm('login',true);
+displayAuthForm('login');
+}
+}finally{
+hasHandledInitialAuthState=true;
 }
 });
 }else{
 document.getElementById('authLoading').style.display='none';
 syncAuthLoadingVisibility();
+setAuthRefreshProtection(true);
 document.getElementById('loginScreen').style.display='flex';
-displayAuthForm('login',true);
+displayAuthForm('login');
 }
 
 /* LOAD USER PROFILE */
-async function loadUserProfile(){
-if(!currentUser)return;
+async function loadUserProfile(user){
+try{
+const doc=await withTimeout(db.collection('users').doc(user.uid).get(),3500);
+userData=doc.exists?doc.data():{};
 
 try{
-const doc=await withTimeout(db.collection('users').doc(currentUser.uid).get(),3500);
-userData=doc.exists?(doc.data()||{}):{};
-if(!doc.exists){
-userData={
-uid:currentUser.uid,
-name:currentUser.displayName||currentUser.email.split('@')[0],
-email:currentUser.email,
-photoURL:currentUser.photoURL||''
-};
-db.collection('users').doc(currentUser.uid).set({
-...userData,
-createdAt:firebase.firestore.FieldValue.serverTimestamp(),
+await withTimeout(db.collection('users').doc(user.uid).set({
 lastActive:firebase.firestore.FieldValue.serverTimestamp(),
-role:'user'
-},{merge:true}).catch(err=>console.error(err));
-}else{
-db.collection('users').doc(currentUser.uid).set({
-lastActive:firebase.firestore.FieldValue.serverTimestamp()
-},{merge:true}).catch(err=>console.error(err));
-}
+email:user.email||userData.email||''
+},{merge:true}),2500);
+}catch(e){}
 }catch(e){
-userData={
-uid:currentUser.uid,
-name:currentUser.displayName||currentUser.email.split('@')[0],
-email:currentUser.email,
-photoURL:currentUser.photoURL||''
-};
+userData={};
 }
 
-document.getElementById('profileEmail').textContent=currentUser.email||'';
-document.getElementById('profileUid').textContent=currentUser.uid||'';
+document.getElementById('profileEmail').textContent=user.email||'-';
+document.getElementById('profileUid').textContent=user.uid;
 document.getElementById('accountType').textContent='Email & Password';
 
 syncQuickComposerAvatar();
 syncPostComposerUser();
 renderMeHub();
-renderStoriesRow();
+subscribeUserStories();
 applyLanguage();
 }
 
-/* NAVIGATION */
-function openPage(pageId,opts={}){
-const targetPage=ALLOWED_APP_PAGES.includes(pageId)?pageId:'homePage';
-const previousPage=currentAppPage;
-currentAppPage=targetPage;
+/* PAGE NAVIGATION WITH BACK STACK & SENTINEL SUPPORT */
+const navMap={homePage:'home',shortPage:'short',uploadPage:'upload',friendPage:'friend',profilePage:'me'};
 
-if(!FULLSCREEN_APP_PAGES.includes(targetPage)){
-uploadOriginPage=targetPage;
+function renderActivePage(pageId){
+const validPage=ALLOWED_APP_PAGES.includes(pageId)?pageId:'homePage';
+currentAppPage=validPage;
+const isFullscreen=FULLSCREEN_APP_PAGES.includes(validPage);
+
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+const activeEl=document.getElementById(validPage);
+if(activeEl)activeEl.classList.add('active');
+
+const shell=document.getElementById('appScreen');
+if(shell){
+shell.classList.toggle('upload-fullscreen-mode',isFullscreen);
+}
+syncUploadScrollLock(isFullscreen);
+
+document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+const navKey=navMap[validPage]||(validPage==='storyCreatePage'?'upload':null);
+if(navKey){
+const activeBtn=document.querySelector('[data-nav="'+navKey+'"]');
+if(activeBtn)activeBtn.classList.add('active');
 }
 
-if(opts.fromBack){
-if(appPageStack[appPageStack.length-1]!==targetPage){
-appPageStack.push(targetPage);
+syncTopRightHeaderButtonForPage(validPage);
+if(validPage==='homePage'){
+syncQuickComposerAvatar();
+renderStoriesRow();
 }
-}else if(opts.fromRestore){
-if(!Array.isArray(appPageStack)||!appPageStack.length){
-appPageStack=(targetPage==='homePage')?['homePage']:['homePage',targetPage];
+if(validPage==='postCreatePage'){
+syncPostComposerUser();
+updatePostSubmitState();
+}
+if(validPage==='profilePage'){
+renderMeHub();
+}
+saveAppPageStack();
+window.scrollTo(0,0);
+}
+
+function openPage(pageId,options={}){
+const validPage=ALLOWED_APP_PAGES.includes(pageId)?pageId:'homePage';
+const recordHistory=options.recordHistory!==false;
+
+if(validPage==='uploadPage'){
+if(!FULLSCREEN_APP_PAGES.includes(currentAppPage)){
+uploadOriginPage=currentAppPage||'homePage';
+}
+if(appPageStack[appPageStack.length-1]!=='uploadPage'){
+appPageStack.push('uploadPage');
+}
+}else if(validPage==='storyCreatePage'||validPage==='postCreatePage'){
+if(appPageStack[appPageStack.length-1]!==validPage){
+appPageStack.push(validPage);
 }
 }else{
-if(targetPage==='homePage'){
-appPageStack=['homePage'];
-}else if(appPageStack[appPageStack.length-1]!==targetPage){
-appPageStack.push(targetPage);
+if(!FULLSCREEN_APP_PAGES.includes(validPage)){
+uploadOriginPage=validPage;
 }
-if(previousPage!==targetPage){
+appPageStack=['homePage'];
+if(validPage!=='homePage'){
+appPageStack.push(validPage);
+}
+}
+
+renderActivePage(validPage);
+if(recordHistory && currentUser){
 pushAppHistorySentinel();
 }
 }
 
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-const activeEl=document.getElementById(targetPage);
-if(activeEl)activeEl.classList.add('active');
-
-const isFullscreenPage=FULLSCREEN_APP_PAGES.includes(targetPage);
-const appShell=document.getElementById('appScreen');
-if(appShell){
-appShell.classList.toggle('upload-fullscreen-mode',isFullscreenPage);
-}
-syncUploadScrollLock(isFullscreenPage);
-
-const navMap={
-homePage:'home',
-shortPage:'short',
-uploadPage:'upload',
-storyCreatePage:'upload',
-postCreatePage:'upload',
-friendPage:'friend',
-profilePage:'me'
-};
-document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.nav===navMap[targetPage]));
-
-const topBtnMap={
-searchPage:'search',
-notificationPage:'notification',
-inboxPage:'inbox'
-};
-document.querySelectorAll('.header-icon-btn').forEach(b=>b.classList.toggle('active',b.dataset.topBtn===topBtnMap[targetPage]));
-
-syncTopRightHeaderButtonForPage(targetPage);
-
-if(targetPage==='profilePage'){
-const card=document.getElementById('meAccountDetailsCard');
-if(card)card.style.display='none';
-renderMeHub();
-}
-
-if(targetPage==='homePage'){
-syncQuickComposerAvatar();
-renderStoriesRow();
-}
-
-saveAppPageStack();
-if(!opts.fromRestore){
-window.scrollTo({top:0,behavior:'instant'});
-}
-}
-
 function stepBackInApp(fromPopstate=false){
-let nextPage='homePage';
-if(FULLSCREEN_APP_PAGES.includes(currentAppPage)){
-if(currentAppPage==='storyCreatePage' || currentAppPage==='postCreatePage'){
-nextPage=appPageStack.includes('uploadPage')?'uploadPage':(uploadOriginPage||'homePage');
-}else{
-nextPage=uploadOriginPage||'homePage';
-}
-appPageStack=(nextPage==='homePage')?['homePage']:['homePage',nextPage];
-}else if(appPageStack.length>1){
+let targetPage='homePage';
+
+if(currentAppPage==='storyCreatePage'){
+targetPage='uploadPage';
+if(appPageStack[appPageStack.length-1]==='storyCreatePage'){
 appPageStack.pop();
-nextPage=appPageStack[appPageStack.length-1]||'homePage';
+}
+if(appPageStack[appPageStack.length-1]!=='uploadPage'){
+appPageStack.push('uploadPage');
+}
+}else if(currentAppPage==='postCreatePage'){
+if(appPageStack[appPageStack.length-1]==='postCreatePage'){
+appPageStack.pop();
+}
+targetPage=appPageStack[appPageStack.length-1]||uploadOriginPage||'homePage';
+}else if(currentAppPage==='uploadPage'){
+if(appPageStack[appPageStack.length-1]==='uploadPage'){
+appPageStack.pop();
+}
+const prev=appPageStack[appPageStack.length-1];
+targetPage=(prev && !FULLSCREEN_APP_PAGES.includes(prev))?prev:(uploadOriginPage||'homePage');
+appPageStack=(targetPage==='homePage')?['homePage']:['homePage',targetPage];
 }else if(currentAppPage!=='homePage'){
-nextPage='homePage';
+targetPage='homePage';
 appPageStack=['homePage'];
 }else{
-nextPage='homePage';
+targetPage='homePage';
 appPageStack=['homePage'];
 }
 
-if(!fromPopstate){
-try{
-ignoringAppPopstate=true;
-history.back();
-setTimeout(()=>{ignoringAppPopstate=false;},120);
-}catch(e){ignoringAppPopstate=false;}
-}
+renderActivePage(targetPage);
 
-openPage(nextPage,{fromBack:true});
+if(!fromPopstate && currentUser){
+ignoringAppPopstate=true;
+try{history.back();}
+catch(e){ignoringAppPopstate=false;}
+}
 }
 
 function handleBackAction(){
@@ -4982,154 +4933,131 @@ stepBackInApp(false);
 
 /* LOGOUT */
 async function logout(){
-if(!auth)return;
-try{
-if(currentUser){
-try{sessionStorage.removeItem(getPageStackStorageKey(currentUser.uid))}catch(e){}
-try{sessionStorage.removeItem('flinko_page_'+currentUser.uid)}catch(e){}
-}
 if(storiesUnsubscribe){
 try{storiesUnsubscribe();}catch(e){}
 storiesUnsubscribe=null;
 }
-appPageStack=['homePage'];
-uploadOriginPage='homePage';
-currentAppPage='homePage';
-syncUploadScrollLock(false);
-clearAllAuthInputs();
-clearAuthDrafts();
-saveAuthPage('login');
-await auth.signOut();
-}catch(e){
-console.error(e);
-}
+userStoriesList=[];
+if(auth)await auth.signOut();
+location.reload();
 }
 
-/* CUSTOM PULL TO REFRESH */
+/* CUSTOM PULL TO REFRESH SYSTEM */
 (function initCustomPullToRefresh(){
 const ptr=document.getElementById('ptrIndicator');
 const circle=document.getElementById('ptrCircle');
 const appContent=document.getElementById('appContent')||document.getElementById('appScreen');
 if(!ptr||!circle||!appContent)return;
 
-const maxPull=92;
-const triggerPull=68;
-const circumference=66;
+const maxPull=95;
+const triggerDistance=68;
+const totalDash=66;
 
 let startY=0;
-let pulling=false;
 let currentPull=0;
-let refreshing=false;
+let isPulling=false;
+let isRefreshing=false;
+let canStartPull=false;
 
-function isUploadScrollLocked(){
-return FULLSCREEN_APP_PAGES.includes(currentAppPage)||document.body.classList.contains('upload-ptr-locked');
-}
-
-function setPullVisual(distance){
-const clamped=Math.max(0,Math.min(distance,maxPull));
-currentPull=clamped;
-
-if(clamped<=0){
-ptr.style.opacity='0';
-ptr.style.top='-65px';
-circle.style.strokeDashoffset=String(circumference);
-appContent.style.transform='translateY(0px)';
-return;
-}
-
-const progress=Math.min(clamped/triggerPull,1);
-ptr.style.opacity=String(Math.min(progress*1.15,1));
-ptr.style.top=(-65+(clamped*0.92))+'px';
-circle.style.strokeDashoffset=String(circumference-(progress*(circumference-18)));
-appContent.style.transform='translateY('+(clamped*0.35)+'px)';
-}
-
-function resetPullVisual(){
-pulling=false;
+function resetPtrUI(){
+isPulling=false;
 currentPull=0;
 ptr.classList.remove('ptr-refreshing');
-ptr.style.opacity='0';
+ptr.style.transition='top .25s ease, opacity .25s ease';
+appContent.style.transition='transform .25s ease';
 ptr.style.top='-65px';
-circle.style.strokeDashoffset=String(circumference);
+ptr.style.opacity='0';
 appContent.style.transform='translateY(0px)';
-}
-
-async function performRefresh(){
-if(refreshing)return;
-refreshing=true;
-pulling=false;
-ptr.classList.add('ptr-refreshing');
-ptr.style.opacity='1';
-ptr.style.top='16px';
-appContent.style.transform='translateY(28px)';
-
-try{
-if(currentUser){
-await loadUserProfile();
-subscribeUserStories();
-if(currentAppPage==='profilePage'){
-renderMeHub();
-}else if(currentAppPage==='homePage'){
-renderStoriesRow();
-}
-}
-toast('রিফ্রেশ সম্পন্ন হয়েছে','success');
-}catch(e){
-console.error('Pull refresh error:',e);
-}finally{
+circle.style.strokeDashoffset=totalDash;
 setTimeout(()=>{
-refreshing=false;
-resetPullVisual();
-},450);
-}
+ptr.style.transition='';
+appContent.style.transition='';
+},260);
 }
 
 document.addEventListener('touchstart',e=>{
-if(refreshing||e.touches.length!==1||isUploadScrollLocked())return;
-const appVisible=document.getElementById('appScreen')?.style.display!=='none';
-if(!appVisible)return;
-if(window.scrollY<=0){
+if(isRefreshing)return;
+if(isPickerOpen())return;
+if(document.getElementById('storyViewerModal')?.classList.contains('open'))return;
+if(FULLSCREEN_APP_PAGES.includes(currentAppPage))return;
+if(document.body.classList.contains('auth-refresh-locked'))return;
+if(document.body.classList.contains('upload-ptr-locked'))return;
+if(document.body.classList.contains('auth-loading-active'))return;
+if(e.touches.length!==1)return;
+const scrollTop=window.scrollY||document.documentElement.scrollTop||0;
+canStartPull=scrollTop<=2;
+if(canStartPull){
 startY=e.touches[0].clientY;
-pulling=true;
-}else{
-pulling=false;
+isPulling=false;
+currentPull=0;
 }
 },{passive:true});
 
 document.addEventListener('touchmove',e=>{
-if(!pulling||refreshing||e.touches.length!==1||isUploadScrollLocked())return;
-if(window.scrollY>0){
-pulling=false;
-setPullVisual(0);
+if(!canStartPull||isRefreshing)return;
+if(isPickerOpen())return;
+if(document.getElementById('storyViewerModal')?.classList.contains('open'))return;
+if(FULLSCREEN_APP_PAGES.includes(currentAppPage))return;
+if(document.body.classList.contains('auth-refresh-locked'))return;
+if(document.body.classList.contains('upload-ptr-locked'))return;
+if(document.body.classList.contains('auth-loading-active'))return;
+const scrollTop=window.scrollY||document.documentElement.scrollTop||0;
+if(scrollTop>2){
+canStartPull=false;
+if(isPulling)resetPtrUI();
 return;
 }
+
 const deltaY=e.touches[0].clientY-startY;
-if(deltaY>0){
-setPullVisual(deltaY*0.55);
-}else if(currentPull>0){
-setPullVisual(0);
+if(deltaY>8){
+isPulling=true;
+currentPull=Math.min(maxPull,deltaY*0.48);
+const progress=Math.min(1,currentPull/triggerDistance);
+
+ptr.style.opacity=String(Math.min(1,progress*1.35));
+ptr.style.top=(-48+currentPull*0.72)+'px';
+appContent.style.transform=`translateY(${currentPull*0.42}px)`;
+circle.style.strokeDashoffset=String(totalDash-(totalDash*0.78*progress));
 }
 },{passive:true});
 
-document.addEventListener('touchend',()=>{
-if(!pulling||refreshing)return;
-if(isUploadScrollLocked()){
-resetPullVisual();
-return;
-}
-if(currentPull>=triggerPull){
-performRefresh();
-}else{
-resetPullVisual();
-}
-});
+document.addEventListener('touchend',async()=>{
+if(!canStartPull)return;
+canStartPull=false;
+if(!isPulling||isRefreshing)return;
 
-document.addEventListener('touchcancel',()=>{
-if(!refreshing)resetPullVisual();
+if(currentPull>=triggerDistance){
+isRefreshing=true;
+isPulling=false;
+ptr.style.top='16px';
+ptr.style.opacity='1';
+ptr.classList.add('ptr-refreshing');
+appContent.style.transform='translateY(34px)';
+
+try{
+if(currentUser){
+await loadUserProfile(currentUser);
+}
+}catch(err){
+console.error('Pull refresh error:',err);
+}
+
+setTimeout(()=>{
+isRefreshing=false;
+resetPtrUI();
+if(currentUser){
+toast('রিফ্রেশ সম্পন্ন হয়েছে','success');
+}else{
+authStatus('রিফ্রেশ সম্পন্ন হয়েছে','success');
+}
+},450);
+}else{
+resetPtrUI();
+}
 });
 })();
 
-/* INITIAL LANGUAGE APPLY */
+/* INITIAL APPLY */
 applyLanguage();
 </script>
 </body>
