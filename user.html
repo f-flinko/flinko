@@ -3381,6 +3381,7 @@ nm.textContent=getCurrentUserDisplayName();
 }
 
 function openCreatePostPage(){
+resetPostComposer();
 syncPostComposerUser();
 updatePostSubmitState();
 openPage('postCreatePage');
@@ -4739,20 +4740,30 @@ document.getElementById('bottomNav').style.display='none';
 document.body.classList.remove('in-dashboard');
 setAuthRefreshProtection(true);
 document.getElementById('loginScreen').style.display='flex';
-displayAuthForm('login');
+let savedPage='login';
+try{savedPage=sessionStorage.getItem(AUTH_PAGE_KEY)||'login'}catch(e){}
+displayAuthForm(savedPage,true);
+applyLanguage();
+hasHandledInitialAuthState=true;
 return;
 }
 
 currentUser=user;
 setAuthRefreshProtection(false);
-clearAllAuthInputs();
-clearAuthDrafts();
 document.getElementById('loginScreen').style.display='none';
 document.getElementById('authLoading').style.display='none';
 syncAuthLoadingVisibility();
 document.getElementById('appScreen').style.display='block';
 document.getElementById('bottomNav').style.display='grid';
 document.body.classList.add('in-dashboard');
+
+if(!hasHandledInitialAuthState){
+hasHandledInitialAuthState=true;
+try{
+history.replaceState({flinkoAppNav:true,page:'homePage',uid:user.uid},'',location.href);
+}catch(e){}
+}
+
 await loadUserProfile(user);
 subscribeUserStories();
 const targetPage=restoreAppPageStack(user.uid);
@@ -4769,36 +4780,29 @@ userData={};
 appPageStack=['homePage'];
 uploadOriginPage='homePage';
 syncUploadScrollLock(false);
+document.getElementById('authLoading').style.display='none';
+syncAuthLoadingVisibility();
 document.getElementById('appScreen').style.display='none';
 document.getElementById('bottomNav').style.display='none';
 document.body.classList.remove('in-dashboard');
 setAuthRefreshProtection(true);
 document.getElementById('loginScreen').style.display='flex';
-let initialPage='login';
-try{
-const saved=sessionStorage.getItem(AUTH_PAGE_KEY);
-if(!hasHandledInitialAuthState){
-initialPage='login';
-saveAuthPage('login');
-clearAuthDrafts();
-}else if(saved==='register'||saved==='forgot'||saved==='login'){
-initialPage=saved;
-}
-}catch(e){}
-displayAuthForm(initialPage);
-document.getElementById('authLoading').style.display='none';
-syncAuthLoadingVisibility();
+let savedPage='login';
+try{savedPage=sessionStorage.getItem(AUTH_PAGE_KEY)||'login'}catch(e){}
+displayAuthForm(savedPage,true);
+applyLanguage();
+hasHandledInitialAuthState=true;
 }
 }catch(err){
 console.error('Auth state error:',err);
 document.getElementById('authLoading').style.display='none';
 syncAuthLoadingVisibility();
-if(!currentUser){
 setAuthRefreshProtection(true);
 document.getElementById('loginScreen').style.display='flex';
-displayAuthForm('login');
-}
-}finally{
+let savedPage='login';
+try{savedPage=sessionStorage.getItem(AUTH_PAGE_KEY)||'login'}catch(e){}
+displayAuthForm(savedPage,true);
+applyLanguage();
 hasHandledInitialAuthState=true;
 }
 });
@@ -4807,181 +4811,169 @@ document.getElementById('authLoading').style.display='none';
 syncAuthLoadingVisibility();
 setAuthRefreshProtection(true);
 document.getElementById('loginScreen').style.display='flex';
-displayAuthForm('login');
+let savedPage='login';
+try{savedPage=sessionStorage.getItem(AUTH_PAGE_KEY)||'login'}catch(e){}
+displayAuthForm(savedPage,true);
+applyLanguage();
+hasHandledInitialAuthState=true;
 }
 
-/* LOAD USER PROFILE */
 async function loadUserProfile(user){
-const fallbackName=user.displayName||user.email.split('@')[0];
-const fallbackPhoto=user.photoURL||'https://via.placeholder.com/100';
+let docData={};
+try{
+const doc=await withTimeout(db.collection('users').doc(user.uid).get(),4000);
+docData=doc.exists?doc.data():{};
+}catch(err){
+console.error('Profile fetch error:',err);
+}
 
 userData={
-uid:user.uid,
-name:fallbackName,
+name:docData.name||user.displayName||user.email.split('@')[0],
 email:user.email,
-photoURL:fallbackPhoto
+photoURL:docData.photoURL||user.photoURL||''
 };
 
-renderProfileUI();
-
-try{
-const doc=await withTimeout(db.collection('users').doc(user.uid).get(),3500);
-if(doc.exists){
-userData={...userData,...doc.data()};
-}else{
-await withTimeout(db.collection('users').doc(user.uid).set({
-uid:user.uid,
-name:fallbackName,
-email:user.email,
-photoURL:fallbackPhoto,
-lastActive:firebase.firestore.FieldValue.serverTimestamp(),
-role:'user'
-},{merge:true}),3500);
-}
-renderProfileUI();
-}catch(e){
-console.error(e);
-}
-
-try{
-await withTimeout(db.collection('users').doc(user.uid).set({
-lastActive:firebase.firestore.FieldValue.serverTimestamp()
-},{merge:true}),3000);
-}catch(e){}
-}
-
-function renderProfileUI(){
-const name=userData.name||currentUser.displayName||currentUser.email.split('@')[0];
-const photo=userData.photoURL||currentUser.photoURL||'https://via.placeholder.com/100';
-
-document.getElementById('profilePhoto').src=photo;
-document.getElementById('profileName').textContent=name;
-document.getElementById('profileEmail').textContent=currentUser.email;
-document.getElementById('profileUid').textContent=currentUser.uid;
+document.getElementById('profileName').textContent=userData.name;
+document.getElementById('profileEmail').textContent=userData.email;
+document.getElementById('profileUid').textContent=user.uid;
+document.getElementById('profilePhoto').src=getCurrentUserAvatar();
 document.getElementById('accountType').textContent='Email & Password';
 
 syncQuickComposerAvatar();
 syncPostComposerUser();
 renderMeHub();
 renderStoriesRow();
-applyLanguage();
+
+try{
+await withTimeout(db.collection('users').doc(user.uid).set({
+uid:user.uid,
+name:userData.name,
+email:user.email,
+lastActive:firebase.firestore.FieldValue.serverTimestamp(),
+role:'user'
+},{merge:true}),3500);
+}catch(err){
+console.error('Profile sync error:',err);
+}
 }
 
-/* APP PAGE NAVIGATION */
+/* PAGE NAVIGATION */
 function openPage(pageId,options={}){
-const validPage=ALLOWED_APP_PAGES.includes(pageId)?pageId:'homePage';
+if(!ALLOWED_APP_PAGES.includes(pageId))pageId='homePage';
+const fromRestore=Boolean(options.fromRestore);
+const fromBack=Boolean(options.fromBack);
 const previousPage=currentAppPage;
-currentAppPage=validPage;
 
-if(!FULLSCREEN_APP_PAGES.includes(validPage)){
-uploadOriginPage=validPage;
-}
+currentAppPage=pageId;
+const isFullscreenPage=FULLSCREEN_APP_PAGES.includes(pageId);
+const appShell=document.getElementById('appScreen');
+if(appShell)appShell.classList.toggle('upload-fullscreen-mode',isFullscreenPage);
+syncUploadScrollLock(isFullscreenPage);
 
-if(options.fromBack){
-if(appPageStack[appPageStack.length-1]!==validPage){
-appPageStack.push(validPage);
-}
-}else if(options.fromRestore){
-if(!Array.isArray(appPageStack)||!appPageStack.length){
-appPageStack=(validPage==='homePage')?['homePage']:['homePage',validPage];
-}else if(appPageStack[appPageStack.length-1]!==validPage){
-appPageStack.push(validPage);
-}
-}else{
-if(validPage==='homePage'){
+if(!fromRestore && !fromBack){
+if(pageId==='homePage'){
 appPageStack=['homePage'];
-}else if(FULLSCREEN_APP_PAGES.includes(validPage)){
-const basePage=FULLSCREEN_APP_PAGES.includes(previousPage)?uploadOriginPage:previousPage;
-appPageStack=[basePage,validPage];
+uploadOriginPage='homePage';
+}else if(pageId==='uploadPage'){
+if(!FULLSCREEN_APP_PAGES.includes(previousPage)){
+uploadOriginPage=previousPage;
+}
+if(appPageStack[appPageStack.length-1]!=='uploadPage'){
+appPageStack.push('uploadPage');
+}
+}else if(pageId==='storyCreatePage' || pageId==='postCreatePage'){
+if(!FULLSCREEN_APP_PAGES.includes(previousPage)){
+uploadOriginPage=previousPage;
+}
+if(appPageStack[appPageStack.length-1]!==pageId){
+appPageStack.push(pageId);
+}
 }else{
-appPageStack=['homePage',validPage];
+if(FULLSCREEN_APP_PAGES.includes(previousPage)){
+appPageStack=['homePage',pageId];
+}else if(appPageStack[appPageStack.length-1]!==pageId){
+appPageStack.push(pageId);
 }
-if(currentUser){
+}
+saveAppPageStack();
 pushAppHistorySentinel();
-}
+}else{
+saveAppPageStack();
 }
 
 document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-const activePageEl=document.getElementById(validPage);
+const activePageEl=document.getElementById(pageId);
 if(activePageEl)activePageEl.classList.add('active');
 
-const isFullscreen=FULLSCREEN_APP_PAGES.includes(validPage);
-const appShellEl=document.getElementById('appScreen');
-if(appShellEl){
-appShellEl.classList.toggle('upload-fullscreen-mode',isFullscreen);
-}
-syncUploadScrollLock(isFullscreen);
-
-const navKeyMap={
+document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+const navMap={
 homePage:'home',
+postCreatePage:'upload',
+storyCreatePage:'upload',
 shortPage:'short',
 uploadPage:'upload',
 friendPage:'friend',
 profilePage:'me'
 };
-const activeNavKey=navKeyMap[validPage]||(isFullscreen?'upload':'home');
+const activeNav=navMap[pageId];
+if(activeNav){
+document.querySelector(`.nav-btn[data-nav="${activeNav}"]`)?.classList.add('active');
+}
 
-document.querySelectorAll('.nav-btn').forEach(btn=>{
-btn.classList.toggle('active',btn.dataset.nav===activeNavKey);
-});
+document.querySelectorAll('.header-icon-btn').forEach(btn=>btn.classList.remove('active'));
+const topBtnMap={
+searchPage:'search',
+notificationPage:'notification',
+inboxPage:'inbox',
+profilePage:'settings'
+};
+const activeTopBtn=topBtnMap[pageId];
+if(activeTopBtn){
+document.querySelector(`.header-icon-btn[data-top-btn="${activeTopBtn}"]`)?.classList.add('active');
+}
 
-document.querySelectorAll('.header-icon-btn').forEach(btn=>{
-const btnPageMap={search:'searchPage',notification:'notificationPage',inbox:'inboxPage'};
-btn.classList.toggle('active',btnPageMap[btn.dataset.topBtn]===validPage);
-});
-
-syncTopRightHeaderButtonForPage(validPage);
-
-if(validPage==='profilePage'){
-syncPostComposerUser();
+syncTopRightHeaderButtonForPage(pageId);
+if(pageId==='profilePage'){
 renderMeHub();
 }
-if(validPage==='postCreatePage'){
-syncPostComposerUser();
-updatePostSubmitState();
+window.scrollTo(0,0);
 }
 
-saveAppPageStack();
-window.scrollTo({top:0,behavior:'instant'});
+function handleBackAction(){
+if(document.getElementById('storyViewerModal')?.classList.contains('open')){
+closeStoryViewer();
+return;
+}
+if(isPickerOpen()){
+closeCustomPicker();
+return;
+}
+if(currentAppPage==='homePage'){
+return;
+}
+if(window.history.length>1){
+try{
+window.history.back();
+return;
+}catch(e){}
+}
+stepBackInApp(false);
 }
 
 function stepBackInApp(fromPopstate=false){
-if(document.getElementById('storyViewerModal')?.classList.contains('open')){
-closeStoryViewer();
-if(fromPopstate&&currentUser)pushAppHistorySentinel();
-return;
+const leavingPage=currentAppPage;
+if(leavingPage==='postCreatePage'){
+resetPostComposer();
 }
-
-if(currentAppPage==='postCreatePage'){
-if(!fromPopstate&&currentUser){
-ignoringAppPopstate=true;
-try{history.back();}catch(e){ignoringAppPopstate=false;}
-}
-openPage('uploadPage',{fromBack:true});
-return;
-}
-
-if(currentAppPage==='storyCreatePage'){
-if(!fromPopstate&&currentUser){
-ignoringAppPopstate=true;
-try{history.back();}catch(e){ignoringAppPopstate=false;}
-}
-openPage('uploadPage',{fromBack:true});
-return;
-}
-
-if(currentAppPage==='uploadPage'){
-const dest=FULLSCREEN_APP_PAGES.includes(uploadOriginPage)?'homePage':uploadOriginPage;
-if(!fromPopstate&&currentUser){
-ignoringAppPopstate=true;
-try{history.back();}catch(e){ignoringAppPopstate=false;}
-}
-openPage(dest,{fromBack:true});
-return;
+if(leavingPage==='storyCreatePage'){
+storyUploadedDataUrl='';
+const sf=document.getElementById('storyFileInput');
+if(sf)sf.value='';
 }
 
 if(currentAppPage==='homePage'){
-if(fromPopstate&&currentUser){
+if(fromPopstate){
+ignoringAppPopstate=true;
 pushAppHistorySentinel();
 }
 return;
@@ -4989,23 +4981,24 @@ return;
 
 if(appPageStack.length>1){
 appPageStack.pop();
-const prev=appPageStack[appPageStack.length-1]||'homePage';
-if(!fromPopstate&&currentUser){
-ignoringAppPopstate=true;
-try{history.back();}catch(e){ignoringAppPopstate=false;}
 }
-openPage(prev,{fromBack:true});
-}else{
-if(!fromPopstate&&currentUser){
-ignoringAppPopstate=true;
-try{history.back();}catch(e){ignoringAppPopstate=false;}
-}
-openPage('homePage',{fromBack:true});
-}
+let nextPage=appPageStack[appPageStack.length-1]||'homePage';
+if(!ALLOWED_APP_PAGES.includes(nextPage)){
+nextPage='homePage';
+appPageStack=['homePage'];
 }
 
-function handleBackAction(){
-stepBackInApp(false);
+if(nextPage===currentAppPage){
+nextPage='homePage';
+appPageStack=['homePage'];
+}
+
+openPage(nextPage,{fromBack:true});
+
+if(fromPopstate && currentAppPage!=='homePage'){
+ignoringAppPopstate=true;
+pushAppHistorySentinel();
+}
 }
 
 /* LOGOUT */
@@ -5014,6 +5007,9 @@ if(storiesUnsubscribe){
 try{storiesUnsubscribe();}catch(e){}
 storiesUnsubscribe=null;
 }
+userStoriesList=[];
+seenStoryIds=new Set();
+syncUploadScrollLock(false);
 if(currentUser){
 try{
 sessionStorage.removeItem('flinko_page_'+currentUser.uid);
@@ -5022,144 +5018,154 @@ sessionStorage.removeItem(getPageStackStorageKey(currentUser.uid));
 }
 appPageStack=['homePage'];
 uploadOriginPage='homePage';
-syncUploadScrollLock(false);
+currentAppPage='homePage';
+currentAuthPage='login';
+saveAuthPage('login');
 clearAllAuthInputs();
 clearAuthDrafts();
-saveAuthPage('login');
 if(auth)await auth.signOut();
-toast('Logged out');
+location.reload();
 }
 
-/* CUSTOM PULL TO REFRESH */
-(function initCustomPullToRefresh(){
+/* CUSTOM PULL TO REFRESH (DISABLES NATIVE REFRESH & SPINS ONLY ON PULL) */
+(function initPullToRefresh(){
 const ptr=document.getElementById('ptrIndicator');
 const circle=document.getElementById('ptrCircle');
+const appContent=document.getElementById('appContent')||document.getElementById('appScreen');
 if(!ptr||!circle)return;
 
-const circumference=66;
+const circumference=2*Math.PI*10.5;
+circle.style.strokeDasharray=circumference;
+circle.style.strokeDashoffset=circumference;
+
 let startY=0;
-let isPulling=false;
-let isRefreshing=false;
+let startX=0;
+let pulling=false;
 let pullDistance=0;
-const threshold=72;
-const maxPull=115;
+let isRefreshing=false;
+let gestureLocked=false;
 
-function isAnyModalOpen(){
-const langModal=document.getElementById('languageConfirm');
-const pickerModal=document.getElementById('customPickerModal');
-const storyModal=document.getElementById('storyViewerModal');
-return Boolean(
-(langModal&&getComputedStyle(langModal).display!=='none')||
-(pickerModal&&pickerModal.classList.contains('open'))||
-(storyModal&&storyModal.classList.contains('open'))
-);
-}
+const maxPull=105;
+const threshold=75;
 
-function getActiveScrollTop(){
-const loginScreen=document.getElementById('loginScreen');
-if(loginScreen&&getComputedStyle(loginScreen).display!=='none'){
-return loginScreen.scrollTop||window.scrollY||document.documentElement.scrollTop||0;
-}
-return window.scrollY||document.documentElement.scrollTop||document.body.scrollTop||0;
-}
+function setPullVisual(dist){
+const clamped=Math.max(0,Math.min(dist,maxPull));
+const progress=Math.min(clamped/threshold,1);
 
-function getPullTarget(){
-const loginScreen=document.getElementById('loginScreen');
-if(loginScreen&&getComputedStyle(loginScreen).display!=='none'){
-return document.getElementById('authCard')||loginScreen;
-}
-return document.getElementById('appContent')||document.getElementById('appScreen');
-}
-
-function setVisualPull(dist){
-const target=getPullTarget();
-if(dist<=0){
+if(clamped>2){
+ptr.style.opacity=String(Math.min(progress*1.2,1));
+ptr.style.top=(-56+clamped*0.72)+'px';
+circle.style.strokeDashoffset=String(circumference*(1-progress*0.72));
+if(appContent)appContent.style.transform=`translateY(${clamped*0.35}px)`;
+}else{
 ptr.style.opacity='0';
 ptr.style.top='-65px';
-circle.style.strokeDashoffset=circumference;
-if(target)target.style.transform='';
-return;
+circle.style.strokeDashoffset=String(circumference);
+if(appContent)appContent.style.transform='translateY(0px)';
 }
-const progress=Math.min(dist/threshold,1);
-ptr.style.opacity=String(Math.min(progress*1.25,1));
-ptr.style.top=(-65+(dist*0.78))+'px';
-circle.style.strokeDashoffset=String(circumference-(progress*(circumference-18)));
-if(target)target.style.transform=`translateY(${dist*0.32}px)`;
+}
+
+function resetPullVisual(){
+pulling=false;
+pullDistance=0;
+gestureLocked=false;
+if(!isRefreshing){
+ptr.classList.remove('ptr-refreshing');
+ptr.style.opacity='0';
+ptr.style.top='-65px';
+circle.style.strokeDashoffset=String(circumference);
+if(appContent)appContent.style.transform='translateY(0px)';
+}
 }
 
 document.addEventListener('touchstart',e=>{
-if(isRefreshing||e.touches.length!==1)return;
-if(isAnyModalOpen())return;
+if(isRefreshing)return;
+if(isPickerOpen())return;
+if(document.getElementById('storyViewerModal')?.classList.contains('open'))return;
 if(FULLSCREEN_APP_PAGES.includes(currentAppPage))return;
-if(getActiveScrollTop()<=2){
+if(e.touches.length!==1)return;
+if(window.scrollY<=2){
 startY=e.touches[0].clientY;
-isPulling=true;
+startX=e.touches[0].clientX;
+pulling=true;
 pullDistance=0;
+gestureLocked=false;
 }
 },{passive:true});
 
 document.addEventListener('touchmove',e=>{
-if(!isPulling||isRefreshing||e.touches.length!==1)return;
-if(isAnyModalOpen())return;
-if(FULLSCREEN_APP_PAGES.includes(currentAppPage)){
-isPulling=false;
-pullDistance=0;
-setVisualPull(0);
+if(!pulling||isRefreshing)return;
+if(isPickerOpen()){resetPullVisual();return;}
+if(document.getElementById('storyViewerModal')?.classList.contains('open')){resetPullVisual();return;}
+if(FULLSCREEN_APP_PAGES.includes(currentAppPage)){resetPullVisual();return;}
+if(e.touches.length!==1)return;
+
+const currentY=e.touches[0].clientY;
+const currentX=e.touches[0].clientX;
+const dy=currentY-startY;
+const dx=currentX-startX;
+
+if(!gestureLocked){
+if(Math.abs(dy)>8||Math.abs(dx)>8){
+gestureLocked=true;
+if(dy<=0||Math.abs(dx)>Math.abs(dy)){
+resetPullVisual();
 return;
 }
-const currentY=e.touches[0].clientY;
-const deltaY=currentY-startY;
-
-if(deltaY>0&&getActiveScrollTop()<=2){
-pullDistance=Math.min(deltaY*0.55,maxPull);
-setVisualPull(pullDistance);
-if(e.cancelable)e.preventDefault();
 }else{
-isPulling=false;
-pullDistance=0;
-setVisualPull(0);
+return;
+}
+}
+
+if(window.scrollY<=2&&dy>0){
+if(e.cancelable)e.preventDefault();
+pullDistance=Math.min(dy*0.55,maxPull);
+setPullVisual(pullDistance);
+}else{
+resetPullVisual();
 }
 },{passive:false});
 
-document.addEventListener('touchend',()=>{
-if(!isPulling||isRefreshing)return;
-isPulling=false;
+async function finishPull(){
+if(!pulling)return;
+const triggered=pullDistance>=threshold;
+pulling=false;
+gestureLocked=false;
 
-if(pullDistance>=threshold){
+if(!triggered){
+pullDistance=0;
+resetPullVisual();
+return;
+}
+
 isRefreshing=true;
+pullDistance=0;
 ptr.classList.add('ptr-refreshing');
 ptr.style.opacity='1';
-ptr.style.top='16px';
-const target=getPullTarget();
-if(target)target.style.transform='translateY(28px)';
+ptr.style.top='14px';
+if(appContent)appContent.style.transform='translateY(42px)';
 
-const onRefreshComplete=()=>{
-setTimeout(()=>{
-ptr.classList.remove('ptr-refreshing');
-setVisualPull(0);
-isRefreshing=false;
-const loginVisible=document.getElementById('loginScreen')&&getComputedStyle(document.getElementById('loginScreen')).display!=='none';
-if(loginVisible){
-authStatus('রিফ্রেশ সম্পন্ন হয়েছে','success');
-}else{
+try{
+if(currentUser){
+await loadUserProfile(currentUser);
+subscribeUserStories();
+}
 toast('রিফ্রেশ সম্পন্ন হয়েছে','success');
-}
+}catch(err){
+console.error('Refresh error:',err);
+}finally{
+setTimeout(()=>{
+isRefreshing=false;
+ptr.classList.remove('ptr-refreshing');
+resetPullVisual();
 },450);
-};
+}
+}
 
-if(currentUser&&db){
-loadUserProfile(currentUser).finally(onRefreshComplete);
-}else{
-onRefreshComplete();
-}
-}else{
-pullDistance=0;
-setVisualPull(0);
-}
-});
+document.addEventListener('touchend',finishPull,{passive:true});
+document.addEventListener('touchcancel',finishPull,{passive:true});
 })();
 
-displayAuthForm('login');
 applyLanguage();
 </script>
 </body>
