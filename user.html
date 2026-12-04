@@ -805,18 +805,23 @@ font-size:18px;font-weight:700;color:#f5eaed;line-height:1.2;
 overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 }
 .post-header-submit{
-border:0;background:transparent;
-color:#ffd45a;font-size:16px;font-weight:700;
-padding:6px 10px;border-radius:12px;
-transition:opacity .16s ease,background .16s ease,transform .15s ease;
+border:1px solid #fff0a6;
+border-radius:999px;
+background:linear-gradient(120deg,#ffe17a,#ffb82e 60%,#d47b15);
+color:#241306;font-size:14px;font-weight:800;
+padding:7px 16px;
+box-shadow:0 6px 16px rgba(255,181,45,0.28);
+transition:opacity .16s ease,background .16s ease,border-color .16s ease,transform .15s ease;
 }
 .post-header-submit:disabled{
-color:rgba(235,224,228,0.38);
+background:linear-gradient(165deg,rgba(154,32,56,0.22),rgba(34,34,38,0.65));
+border-color:rgba(196,96,116,0.24);
+color:rgba(240,220,174,0.38);
+box-shadow:none;
 cursor:not-allowed;
 }
 .post-header-submit:not(:disabled):active{
 transform:scale(.95);
-background:rgba(255,212,90,0.12);
 }
 
 .post-author-row{
@@ -972,11 +977,6 @@ display:inline-flex;align-items:center;justify-content:center;
 }
 .post-option-icon svg{
 width:24px;height:24px;
-}
-.post-new-badge{
-padding:3px 10px;border-radius:999px;
-background:#2663eb;color:#ffffff;
-font-size:12px;font-weight:700;line-height:1.1;flex-shrink:0;
 }
 
 .post-bottom-cta-wrap{
@@ -1899,7 +1899,7 @@ What's on your mind?
 <button type="button" class="post-bg-toggle-btn" onclick="triggerPostMention()" title="Mention" aria-label="Mention">@</button>
 </div>
 
-<input type="file" id="postMediaInput" accept="image/*,video/*" style="display:none" onchange="handlePostMediaFile(event)">
+<input type="file" id="postMediaInput" accept="image/*" style="display:none" onchange="handlePostMediaFile(event)">
 
 <div class="post-option-list">
 <button type="button" class="post-option-row" onclick="triggerPostMediaPicker()">
@@ -1911,7 +1911,7 @@ What's on your mind?
 <path d="M5 17l4.5-4.5 3.2 3 2.8-2.5L19 17H5z" fill="#4ade80"/>
 </svg>
 </span>
-<span id="postOptMedia">Photos/videos</span>
+<span id="postOptMedia">Photos</span>
 </span>
 </button>
 
@@ -1926,7 +1926,6 @@ What's on your mind?
 </span>
 <span id="postOptMusic">Music</span>
 </span>
-<span class="post-new-badge">New</span>
 </button>
 
 <button type="button" class="post-option-row" onclick="selectPostOption('Tag people')">
@@ -1965,30 +1964,6 @@ What's on your mind?
 </svg>
 </span>
 <span id="postOptFeeling">Feeling/activity</span>
-</span>
-</button>
-
-<button type="button" class="post-option-row" onclick="selectPostOption('Create event')">
-<span class="post-option-left">
-<span class="post-option-icon" aria-hidden="true">
-<svg viewBox="0 0 24 24" fill="none">
-<rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="#f43f5e" fill-opacity="0.22" stroke="#fb7185" stroke-width="1.8"/>
-<path d="M3.5 10h17M8 3.5v3M16 3.5v3" stroke="#fb7185" stroke-width="1.8" stroke-linecap="round"/>
-</svg>
-</span>
-<span id="postOptEvent">Create event</span>
-</span>
-</button>
-
-<button type="button" class="post-option-row" onclick="selectPostOption('Go live')">
-<span class="post-option-left">
-<span class="post-option-icon" aria-hidden="true">
-<svg viewBox="0 0 24 24" fill="none">
-<rect x="2.5" y="6.5" width="13.5" height="11" rx="2.6" fill="#ef4444"/>
-<path d="M16 10.2l5.5-3v9.6l-5.5-3v-3.6Z" fill="#f87171"/>
-</svg>
-</span>
-<span id="postOptLive">Go live</span>
 </span>
 </button>
 </div>
@@ -3097,14 +3072,11 @@ const translations={
 'Friends':'Friends',
 'Public':'Public',
 'Only me':'Only me',
-'Photos/videos':'Photos/videos',
+'Photos':'Photos',
 'Music':'Music',
-'New':'New',
 'Tag people':'Tag people',
 'Add location':'Add location',
 'Feeling/activity':'Feeling/activity',
-'Create event':'Create event',
-'Go live':'Go live',
 'Post':'Post',
 'Post published!':'Post published!',
 'Account Info':'Account Info',
@@ -3548,9 +3520,7 @@ const labelMap={
 'Music':currentLanguage==='en'?'🎵 Music':'🎵 মিউজিক',
 'Tag people':currentLanguage==='en'?'👤 Tag people':'👤 ট্যাগ',
 'Add location':currentLanguage==='en'?'📍 Location':'📍 লোকেশন',
-'Feeling/activity':currentLanguage==='en'?'😊 Feeling':'😊 অনুভূতি',
-'Create event':currentLanguage==='en'?'📅 Event':'📅 ইভেন্ট',
-'Go live':currentLanguage==='en'?'🔴 Live':'🔴 লাইভ'
+'Feeling/activity':currentLanguage==='en'?'😊 Feeling':'😊 অনুভূতি'
 };
 const chipText=labelMap[optName]||optName;
 if(!postExtraTags.includes(chipText)){
@@ -4769,64 +4739,64 @@ document.getElementById('bottomNav').style.display='none';
 document.body.classList.remove('in-dashboard');
 setAuthRefreshProtection(true);
 document.getElementById('loginScreen').style.display='flex';
-let savedAuthPage='login';
-try{savedAuthPage=sessionStorage.getItem(AUTH_PAGE_KEY)||'login'}catch(e){}
-displayAuthForm(savedAuthPage,true);
-hasHandledInitialAuthState=true;
+displayAuthForm('login');
 return;
 }
 
 currentUser=user;
+setAuthRefreshProtection(false);
 clearAllAuthInputs();
 clearAuthDrafts();
-setAuthRefreshProtection(false);
 document.getElementById('loginScreen').style.display='none';
 document.getElementById('authLoading').style.display='none';
 syncAuthLoadingVisibility();
 document.getElementById('appScreen').style.display='block';
 document.getElementById('bottomNav').style.display='grid';
 document.body.classList.add('in-dashboard');
-
-const initialPage=restoreAppPageStack(user.uid);
-showPage(initialPage,{recordHistory:false});
-pushAppHistorySentinel();
-await loadUserData(user);
+await loadUserProfile(user);
+subscribeUserStories();
+const targetPage=restoreAppPageStack(user.uid);
+openPage(targetPage,{fromRestore:true});
 }else{
-currentUser=null;
-userData={};
-appPageStack=['homePage'];
-uploadOriginPage='homePage';
-syncUploadScrollLock(false);
 if(storiesUnsubscribe){
 try{storiesUnsubscribe();}catch(e){}
 storiesUnsubscribe=null;
 }
 userStoriesList=[];
 seenStoryIds=new Set();
-syncQuickComposerAvatar();
-renderMeHub();
-renderStoriesRow();
-document.getElementById('authLoading').style.display='none';
-syncAuthLoadingVisibility();
+currentUser=null;
+userData={};
+appPageStack=['homePage'];
+uploadOriginPage='homePage';
+syncUploadScrollLock(false);
 document.getElementById('appScreen').style.display='none';
 document.getElementById('bottomNav').style.display='none';
 document.body.classList.remove('in-dashboard');
 setAuthRefreshProtection(true);
 document.getElementById('loginScreen').style.display='flex';
-let savedAuthPage='login';
-try{savedAuthPage=sessionStorage.getItem(AUTH_PAGE_KEY)||'login'}catch(e){}
-displayAuthForm(savedAuthPage,true);
+let initialPage='login';
+try{
+const saved=sessionStorage.getItem(AUTH_PAGE_KEY);
+if(!hasHandledInitialAuthState){
+initialPage='login';
+saveAuthPage('login');
+clearAuthDrafts();
+}else if(saved==='register'||saved==='forgot'||saved==='login'){
+initialPage=saved;
+}
+}catch(e){}
+displayAuthForm(initialPage);
+document.getElementById('authLoading').style.display='none';
+syncAuthLoadingVisibility();
 }
 }catch(err){
 console.error('Auth state error:',err);
 document.getElementById('authLoading').style.display='none';
 syncAuthLoadingVisibility();
-if(!hasHandledInitialAuthState){
-document.getElementById('loginScreen').style.display='flex';
+if(!currentUser){
 setAuthRefreshProtection(true);
-let savedAuthPage='login';
-try{savedAuthPage=sessionStorage.getItem(AUTH_PAGE_KEY)||'login'}catch(e){}
-displayAuthForm(savedAuthPage,true);
+document.getElementById('loginScreen').style.display='flex';
+displayAuthForm('login');
 }
 }finally{
 hasHandledInitialAuthState=true;
@@ -4835,177 +4805,202 @@ hasHandledInitialAuthState=true;
 }else{
 document.getElementById('authLoading').style.display='none';
 syncAuthLoadingVisibility();
-document.getElementById('loginScreen').style.display='flex';
 setAuthRefreshProtection(true);
-let savedAuthPage='login';
-try{savedAuthPage=sessionStorage.getItem(AUTH_PAGE_KEY)||'login'}catch(e){}
-displayAuthForm(savedAuthPage,true);
+document.getElementById('loginScreen').style.display='flex';
+displayAuthForm('login');
 }
 
-/* LOAD USER DATA */
-async function loadUserData(user){
-let doc=null;
-try{
-if(db){
-doc=await withTimeout(db.collection('users').doc(user.uid).get(),4000);
-}
-}catch(e){
-console.warn('Firestore read fallback:',e);
-}
+/* LOAD USER PROFILE */
+async function loadUserProfile(user){
+const fallbackName=user.displayName||user.email.split('@')[0];
+const fallbackPhoto=user.photoURL||'https://via.placeholder.com/100';
 
-if(doc && doc.exists){
-userData=doc.data()||{};
-}else{
 userData={
 uid:user.uid,
-name:user.displayName||user.email.split('@')[0],
+name:fallbackName,
 email:user.email,
-photoURL:user.photoURL||''
+photoURL:fallbackPhoto
 };
+
+renderProfileUI();
+
 try{
-if(db){
-db.collection('users').doc(user.uid).set({
-...userData,
-createdAt:firebase.firestore.FieldValue.serverTimestamp(),
+const doc=await withTimeout(db.collection('users').doc(user.uid).get(),3500);
+if(doc.exists){
+userData={...userData,...doc.data()};
+}else{
+await withTimeout(db.collection('users').doc(user.uid).set({
+uid:user.uid,
+name:fallbackName,
+email:user.email,
+photoURL:fallbackPhoto,
 lastActive:firebase.firestore.FieldValue.serverTimestamp(),
 role:'user'
-},{merge:true}).catch(()=>{});
+},{merge:true}),3500);
 }
-}catch(e){}
+renderProfileUI();
+}catch(e){
+console.error(e);
 }
 
 try{
-if(db && doc && doc.exists){
-db.collection('users').doc(user.uid).set({
+await withTimeout(db.collection('users').doc(user.uid).set({
 lastActive:firebase.firestore.FieldValue.serverTimestamp()
-},{merge:true}).catch(()=>{});
-}
+},{merge:true}),3000);
 }catch(e){}
+}
 
-document.getElementById('profileEmail').textContent=user.email;
-document.getElementById('profileUid').textContent=user.uid;
+function renderProfileUI(){
+const name=userData.name||currentUser.displayName||currentUser.email.split('@')[0];
+const photo=userData.photoURL||currentUser.photoURL||'https://via.placeholder.com/100';
+
+document.getElementById('profilePhoto').src=photo;
+document.getElementById('profileName').textContent=name;
+document.getElementById('profileEmail').textContent=currentUser.email;
+document.getElementById('profileUid').textContent=currentUser.uid;
 document.getElementById('accountType').textContent='Email & Password';
 
 syncQuickComposerAvatar();
 syncPostComposerUser();
 renderMeHub();
-subscribeUserStories();
+renderStoriesRow();
+applyLanguage();
 }
 
-async function logout(){
-if(storiesUnsubscribe){
-try{storiesUnsubscribe();}catch(e){}
-storiesUnsubscribe=null;
+/* APP PAGE NAVIGATION */
+function openPage(pageId,options={}){
+const validPage=ALLOWED_APP_PAGES.includes(pageId)?pageId:'homePage';
+const previousPage=currentAppPage;
+currentAppPage=validPage;
+
+if(!FULLSCREEN_APP_PAGES.includes(validPage)){
+uploadOriginPage=validPage;
 }
-userStoriesList=[];
-seenStoryIds=new Set();
+
+if(options.fromBack){
+if(appPageStack[appPageStack.length-1]!==validPage){
+appPageStack.push(validPage);
+}
+}else if(options.fromRestore){
+if(!Array.isArray(appPageStack)||!appPageStack.length){
+appPageStack=(validPage==='homePage')?['homePage']:['homePage',validPage];
+}else if(appPageStack[appPageStack.length-1]!==validPage){
+appPageStack.push(validPage);
+}
+}else{
+if(validPage==='homePage'){
 appPageStack=['homePage'];
-uploadOriginPage='homePage';
-syncUploadScrollLock(false);
-try{
+}else if(FULLSCREEN_APP_PAGES.includes(validPage)){
+const basePage=FULLSCREEN_APP_PAGES.includes(previousPage)?uploadOriginPage:previousPage;
+appPageStack=[basePage,validPage];
+}else{
+appPageStack=['homePage',validPage];
+}
 if(currentUser){
-sessionStorage.removeItem('flinko_page_'+currentUser.uid);
-sessionStorage.removeItem(getPageStackStorageKey(currentUser.uid));
+pushAppHistorySentinel();
 }
-}catch(e){}
-if(auth)await auth.signOut();
-}
-
-/* NAVIGATION */
-function showPage(pageId,opts={}){
-const {recordHistory=true}=opts;
-const targetPage=ALLOWED_APP_PAGES.includes(pageId)?pageId:'homePage';
-const isFullscreen=FULLSCREEN_APP_PAGES.includes(targetPage);
-
-if(!isFullscreen && targetPage!=='homePage'){
-uploadOriginPage=targetPage;
-}else if(targetPage==='homePage'){
-uploadOriginPage='homePage';
 }
 
 document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-const activeEl=document.getElementById(targetPage);
-if(activeEl)activeEl.classList.add('active');
-currentAppPage=targetPage;
+const activePageEl=document.getElementById(validPage);
+if(activePageEl)activePageEl.classList.add('active');
 
-const shell=document.getElementById('appScreen');
-if(shell)shell.classList.toggle('upload-fullscreen-mode',isFullscreen);
+const isFullscreen=FULLSCREEN_APP_PAGES.includes(validPage);
+const appShellEl=document.getElementById('appScreen');
+if(appShellEl){
+appShellEl.classList.toggle('upload-fullscreen-mode',isFullscreen);
+}
 syncUploadScrollLock(isFullscreen);
 
-document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
-document.querySelectorAll('.header-icon-btn').forEach(b=>b.classList.remove('active'));
+const navKeyMap={
+homePage:'home',
+shortPage:'short',
+uploadPage:'upload',
+friendPage:'friend',
+profilePage:'me'
+};
+const activeNavKey=navKeyMap[validPage]||(isFullscreen?'upload':'home');
 
-if(targetPage==='homePage'){
-document.querySelector('[data-nav="home"]')?.classList.add('active');
-}else if(targetPage==='shortPage'){
-document.querySelector('[data-nav="short"]')?.classList.add('active');
-}else if(targetPage==='uploadPage'||targetPage==='storyCreatePage'||targetPage==='postCreatePage'){
-document.querySelector('[data-nav="upload"]')?.classList.add('active');
-}else if(targetPage==='friendPage'){
-document.querySelector('[data-nav="friend"]')?.classList.add('active');
-}else if(targetPage==='profilePage'){
-document.querySelector('[data-nav="me"]')?.classList.add('active');
+document.querySelectorAll('.nav-btn').forEach(btn=>{
+btn.classList.toggle('active',btn.dataset.nav===activeNavKey);
+});
+
+document.querySelectorAll('.header-icon-btn').forEach(btn=>{
+const btnPageMap={search:'searchPage',notification:'notificationPage',inbox:'inboxPage'};
+btn.classList.toggle('active',btnPageMap[btn.dataset.topBtn]===validPage);
+});
+
+syncTopRightHeaderButtonForPage(validPage);
+
+if(validPage==='profilePage'){
+syncPostComposerUser();
 renderMeHub();
-}else if(targetPage==='searchPage'){
-document.querySelector('[data-top-btn="search"]')?.classList.add('active');
-}else if(targetPage==='notificationPage'){
-document.querySelector('[data-top-btn="notification"]')?.classList.add('active');
-}else if(targetPage==='inboxPage'){
-document.querySelector('[data-top-btn="inbox"]')?.classList.add('active');
 }
-
-syncTopRightHeaderButtonForPage(targetPage);
-if(targetPage==='homePage'){
-syncQuickComposerAvatar();
-renderStoriesRow();
-}
-
-if(targetPage==='homePage'){
-appPageStack=['homePage'];
-}else if(recordHistory){
-if(appPageStack[appPageStack.length-1]!==targetPage){
-appPageStack.push(targetPage);
-}
-pushAppHistorySentinel();
+if(validPage==='postCreatePage'){
+syncPostComposerUser();
+updatePostSubmitState();
 }
 
 saveAppPageStack();
 window.scrollTo({top:0,behavior:'instant'});
 }
 
-function openPage(pageId){
-showPage(pageId,{recordHistory:true});
+function stepBackInApp(fromPopstate=false){
+if(document.getElementById('storyViewerModal')?.classList.contains('open')){
+closeStoryViewer();
+if(fromPopstate&&currentUser)pushAppHistorySentinel();
+return;
 }
 
-function stepBackInApp(fromPopstate=false){
-let targetPage='homePage';
+if(currentAppPage==='postCreatePage'){
+if(!fromPopstate&&currentUser){
+ignoringAppPopstate=true;
+try{history.back();}catch(e){ignoringAppPopstate=false;}
+}
+openPage('uploadPage',{fromBack:true});
+return;
+}
 
 if(currentAppPage==='storyCreatePage'){
-targetPage='uploadPage';
-const idx=appPageStack.lastIndexOf('storyCreatePage');
-if(idx>0)appPageStack.splice(idx,1);
-if(!appPageStack.includes('uploadPage')){
-appPageStack.push('uploadPage');
+if(!fromPopstate&&currentUser){
+ignoringAppPopstate=true;
+try{history.back();}catch(e){ignoringAppPopstate=false;}
 }
-}else if(currentAppPage==='postCreatePage'){
-targetPage=uploadOriginPage||'homePage';
+openPage('uploadPage',{fromBack:true});
+return;
+}
+
+if(currentAppPage==='uploadPage'){
+const dest=FULLSCREEN_APP_PAGES.includes(uploadOriginPage)?'homePage':uploadOriginPage;
+if(!fromPopstate&&currentUser){
+ignoringAppPopstate=true;
+try{history.back();}catch(e){ignoringAppPopstate=false;}
+}
+openPage(dest,{fromBack:true});
+return;
+}
+
+if(currentAppPage==='homePage'){
+if(fromPopstate&&currentUser){
+pushAppHistorySentinel();
+}
+return;
+}
+
 if(appPageStack.length>1){
 appPageStack.pop();
-}
-}else if(appPageStack.length>1){
-appPageStack.pop();
-targetPage=appPageStack[appPageStack.length-1]||'homePage';
-}else{
-targetPage='homePage';
-appPageStack=['homePage'];
-}
-
-showPage(targetPage,{recordHistory:false});
-
-if(!fromPopstate && currentUser){
+const prev=appPageStack[appPageStack.length-1]||'homePage';
+if(!fromPopstate&&currentUser){
 ignoringAppPopstate=true;
-pushAppHistorySentinel();
-setTimeout(()=>{ignoringAppPopstate=false;},60);
+try{history.back();}catch(e){ignoringAppPopstate=false;}
+}
+openPage(prev,{fromBack:true});
+}else{
+if(!fromPopstate&&currentUser){
+ignoringAppPopstate=true;
+try{history.back();}catch(e){ignoringAppPopstate=false;}
+}
+openPage('homePage',{fromBack:true});
 }
 }
 
@@ -5013,101 +5008,158 @@ function handleBackAction(){
 stepBackInApp(false);
 }
 
-/* CUSTOM PULL TO REFRESH (APP PAGES) */
-(function initPullToRefresh(){
-const ptr=document.getElementById('ptrIndicator');
-const circle=document.getElementById('ptrCircle');
-const appContent=document.getElementById('appContent')||document.getElementById('appScreen');
-if(!ptr||!circle||!appContent)return;
-
-const circumference=2*Math.PI*10.5;
-circle.style.strokeDasharray=circumference;
-circle.style.strokeDashoffset=circumference;
-
-let startY=0;
-let pullDistance=0;
-let pulling=false;
-let refreshing=false;
-const maxPull=96;
-const triggerDistance=64;
-
-function resetPtrVisual(){
-pulling=false;
-pullDistance=0;
-ptr.style.opacity='0';
-ptr.style.top='-65px';
-ptr.classList.remove('ptr-refreshing');
-circle.style.strokeDashoffset=circumference;
-appContent.style.transition='transform .25s ease';
-appContent.style.transform='translateY(0px)';
+/* LOGOUT */
+async function logout(){
+if(storiesUnsubscribe){
+try{storiesUnsubscribe();}catch(e){}
+storiesUnsubscribe=null;
+}
+if(currentUser){
+try{
+sessionStorage.removeItem('flinko_page_'+currentUser.uid);
+sessionStorage.removeItem(getPageStackStorageKey(currentUser.uid));
+}catch(e){}
+}
+appPageStack=['homePage'];
+uploadOriginPage='homePage';
+syncUploadScrollLock(false);
+clearAllAuthInputs();
+clearAuthDrafts();
+saveAuthPage('login');
+if(auth)await auth.signOut();
+toast('Logged out');
 }
 
-window.addEventListener('touchstart',e=>{
-if(refreshing||!currentUser||FULLSCREEN_APP_PAGES.includes(currentAppPage))return;
-if(window.scrollY<=0 && e.touches.length===1){
+/* CUSTOM PULL TO REFRESH */
+(function initCustomPullToRefresh(){
+const ptr=document.getElementById('ptrIndicator');
+const circle=document.getElementById('ptrCircle');
+if(!ptr||!circle)return;
+
+const circumference=66;
+let startY=0;
+let isPulling=false;
+let isRefreshing=false;
+let pullDistance=0;
+const threshold=72;
+const maxPull=115;
+
+function isAnyModalOpen(){
+const langModal=document.getElementById('languageConfirm');
+const pickerModal=document.getElementById('customPickerModal');
+const storyModal=document.getElementById('storyViewerModal');
+return Boolean(
+(langModal&&getComputedStyle(langModal).display!=='none')||
+(pickerModal&&pickerModal.classList.contains('open'))||
+(storyModal&&storyModal.classList.contains('open'))
+);
+}
+
+function getActiveScrollTop(){
+const loginScreen=document.getElementById('loginScreen');
+if(loginScreen&&getComputedStyle(loginScreen).display!=='none'){
+return loginScreen.scrollTop||window.scrollY||document.documentElement.scrollTop||0;
+}
+return window.scrollY||document.documentElement.scrollTop||document.body.scrollTop||0;
+}
+
+function getPullTarget(){
+const loginScreen=document.getElementById('loginScreen');
+if(loginScreen&&getComputedStyle(loginScreen).display!=='none'){
+return document.getElementById('authCard')||loginScreen;
+}
+return document.getElementById('appContent')||document.getElementById('appScreen');
+}
+
+function setVisualPull(dist){
+const target=getPullTarget();
+if(dist<=0){
+ptr.style.opacity='0';
+ptr.style.top='-65px';
+circle.style.strokeDashoffset=circumference;
+if(target)target.style.transform='';
+return;
+}
+const progress=Math.min(dist/threshold,1);
+ptr.style.opacity=String(Math.min(progress*1.25,1));
+ptr.style.top=(-65+(dist*0.78))+'px';
+circle.style.strokeDashoffset=String(circumference-(progress*(circumference-18)));
+if(target)target.style.transform=`translateY(${dist*0.32}px)`;
+}
+
+document.addEventListener('touchstart',e=>{
+if(isRefreshing||e.touches.length!==1)return;
+if(isAnyModalOpen())return;
+if(FULLSCREEN_APP_PAGES.includes(currentAppPage))return;
+if(getActiveScrollTop()<=2){
 startY=e.touches[0].clientY;
-pulling=true;
-appContent.style.transition='none';
+isPulling=true;
+pullDistance=0;
 }
 },{passive:true});
 
-window.addEventListener('touchmove',e=>{
-if(!pulling||refreshing||!currentUser||FULLSCREEN_APP_PAGES.includes(currentAppPage))return;
-if(window.scrollY>0){
-resetPtrVisual();
+document.addEventListener('touchmove',e=>{
+if(!isPulling||isRefreshing||e.touches.length!==1)return;
+if(isAnyModalOpen())return;
+if(FULLSCREEN_APP_PAGES.includes(currentAppPage)){
+isPulling=false;
+pullDistance=0;
+setVisualPull(0);
 return;
 }
-
 const currentY=e.touches[0].clientY;
-const delta=currentY-startY;
+const deltaY=currentY-startY;
 
-if(delta>0){
-pullDistance=Math.min(delta*0.5,maxPull);
-const progress=Math.min(pullDistance/triggerDistance,1);
-const topPos=-65+(pullDistance*0.92);
-
-ptr.style.opacity=String(Math.min(progress*1.25,1));
-ptr.style.top=topPos+'px';
-circle.style.strokeDashoffset=circumference*(1-progress);
-appContent.style.transform=`translateY(${pullDistance*0.42}px)`;
-
+if(deltaY>0&&getActiveScrollTop()<=2){
+pullDistance=Math.min(deltaY*0.55,maxPull);
+setVisualPull(pullDistance);
 if(e.cancelable)e.preventDefault();
-}else if(pullDistance===0){
-pulling=false;
+}else{
+isPulling=false;
+pullDistance=0;
+setVisualPull(0);
 }
 },{passive:false});
 
-window.addEventListener('touchend',async()=>{
-if(!pulling||refreshing)return;
-pulling=false;
+document.addEventListener('touchend',()=>{
+if(!isPulling||isRefreshing)return;
+isPulling=false;
 
-if(pullDistance>=triggerDistance){
-refreshing=true;
+if(pullDistance>=threshold){
+isRefreshing=true;
+ptr.classList.add('ptr-refreshing');
 ptr.style.opacity='1';
 ptr.style.top='16px';
-ptr.classList.add('ptr-refreshing');
-appContent.style.transition='transform .22s ease';
-appContent.style.transform='translateY(34px)';
+const target=getPullTarget();
+if(target)target.style.transform='translateY(28px)';
 
-try{
-if(currentUser){
-await loadUserData(currentUser);
-}
-}catch(err){
-console.error('Pull refresh error:',err);
-}
-
+const onRefreshComplete=()=>{
 setTimeout(()=>{
-refreshing=false;
-resetPtrVisual();
-toast('রিফ্রেশ সম্পন্ন হয়েছে','success');
-},550);
+ptr.classList.remove('ptr-refreshing');
+setVisualPull(0);
+isRefreshing=false;
+const loginVisible=document.getElementById('loginScreen')&&getComputedStyle(document.getElementById('loginScreen')).display!=='none';
+if(loginVisible){
+authStatus('রিফ্রেশ সম্পন্ন হয়েছে','success');
 }else{
-resetPtrVisual();
+toast('রিফ্রেশ সম্পন্ন হয়েছে','success');
 }
-},{passive:true});
+},450);
+};
+
+if(currentUser&&db){
+loadUserProfile(currentUser).finally(onRefreshComplete);
+}else{
+onRefreshComplete();
+}
+}else{
+pullDistance=0;
+setVisualPull(0);
+}
+});
 })();
 
+displayAuthForm('login');
 applyLanguage();
 </script>
 </body>
