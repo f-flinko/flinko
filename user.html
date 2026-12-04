@@ -30,7 +30,7 @@ font-family:'Hind Siliguri',Poppins,sans-serif;
 button,input,select,textarea{font:inherit}
 button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 
-/* TIGHT CONNECTED FLINKO LOGO (F LOGO + linko) */
+/* TIGHT CONNECTED FLINKO LOGO (NEW LOGO + linko) */
 .flinko-logo-wrap{
 display:inline-flex;align-items:center;gap:0;vertical-align:middle;
 border:none;outline:none;background:transparent;box-shadow:none;
@@ -44,19 +44,17 @@ margin-right:-7px;
 .flinko-logo-box img.flinko-logo-img{
 width:100%;height:100%;object-fit:contain;display:block;
 border:none;outline:none;box-shadow:none;border-radius:0;
-mix-blend-mode:screen;
-filter:contrast(1.1) brightness(1.06) drop-shadow(0 0 12px #8a4dff66) drop-shadow(0 0 14px #19df9e44);
+mix-blend-mode:normal;
+filter:none;
 }
 .flinko-logo-box svg.flinko-logo-fallback{
 width:100%;height:100%;display:block;
-filter:drop-shadow(0 0 10px #8a4dff77) drop-shadow(0 0 12px #19df9e55);
 }
 .flinko-wordmark{
 margin-left:-1px;
 font-family:Poppins,sans-serif;font-weight:800;letter-spacing:-0.8px;line-height:1;
 background:linear-gradient(95deg,#c752ff 0%,#6c7bff 48%,#1ce3a6 100%);
 -webkit-background-clip:text;background-clip:text;color:transparent;
-filter:drop-shadow(0 0 10px #7d5cff44) drop-shadow(0 0 12px #19df9e33);
 }
 .brand .flinko-logo-wrap{
 justify-content:center;gap:0;
@@ -68,10 +66,11 @@ width:62px;height:62px;margin-right:-10px;
 font-size:36px;margin-left:-2px;
 }
 .auth-loading-brand .flinko-logo-box{
-width:54px;height:54px;margin-right:-8px;
+width:84px;height:84px;margin-right:0;
 }
-.auth-loading-brand .flinko-wordmark{
-font-size:30px;margin-left:-2px;
+.auth-loading-brand .flinko-logo-box img.flinko-logo-img{
+mix-blend-mode:normal;
+filter:none;
 }
 header .logo .flinko-logo-box{
 width:56px;height:56px;margin-right:-9px;
@@ -1438,29 +1437,22 @@ header .logo .flinko-wordmark{font-size:29px}
 
 <body class="auth-loading-active">
 
-<!-- SHARED FLINKO LOGO TEMPLATE (6695_2.jpg AS F + CONNECTED linko) -->
+<!-- SHARED FLINKO LOGO TEMPLATE (NEW LOGO + CONNECTED linko) -->
 <template id="flinkoLogoTpl">
 <span class="flinko-logo-wrap">
 <span class="flinko-logo-box" aria-hidden="true">
-<img class="flinko-logo-img" src="6695_2.jpg" alt="" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
-<svg class="flinko-logo-fallback" style="display:none" viewBox="0 0 64 64" fill="none">
-<defs>
-<linearGradient id="flTop6695" x1="16" y1="14" x2="52" y2="29" gradientUnits="userSpaceOnUse">
-<stop offset="0%" stop-color="#c44dff"/>
-<stop offset="52%" stop-color="#6c6aff"/>
-<stop offset="100%" stop-color="#18d8ff"/>
-</linearGradient>
-<linearGradient id="flBot6695" x1="22" y1="29" x2="42" y2="54" gradientUnits="userSpaceOnUse">
-<stop offset="0%" stop-color="#20d6ff"/>
-<stop offset="55%" stop-color="#14e2a6"/>
-<stop offset="100%" stop-color="#2bff7a"/>
-</linearGradient>
-</defs>
-<path d="M19 42L26 20C27.4 16 31.4 13.5 35.8 13.5H48L46.7 18.5H54L47 28L46 23H35.5C33.3 23 31.3 24.4 30.6 26.5L26.5 38.5L19 42Z" fill="url(#flTop6695)" stroke="#d8b8ff" stroke-width="1.1" stroke-linejoin="round"/>
-<path d="M26.5 38.5L30.8 26.8C31.6 24.6 33.6 23.2 36 23.2H44L42.2 30.8H34.5L33 35.8H40.5L25 53L28.3 40L26.5 38.5Z" fill="url(#flBot6695)" stroke="#9affdc" stroke-width="1.1" stroke-linejoin="round"/>
-</svg>
+<img class="flinko-logo-img" src="https://raw.githubusercontent.com/f-flinko/flinko/main/Flinko%20Logo.png" alt="">
 </span>
 <span class="flinko-wordmark">linko</span>
+</span>
+</template>
+
+<!-- LOADING LOGO TEMPLATE (IMAGE ONLY, NO TEXT) -->
+<template id="flinkoLoadingLogoTpl">
+<span class="flinko-logo-wrap">
+<span class="flinko-logo-box" aria-hidden="true">
+<img class="flinko-logo-img" src="https://raw.githubusercontent.com/f-flinko/flinko/main/Flinko%20Logo.png" alt="Flinko Logo">
+</span>
 </span>
 </template>
 
@@ -1526,7 +1518,7 @@ header .logo .flinko-wordmark{font-size:29px}
 </div>
 
 <div id="authLoading">
-<div class="auth-loading-brand"><span class="js-logo-slot"></span></div>
+<div class="auth-loading-brand"><span class="js-loading-logo-slot"></span></div>
 <div class="auth-spinner"></div>
 <p style="font-size:12px;color:#c5b4d9;margin-top:14px">Loading your account...</p>
 </div>
@@ -2416,6 +2408,8 @@ What's on your mind?
 <div id="toast" class="toast"></div>
 
 <script>
+const FLINKO_LOGO_URL = 'https://raw.githubusercontent.com/f-flinko/flinko/main/Flinko%20Logo.png';
+
 function syncAuthLoadingVisibility(){
 const loading=document.getElementById('authLoading');
 const isLoading=Boolean(loading && getComputedStyle(loading).display!=='none');
@@ -2430,13 +2424,23 @@ new Promise((_,reject)=>setTimeout(()=>reject(new Error('Request timeout')),ms))
 ]);
 }
 
-/* MOUNT FLINKO LOGO */
+/* MOUNT FLINKO LOGOS */
 (function mountFlinkoLogo(){
 try{
 const tpl=document.getElementById('flinkoLogoTpl');
-if(!tpl)return;
+if(tpl){
 document.querySelectorAll('.js-logo-slot').forEach(slot=>{
 slot.replaceChildren(tpl.content.cloneNode(true));
+});
+}
+const loadingTpl=document.getElementById('flinkoLoadingLogoTpl');
+if(loadingTpl){
+document.querySelectorAll('.js-loading-logo-slot').forEach(slot=>{
+slot.replaceChildren(loadingTpl.content.cloneNode(true));
+});
+}
+document.querySelectorAll('img.flinko-logo-img').forEach(img=>{
+img.src=FLINKO_LOGO_URL;
 });
 }catch(e){console.error('Logo mount error:',e)}
 })();
@@ -4712,21 +4716,30 @@ btn.disabled=true;
 authStatus('যাচাই করা হচ্ছে...','info');
 
 try{
-let existsInUsers=false;
+let accountExists=false;
 try{
-const snap=await withTimeout(db.collection('users').where('email','==',email).limit(1).get(),3500);
-existsInUsers=!snap.empty;
+const userSnap=await withTimeout(db.collection('users').where('email','==',email).limit(1).get(),4000);
+if(!userSnap.empty)accountExists=true;
 }catch(dbErr){
-console.error('Firestore email lookup error:',dbErr);
+console.error('User lookup error:',dbErr);
 }
 
-if(!existsInUsers && email!==ADMIN_EMAIL){
+if(!accountExists){
+try{
+const methods=await withTimeout(auth.fetchSignInMethodsForEmail(email),4000);
+if(Array.isArray(methods)&&methods.length>0)accountExists=true;
+}catch(authErr){
+console.error('Sign-in method check error:',authErr);
+}
+}
+
+if(!accountExists){
 authStatus('এই ইমেইল দিয়ে কোনো অ্যাকাউন্ট পাওয়া যায়নি। প্রথমে অ্যাকাউন্ট তৈরি করুন।','error');
 return;
 }
 
 authStatus('রিসেট লিংক পাঠানো হচ্ছে...','info');
-await auth.sendPasswordResetEmail(email);
+await withTimeout(auth.sendPasswordResetEmail(email),5000);
 clearAuthFormInputs('forgot');
 authStatus('রিসেট লিংক পাঠানো হয়েছে। ইমেইল ইনবক্স দেখুন।','success');
 }catch(e){
@@ -4741,31 +4754,133 @@ btn.disabled=false;
 }
 }
 
-/* LOAD USER PROFILE */
-async function loadUserProfile(user){
+/* AUTH STATE LISTENER */
+if(auth){
+auth.onAuthStateChanged(async user=>{
 try{
-const ref=db.collection('users').doc(user.uid);
-const doc=await withTimeout(ref.get(),2500);
+if(user){
+const isAdmin=await checkAndBlockAdminLogin(user);
+if(isAdmin){
+currentUser=null;
+document.getElementById('authLoading').style.display='none';
+syncAuthLoadingVisibility();
+document.getElementById('appScreen').style.display='none';
+document.getElementById('bottomNav').style.display='none';
+document.body.classList.remove('in-dashboard');
+setAuthRefreshProtection(true);
+document.getElementById('loginScreen').style.display='flex';
+let savedAuthPage='login';
+try{savedAuthPage=sessionStorage.getItem(AUTH_PAGE_KEY)||'login'}catch(e){}
+displayAuthForm(savedAuthPage,true);
+hasHandledInitialAuthState=true;
+return;
+}
 
-if(doc.exists){
-userData=doc.data()||{};
-ref.update({
-lastActive:firebase.firestore.FieldValue.serverTimestamp()
-}).catch(()=>{});
+currentUser=user;
+clearAllAuthInputs();
+clearAuthDrafts();
+setAuthRefreshProtection(false);
+document.getElementById('loginScreen').style.display='none';
+document.getElementById('authLoading').style.display='none';
+syncAuthLoadingVisibility();
+document.getElementById('appScreen').style.display='block';
+document.getElementById('bottomNav').style.display='grid';
+document.body.classList.add('in-dashboard');
+
+const initialPage=restoreAppPageStack(user.uid);
+showPage(initialPage,{recordHistory:false});
+pushAppHistorySentinel();
+await loadUserData(user);
 }else{
-userData={
-name:user.displayName||user.email.split('@')[0],
-email:user.email,
-photoURL:user.photoURL||''
-};
+currentUser=null;
+userData={};
+appPageStack=['homePage'];
+uploadOriginPage='homePage';
+syncUploadScrollLock(false);
+if(storiesUnsubscribe){
+try{storiesUnsubscribe();}catch(e){}
+storiesUnsubscribe=null;
+}
+userStoriesList=[];
+seenStoryIds=new Set();
+syncQuickComposerAvatar();
+renderMeHub();
+renderStoriesRow();
+document.getElementById('authLoading').style.display='none';
+syncAuthLoadingVisibility();
+document.getElementById('appScreen').style.display='none';
+document.getElementById('bottomNav').style.display='none';
+document.body.classList.remove('in-dashboard');
+setAuthRefreshProtection(true);
+document.getElementById('loginScreen').style.display='flex';
+let savedAuthPage='login';
+try{savedAuthPage=sessionStorage.getItem(AUTH_PAGE_KEY)||'login'}catch(e){}
+displayAuthForm(savedAuthPage,true);
+}
+}catch(err){
+console.error('Auth state error:',err);
+document.getElementById('authLoading').style.display='none';
+syncAuthLoadingVisibility();
+if(!hasHandledInitialAuthState){
+document.getElementById('loginScreen').style.display='flex';
+setAuthRefreshProtection(true);
+let savedAuthPage='login';
+try{savedAuthPage=sessionStorage.getItem(AUTH_PAGE_KEY)||'login'}catch(e){}
+displayAuthForm(savedAuthPage,true);
+}
+}finally{
+hasHandledInitialAuthState=true;
+}
+});
+}else{
+document.getElementById('authLoading').style.display='none';
+syncAuthLoadingVisibility();
+document.getElementById('loginScreen').style.display='flex';
+setAuthRefreshProtection(true);
+let savedAuthPage='login';
+try{savedAuthPage=sessionStorage.getItem(AUTH_PAGE_KEY)||'login'}catch(e){}
+displayAuthForm(savedAuthPage,true);
+}
+
+/* LOAD USER DATA */
+async function loadUserData(user){
+let doc=null;
+try{
+if(db){
+doc=await withTimeout(db.collection('users').doc(user.uid).get(),4000);
 }
 }catch(e){
+console.warn('Firestore read fallback:',e);
+}
+
+if(doc && doc.exists){
+userData=doc.data()||{};
+}else{
 userData={
+uid:user.uid,
 name:user.displayName||user.email.split('@')[0],
 email:user.email,
 photoURL:user.photoURL||''
 };
+try{
+if(db){
+db.collection('users').doc(user.uid).set({
+...userData,
+createdAt:firebase.firestore.FieldValue.serverTimestamp(),
+lastActive:firebase.firestore.FieldValue.serverTimestamp(),
+role:'user'
+},{merge:true}).catch(()=>{});
 }
+}catch(e){}
+}
+
+try{
+if(db && doc && doc.exists){
+db.collection('users').doc(user.uid).set({
+lastActive:firebase.firestore.FieldValue.serverTimestamp()
+},{merge:true}).catch(()=>{});
+}
+}catch(e){}
 
 document.getElementById('profileEmail').textContent=user.email;
 document.getElementById('profileUid').textContent=user.uid;
@@ -4774,30 +4889,10 @@ document.getElementById('accountType').textContent='Email & Password';
 syncQuickComposerAvatar();
 syncPostComposerUser();
 renderMeHub();
-renderStoriesRow();
-applyLanguage();
-}
-
-/* OPEN APP */
-function openApp(user){
-currentUser=user;
-document.body.classList.add('in-dashboard');
-setAuthRefreshProtection(false);
-authStatus('');
-document.getElementById('loginScreen').style.display='none';
-document.getElementById('appScreen').style.display='block';
-document.getElementById('bottomNav').style.display='grid';
-document.getElementById('authLoading').style.display='none';
-syncAuthLoadingVisibility();
-
 subscribeUserStories();
-
-const initialPage=restoreAppPageStack(user.uid);
-openPage(initialPage,{fromRestore:true});
-loadUserProfile(user);
 }
 
-function showLoginScreen(){
+async function logout(){
 if(storiesUnsubscribe){
 try{storiesUnsubscribe();}catch(e){}
 storiesUnsubscribe=null;
@@ -4807,259 +4902,213 @@ seenStoryIds=new Set();
 appPageStack=['homePage'];
 uploadOriginPage='homePage';
 syncUploadScrollLock(false);
-currentUser=null;
-document.body.classList.remove('in-dashboard');
-setAuthRefreshProtection(true);
-document.getElementById('appScreen').style.display='none';
-document.getElementById('bottomNav').style.display='none';
-document.getElementById('loginScreen').style.display='flex';
-document.getElementById('authLoading').style.display='none';
-syncAuthLoadingVisibility();
-
-let savedPage='login';
-try{savedPage=sessionStorage.getItem(AUTH_PAGE_KEY)||'login';}catch(e){}
-if(!['login','register','forgot'].includes(savedPage))savedPage='login';
-displayAuthForm(savedPage,true);
+try{
+if(currentUser){
+sessionStorage.removeItem('flinko_page_'+currentUser.uid);
+sessionStorage.removeItem(getPageStackStorageKey(currentUser.uid));
+}
+}catch(e){}
+if(auth)await auth.signOut();
 }
 
-/* AUTH STATE LISTENER */
-if(auth){
-auth.onAuthStateChanged(async function(user){
-if(user){
-const isAdmin=await checkAndBlockAdminLogin(user);
-if(isAdmin){
-showLoginScreen();
-return;
-}
-hasHandledInitialAuthState=true;
-openApp(user);
-}else{
-hasHandledInitialAuthState=true;
-showLoginScreen();
-}
-});
-}else{
-hasHandledInitialAuthState=true;
-showLoginScreen();
-}
+/* NAVIGATION */
+function showPage(pageId,opts={}){
+const {recordHistory=true}=opts;
+const targetPage=ALLOWED_APP_PAGES.includes(pageId)?pageId:'homePage';
+const isFullscreen=FULLSCREEN_APP_PAGES.includes(targetPage);
 
-/* PAGE NAVIGATION WITH HISTORY & BACK STACK */
-function applyPageDisplay(pageId){
-const targetPageId=ALLOWED_APP_PAGES.includes(pageId)?pageId:'homePage';
-currentAppPage=targetPageId;
+if(!isFullscreen && targetPage!=='homePage'){
+uploadOriginPage=targetPage;
+}else if(targetPage==='homePage'){
+uploadOriginPage='homePage';
+}
 
 document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-const activeEl=document.getElementById(targetPageId);
+const activeEl=document.getElementById(targetPage);
 if(activeEl)activeEl.classList.add('active');
+currentAppPage=targetPage;
 
-const isFullscreen=FULLSCREEN_APP_PAGES.includes(targetPageId);
-const appShell=document.getElementById('appScreen');
-if(appShell)appShell.classList.toggle('upload-fullscreen-mode',isFullscreen);
+const shell=document.getElementById('appScreen');
+if(shell)shell.classList.toggle('upload-fullscreen-mode',isFullscreen);
 syncUploadScrollLock(isFullscreen);
 
 document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
-const activeNavMap={
-homePage:'home',
-postCreatePage:'upload',
-storyCreatePage:'upload',
-shortPage:'short',
-uploadPage:'upload',
-friendPage:'friend',
-profilePage:'me'
-};
-const navKey=activeNavMap[targetPageId];
-if(navKey){
-const btn=document.querySelector(`.nav-btn[data-nav="${navKey}"]`);
-if(btn)btn.classList.add('active');
-}
-
 document.querySelectorAll('.header-icon-btn').forEach(b=>b.classList.remove('active'));
-const topBtnMap={
-searchPage:'search',
-notificationPage:'notification',
-inboxPage:'inbox'
-};
-const topKey=topBtnMap[targetPageId];
-if(topKey){
-const topBtn=document.querySelector(`.header-icon-btn[data-top-btn="${topKey}"]`);
-if(topBtn)topBtn.classList.add('active');
+
+if(targetPage==='homePage'){
+document.querySelector('[data-nav="home"]')?.classList.add('active');
+}else if(targetPage==='shortPage'){
+document.querySelector('[data-nav="short"]')?.classList.add('active');
+}else if(targetPage==='uploadPage'||targetPage==='storyCreatePage'||targetPage==='postCreatePage'){
+document.querySelector('[data-nav="upload"]')?.classList.add('active');
+}else if(targetPage==='friendPage'){
+document.querySelector('[data-nav="friend"]')?.classList.add('active');
+}else if(targetPage==='profilePage'){
+document.querySelector('[data-nav="me"]')?.classList.add('active');
+renderMeHub();
+}else if(targetPage==='searchPage'){
+document.querySelector('[data-top-btn="search"]')?.classList.add('active');
+}else if(targetPage==='notificationPage'){
+document.querySelector('[data-top-btn="notification"]')?.classList.add('active');
+}else if(targetPage==='inboxPage'){
+document.querySelector('[data-top-btn="inbox"]')?.classList.add('active');
 }
 
-syncTopRightHeaderButtonForPage(targetPageId);
+syncTopRightHeaderButtonForPage(targetPage);
+if(targetPage==='homePage'){
+syncQuickComposerAvatar();
+renderStoriesRow();
+}
+
+if(targetPage==='homePage'){
+appPageStack=['homePage'];
+}else if(recordHistory){
+if(appPageStack[appPageStack.length-1]!==targetPage){
+appPageStack.push(targetPage);
+}
+pushAppHistorySentinel();
+}
+
 saveAppPageStack();
 window.scrollTo({top:0,behavior:'instant'});
 }
 
-function openPage(pageId,opts={}){
-const targetPageId=ALLOWED_APP_PAGES.includes(pageId)?pageId:'homePage';
-const fromPopstate=Boolean(opts.fromPopstate);
-const fromRestore=Boolean(opts.fromRestore);
-
-if(targetPageId==='uploadPage'){
-if(!FULLSCREEN_APP_PAGES.includes(currentAppPage)){
-uploadOriginPage=currentAppPage||'homePage';
-}
-}else if(targetPageId==='storyCreatePage' || targetPageId==='postCreatePage'){
-if(currentAppPage!=='uploadPage' && !FULLSCREEN_APP_PAGES.includes(currentAppPage)){
-uploadOriginPage=currentAppPage||'homePage';
-}
-}
-
-if(!fromPopstate && !fromRestore){
-const prevPage=appPageStack[appPageStack.length-1];
-if(prevPage!==targetPageId){
-if(targetPageId==='homePage'){
-appPageStack=['homePage'];
-}else{
-appPageStack.push(targetPageId);
-}
-if(currentUser){
-pushAppHistorySentinel();
-}
-}
-}
-
-applyPageDisplay(targetPageId);
+function openPage(pageId){
+showPage(pageId,{recordHistory:true});
 }
 
 function stepBackInApp(fromPopstate=false){
+let targetPage='homePage';
+
+if(currentAppPage==='storyCreatePage'){
+targetPage='uploadPage';
+const idx=appPageStack.lastIndexOf('storyCreatePage');
+if(idx>0)appPageStack.splice(idx,1);
+if(!appPageStack.includes('uploadPage')){
+appPageStack.push('uploadPage');
+}
+}else if(currentAppPage==='postCreatePage'){
+targetPage=uploadOriginPage||'homePage';
 if(appPageStack.length>1){
 appPageStack.pop();
-const previousPage=appPageStack[appPageStack.length-1]||'homePage';
-applyPageDisplay(previousPage);
-return;
 }
-
-if(currentAppPage!=='homePage'){
+}else if(appPageStack.length>1){
+appPageStack.pop();
+targetPage=appPageStack[appPageStack.length-1]||'homePage';
+}else{
+targetPage='homePage';
 appPageStack=['homePage'];
-applyPageDisplay('homePage');
-return;
 }
 
-if(fromPopstate && currentUser){
+showPage(targetPage,{recordHistory:false});
+
+if(!fromPopstate && currentUser){
 ignoringAppPopstate=true;
 pushAppHistorySentinel();
+setTimeout(()=>{ignoringAppPopstate=false;},60);
 }
 }
 
 function handleBackAction(){
-if(!currentUser){
-showLoginScreen();
-return;
-}
-if(appPageStack.length>1 || currentAppPage!=='homePage'){
 stepBackInApp(false);
-try{history.back();}catch(e){}
-return;
-}
-openPage('homePage');
 }
 
-/* LOGOUT */
-async function logout(){
-clearAllAuthInputs();
-clearAuthDrafts();
-try{
-if(currentUser){
-sessionStorage.removeItem(getPageStackStorageKey(currentUser.uid));
-sessionStorage.removeItem('flinko_page_'+currentUser.uid);
-}
-}catch(e){}
-appPageStack=['homePage'];
-uploadOriginPage='homePage';
-currentAppPage='homePage';
-syncUploadScrollLock(false);
-if(auth)await auth.signOut();
-toast('লগ আউট হয়েছে','info');
-}
-
-/* REFRESH PAGE DATA */
-async function refreshAppData(){
-if(!currentUser)return;
-await loadUserProfile(currentUser);
-subscribeUserStories();
-applyLanguage();
-toast('রিফ্রেশ সম্পন্ন হয়েছে','success');
-}
-
-/* CUSTOM PULL-TO-REFRESH WITH PROGRESS RING */
+/* CUSTOM PULL TO REFRESH (APP PAGES) */
 (function initPullToRefresh(){
 const ptr=document.getElementById('ptrIndicator');
 const circle=document.getElementById('ptrCircle');
 const appContent=document.getElementById('appContent')||document.getElementById('appScreen');
-if(!ptr||!circle)return;
+if(!ptr||!circle||!appContent)return;
 
 const circumference=2*Math.PI*10.5;
 circle.style.strokeDasharray=circumference;
 circle.style.strokeDashoffset=circumference;
 
-let startY=0, pulling=false, refreshing=false, pullDist=0;
-const maxPull=92;
-const threshold=64;
+let startY=0;
+let pullDistance=0;
+let pulling=false;
+let refreshing=false;
+const maxPull=96;
+const triggerDistance=64;
 
-function resetPtr(){
+function resetPtrVisual(){
 pulling=false;
-pullDist=0;
-ptr.classList.remove('ptr-refreshing');
+pullDistance=0;
 ptr.style.opacity='0';
 ptr.style.top='-65px';
+ptr.classList.remove('ptr-refreshing');
 circle.style.strokeDashoffset=circumference;
-if(appContent)appContent.style.transform='translateY(0px)';
+appContent.style.transition='transform .25s ease';
+appContent.style.transform='translateY(0px)';
 }
 
 window.addEventListener('touchstart',e=>{
 if(refreshing||!currentUser||FULLSCREEN_APP_PAGES.includes(currentAppPage))return;
-if(window.scrollY<=2 && e.touches.length===1){
+if(window.scrollY<=0 && e.touches.length===1){
 startY=e.touches[0].clientY;
 pulling=true;
+appContent.style.transition='none';
 }
 },{passive:true});
 
 window.addEventListener('touchmove',e=>{
-if(!pulling||refreshing||FULLSCREEN_APP_PAGES.includes(currentAppPage))return;
-if(window.scrollY>2){resetPtr();return;}
+if(!pulling||refreshing||!currentUser||FULLSCREEN_APP_PAGES.includes(currentAppPage))return;
+if(window.scrollY>0){
+resetPtrVisual();
+return;
+}
 
-const dy=e.touches[0].clientY-startY;
-if(dy>0){
-pullDist=Math.min(dy*0.48,maxPull);
-const progress=Math.min(pullDist/threshold,1);
+const currentY=e.touches[0].clientY;
+const delta=currentY-startY;
+
+if(delta>0){
+pullDistance=Math.min(delta*0.5,maxPull);
+const progress=Math.min(pullDistance/triggerDistance,1);
+const topPos=-65+(pullDistance*0.92);
 
 ptr.style.opacity=String(Math.min(progress*1.25,1));
-ptr.style.top=(-48+pullDist*0.76)+'px';
-circle.style.strokeDashoffset=String(circumference*(1-progress));
-if(appContent)appContent.style.transform=`translateY(${pullDist*0.35}px)`;
-}else{
-resetPtr();
+ptr.style.top=topPos+'px';
+circle.style.strokeDashoffset=circumference*(1-progress);
+appContent.style.transform=`translateY(${pullDistance*0.42}px)`;
+
+if(e.cancelable)e.preventDefault();
+}else if(pullDistance===0){
+pulling=false;
 }
-},{passive:true});
+},{passive:false});
 
 window.addEventListener('touchend',async()=>{
 if(!pulling||refreshing)return;
 pulling=false;
 
-if(pullDist>=threshold){
+if(pullDistance>=triggerDistance){
 refreshing=true;
-ptr.classList.add('ptr-refreshing');
 ptr.style.opacity='1';
 ptr.style.top='16px';
-circle.style.strokeDashoffset=String(circumference*0.28);
-if(appContent)appContent.style.transform='translateY(24px)';
+ptr.classList.add('ptr-refreshing');
+appContent.style.transition='transform .22s ease';
+appContent.style.transform='translateY(34px)';
 
 try{
-await refreshAppData();
-}catch(e){
-console.error('Pull refresh error:',e);
-}finally{
+if(currentUser){
+await loadUserData(currentUser);
+}
+}catch(err){
+console.error('Pull refresh error:',err);
+}
+
 setTimeout(()=>{
 refreshing=false;
-resetPtr();
-},320);
-}
+resetPtrVisual();
+toast('রিফ্রেশ সম্পন্ন হয়েছে','success');
+},550);
 }else{
-resetPtr();
+resetPtrVisual();
 }
-});
+},{passive:true});
 })();
+
+applyLanguage();
 </script>
 </body>
 </html>
