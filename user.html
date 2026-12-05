@@ -923,17 +923,24 @@ aspect-ratio:1 / 1;
 .post-media-item img{
 width:100%;height:100%;object-fit:cover;display:block;
 }
+/* SLEEK, UNBLURRED +N OVERLAY ON 4TH IMAGE */
 .post-media-more-overlay{
 position:absolute;inset:0;
-background:rgba(12,10,16,0.68);
-backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+background:rgba(10,8,14,0.22);
 display:flex;align-items:center;justify-content:center;
-color:#ffffff;
-font-family:Poppins,'Hind Siliguri',sans-serif;
-font-size:28px;font-weight:800;
-letter-spacing:-0.5px;
-text-shadow:0 4px 16px rgba(0,0,0,0.75);
 pointer-events:none;
+}
+.post-media-more-badge{
+display:inline-flex;align-items:center;justify-content:center;
+min-width:44px;height:28px;padding:0 11px;
+border-radius:999px;
+background:linear-gradient(165deg,rgba(154,32,56,0.78),rgba(24,22,30,0.88));
+border:1px solid rgba(255,212,90,0.58);
+box-shadow:0 4px 14px rgba(0,0,0,0.55),inset 0 1px 0 rgba(255,255,255,0.14);
+color:#fff2c2;
+font-family:Poppins,'Hind Siliguri',sans-serif;
+font-size:13.5px;font-weight:600;
+letter-spacing:0.3px;line-height:1;
 }
 .post-media-remove{
 position:absolute;top:6px;right:6px;z-index:2;
@@ -1342,7 +1349,6 @@ filter:drop-shadow(0 0 7px rgba(255,140,165,0.42)) drop-shadow(0 0 9px rgba(189,
 width:30px;height:30px;border-radius:50%;border:0;background:transparent;
 color:#ffd45a;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
 }
-/* Ensure Language button exists exclusively inside Me page */
 #profilePage .me-language-item{display:flex}
 body > .me-language-item,
 .page:not(#profilePage) .me-language-item{display:none !important}
@@ -1389,46 +1395,16 @@ box-shadow:inset 0 1px 0 rgba(255,205,216,0.32),0 3px 10px rgba(0,0,0,0.42);
 .nav-btn.active b{
 color:#ffffff;filter:drop-shadow(0 0 6px rgba(255,255,255,0.35))
 }
-.nav-btn[data-nav="home"] b svg{
-width:26px;height:26px;
-transition:transform .2s ease,filter .2s ease;
-}
-.nav-btn[data-nav="home"].active b svg{
-transform:scale(1.05);
-filter:drop-shadow(0 0 8px rgba(255,140,165,0.55)) drop-shadow(0 0 10px rgba(189,117,255,0.32));
-}
-.nav-btn[data-nav="short"] b svg{
-width:25px;height:25px;
-transition:transform .2s ease,filter .2s ease;
-}
-.nav-btn[data-nav="short"].active b svg{
-transform:scale(1.05);
-filter:drop-shadow(0 0 8px rgba(255,140,165,0.55)) drop-shadow(0 0 10px rgba(189,117,255,0.32));
-}
-.nav-btn[data-nav="upload"] b svg{
-width:25px;height:25px;
-transition:transform .2s ease,filter .2s ease;
-}
-.nav-btn[data-nav="upload"].active b svg{
-transform:scale(1.05);
-filter:drop-shadow(0 0 8px rgba(255,140,165,0.55)) drop-shadow(0 0 10px rgba(189,117,255,0.32));
-}
-.nav-btn[data-nav="friend"] b svg{
-width:27px;height:25px;
-transition:transform .2s ease,filter .2s ease;
-}
-.nav-btn[data-nav="friend"].active b svg{
-transform:scale(1.05);
-filter:drop-shadow(0 0 8px rgba(255,140,165,0.55)) drop-shadow(0 0 10px rgba(189,117,255,0.32));
-}
-.nav-btn[data-nav="me"] b svg{
-width:26px;height:26px;
-transition:transform .2s ease,filter .2s ease;
-}
-.nav-btn[data-nav="me"].active b svg{
-transform:scale(1.05);
-filter:drop-shadow(0 0 8px rgba(255,140,165,0.55)) drop-shadow(0 0 10px rgba(189,117,255,0.32));
-}
+.nav-btn[data-nav="home"] b svg{width:26px;height:26px;transition:transform .2s ease,filter .2s ease}
+.nav-btn[data-nav="home"].active b svg{transform:scale(1.05);filter:drop-shadow(0 0 8px rgba(255,140,165,0.55)) drop-shadow(0 0 10px rgba(189,117,255,0.32))}
+.nav-btn[data-nav="short"] b svg{width:25px;height:25px;transition:transform .2s ease,filter .2s ease}
+.nav-btn[data-nav="short"].active b svg{transform:scale(1.05);filter:drop-shadow(0 0 8px rgba(255,140,165,0.55)) drop-shadow(0 0 10px rgba(189,117,255,0.32))}
+.nav-btn[data-nav="upload"] b svg{width:25px;height:25px;transition:transform .2s ease,filter .2s ease}
+.nav-btn[data-nav="upload"].active b svg{transform:scale(1.05);filter:drop-shadow(0 0 8px rgba(255,140,165,0.55)) drop-shadow(0 0 10px rgba(189,117,255,0.32))}
+.nav-btn[data-nav="friend"] b svg{width:27px;height:25px;transition:transform .2s ease,filter .2s ease}
+.nav-btn[data-nav="friend"].active b svg{transform:scale(1.05);filter:drop-shadow(0 0 8px rgba(255,140,165,0.55)) drop-shadow(0 0 10px rgba(189,117,255,0.32))}
+.nav-btn[data-nav="me"] b svg{width:26px;height:26px;transition:transform .2s ease,filter .2s ease}
+.nav-btn[data-nav="me"].active b svg{transform:scale(1.05);filter:drop-shadow(0 0 8px rgba(255,140,165,0.55)) drop-shadow(0 0 10px rgba(189,117,255,0.32))}
 .nav-btn:active{transform:scale(.94)}
 
 /* NORMAL APP TOAST */
@@ -1481,7 +1457,6 @@ header .logo .flinko-wordmark{font-size:29px}
 
 <body class="auth-loading-active">
 
-<!-- SHARED FLINKO LOGO TEMPLATE (NEW LOGO + CONNECTED linko) -->
 <template id="flinkoLogoTpl">
 <span class="flinko-logo-wrap">
 <span class="flinko-logo-box" aria-hidden="true">
@@ -1491,7 +1466,6 @@ header .logo .flinko-wordmark{font-size:29px}
 </span>
 </template>
 
-<!-- LOADING LOGO TEMPLATE (IMAGE ONLY, NO TEXT) -->
 <template id="flinkoLoadingLogoTpl">
 <span class="flinko-logo-wrap">
 <span class="flinko-logo-box" aria-hidden="true">
@@ -1500,7 +1474,6 @@ header .logo .flinko-wordmark{font-size:29px}
 </span>
 </template>
 
-<!-- PULL TO REFRESH INDICATOR -->
 <div id="ptrIndicator" class="ptr-indicator">
 <svg class="ptr-svg" viewBox="0 0 36 36">
 <circle id="ptrCircle" class="ptr-circle" cx="18" cy="18" r="10.5"></circle>
@@ -1523,7 +1496,6 @@ header .logo .flinko-wordmark{font-size:29px}
 </div>
 </div>
 
-<!-- CUSTOM PICKER MODAL MATCHED TO APP GLASS THEME -->
 <div id="customPickerModal" class="picker-modal-backdrop" onclick="handlePickerBackdropClick(event)">
 <div class="picker-modal-card" role="dialog" aria-modal="true" aria-labelledby="pickerModalTitle">
 <div class="picker-modal-header">
@@ -1534,7 +1506,6 @@ header .logo .flinko-wordmark{font-size:29px}
 </div>
 </div>
 
-<!-- FULLSCREEN STORY VIEWER -->
 <div id="storyViewerModal" class="story-viewer-backdrop" onclick="if(event.target===this)closeStoryViewer()">
 <div>
 <div class="story-progress-bars" id="storyProgressBars"></div>
@@ -1567,7 +1538,6 @@ header .logo .flinko-wordmark{font-size:29px}
 <p style="font-size:12px;color:#c5b4d9;margin-top:14px">Loading your account...</p>
 </div>
 
-<!-- LOGIN & MULTI-STEP REGISTER -->
 <div id="loginScreen" class="screen" style="display:none">
 <div class="brand" id="authBrandHeader">
 <h1><span class="js-logo-slot"></span></h1>
@@ -1600,7 +1570,6 @@ header .logo .flinko-wordmark{font-size:29px}
 <button class="auth-secondary" onclick="showRegisterForm()">Create New Account</button>
 </div>
 
-<!-- 5-STEP ACCOUNT CREATE WIZARD -->
 <div id="registerForm" style="display:none">
 <div class="step-brand-title"><span class="js-logo-slot"></span></div>
 
@@ -1612,7 +1581,6 @@ header .logo .flinko-wordmark{font-size:29px}
 <div class="step-dot" data-step-dot="5">5</div>
 </div>
 
-<!-- Step 1: First Name and Last Name (PASAPASI) -->
 <div id="regStep1" class="reg-step-panel">
 <div class="step-heading" id="stepHeading1">Step 1: Personal Information</div>
 <div class="step-grid-2">
@@ -1631,7 +1599,6 @@ header .logo .flinko-wordmark{font-size:29px}
 </div>
 </div>
 
-<!-- Step 2: Date of Birth and Gender -->
 <div id="regStep2" class="reg-step-panel" style="display:none">
 <div class="step-heading" id="stepHeading2">Step 2: Date of Birth &amp; Gender</div>
 <label class="step-label" for="dobDayPickerBtn">Date of Birth</label>
@@ -1698,7 +1665,6 @@ header .logo .flinko-wordmark{font-size:29px}
 </div>
 </div>
 
-<!-- Step 3: Email Address -->
 <div id="regStep3" class="reg-step-panel" style="display:none">
 <div class="step-heading" id="stepHeading3">Step 3: Email Address</div>
 <label class="step-label" for="registerEmail">Email Address</label>
@@ -1710,7 +1676,6 @@ header .logo .flinko-wordmark{font-size:29px}
 </div>
 </div>
 
-<!-- Step 4: Password and Re-type Password -->
 <div id="regStep4" class="reg-step-panel" style="display:none">
 <div class="step-heading" id="stepHeading4">Step 4: Password</div>
 <label class="step-label" for="registerPassword">Password</label>
@@ -1743,7 +1708,6 @@ header .logo .flinko-wordmark{font-size:29px}
 </div>
 </div>
 
-<!-- Step 5: Review your information -->
 <div id="regStep5" class="reg-step-panel" style="display:none">
 <div class="step-heading" id="stepHeading5">Step 5: Review your information</div>
 
@@ -1806,7 +1770,6 @@ header .logo .flinko-wordmark{font-size:29px}
 </div>
 </div>
 
-<!-- APP -->
 <div id="appScreen" class="app-shell" style="display:none">
 <header>
 <div class="logo"><span class="js-logo-slot"></span></div>
@@ -1860,7 +1823,6 @@ header .logo .flinko-wordmark{font-size:29px}
 </header>
 
 <div id="appContent" class="app-content">
-<!-- HOME DASHBOARD -->
 <main id="homePage" class="page active">
 <div class="quick-composer-bar" role="group" aria-label="Quick post">
 <button type="button" class="quick-composer-avatar" id="quickComposerAvatarBtn" onclick="openPage('profilePage')" aria-label="Me">
@@ -1878,7 +1840,6 @@ What's on your mind?
 </section>
 </main>
 
-<!-- DEDICATED CREATE POST PAGE -->
 <main id="postCreatePage" class="page">
 <div class="post-composer-screen">
 <div class="post-top-header">
@@ -2020,7 +1981,6 @@ What's on your mind?
 </div>
 </main>
 
-<!-- DEDICATED ADD STORY PAGE (TEXT & GALLERY OPTIONS) -->
 <main id="storyCreatePage" class="page">
 <div class="topline upload-topline">
 <button type="button" class="back upload-back-circle" onclick="handleBackAction()" aria-label="Back">
@@ -2085,7 +2045,6 @@ What's on your mind?
 </div>
 </main>
 
-<!-- SEARCH -->
 <main id="searchPage" class="page">
 <div class="topline"><button class="back" onclick="handleBackAction()" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="appBackGradSearch" x1="4" y1="4" x2="20" y2="20" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffd45a"/><stop offset="52%" stop-color="#ff7b93"/><stop offset="100%" stop-color="#bd75ff"/></linearGradient></defs><path d="M19 12H5" stroke="url(#appBackGradSearch)"/><path d="m12 19-7-7 7-7" stroke="url(#appBackGradSearch)"/></svg></button><h2>Search</h2></div>
 <div class="card">
@@ -2094,25 +2053,21 @@ What's on your mind?
 </div>
 </main>
 
-<!-- NOTIFICATION -->
 <main id="notificationPage" class="page">
 <div class="topline"><button class="back" onclick="handleBackAction()" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="appBackGradNotif" x1="4" y1="4" x2="20" y2="20" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffd45a"/><stop offset="52%" stop-color="#ff7b93"/><stop offset="100%" stop-color="#bd75ff"/></linearGradient></defs><path d="M19 12H5" stroke="url(#appBackGradNotif)"/><path d="m12 19-7-7 7-7" stroke="url(#appBackGradNotif)"/></svg></button><h2>Notifications</h2></div>
 <div class="card"><div class="empty">No notifications yet.</div></div>
 </main>
 
-<!-- INBOX -->
 <main id="inboxPage" class="page">
 <div class="topline"><button class="back" onclick="handleBackAction()" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="appBackGradInbox" x1="4" y1="4" x2="20" y2="20" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffd45a"/><stop offset="52%" stop-color="#ff7b93"/><stop offset="100%" stop-color="#bd75ff"/></linearGradient></defs><path d="M19 12H5" stroke="url(#appBackGradInbox)"/><path d="m12 19-7-7 7-7" stroke="url(#appBackGradInbox)"/></svg></button><h2>Inbox</h2></div>
 <div class="card"><div class="empty">No messages yet.</div></div>
 </main>
 
-<!-- SHORT -->
 <main id="shortPage" class="page">
 <div class="topline"><button class="back" onclick="handleBackAction()" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="appBackGradShort" x1="4" y1="4" x2="20" y2="20" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffd45a"/><stop offset="52%" stop-color="#ff7b93"/><stop offset="100%" stop-color="#bd75ff"/></linearGradient></defs><path d="M19 12H5" stroke="url(#appBackGradShort)"/><path d="m12 19-7-7 7-7" stroke="url(#appBackGradShort)"/></svg></button><h2>Short</h2></div>
 <div class="card"><div class="empty">No shorts yet.</div></div>
 </main>
 
-<!-- UPLOAD -->
 <main id="uploadPage" class="page">
 <div class="topline upload-topline">
 <button type="button" class="back upload-back-circle" onclick="handleBackAction()" aria-label="Back">
@@ -2226,13 +2181,11 @@ What's on your mind?
 </div>
 </main>
 
-<!-- FRIEND -->
 <main id="friendPage" class="page">
 <div class="topline"><button class="back" onclick="handleBackAction()" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="appBackGradFriend" x1="4" y1="4" x2="20" y2="20" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffd45a"/><stop offset="52%" stop-color="#ff7b93"/><stop offset="100%" stop-color="#bd75ff"/></linearGradient></defs><path d="M19 12H5" stroke="url(#appBackGradFriend)"/><path d="m12 19-7-7 7-7" stroke="url(#appBackGradFriend)"/></svg></button><h2>Friend</h2></div>
 <div class="card"><div class="empty">No friends list yet.</div></div>
 </main>
 
-<!-- ME PAGE (MATCHED TO APP CRIMSON-GOLD-PURPLE COLOUR THEME) -->
 <main id="profilePage" class="page">
 <div class="me-hub-wrap">
 <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
@@ -2462,7 +2415,6 @@ new Promise((_,reject)=>setTimeout(()=>reject(new Error('Request timeout')),ms))
 ]);
 }
 
-/* MOUNT FLINKO LOGOS */
 (function mountFlinkoLogo(){
 try{
 const tpl=document.getElementById('flinkoLogoTpl');
@@ -2483,16 +2435,13 @@ img.src=FLINKO_LOGO_URL;
 }catch(e){console.error('Logo mount error:',e)}
 })();
 
-/* DYNAMIC DOB DAY COUNT BY MONTH & YEAR */
 function getDaysInMonth(yearStr, monthStr){
 const monthNum=Number(monthStr);
 if(!monthNum||monthNum<1||monthNum>12)return 31;
-
 const yearNum=Number(yearStr);
 if(yearNum&&Number.isInteger(yearNum)){
 return new Date(yearNum,monthNum,0).getDate();
 }
-
 if(monthNum===2)return 29;
 if([4,6,9,11].includes(monthNum))return 30;
 return 31;
@@ -2503,10 +2452,8 @@ const daySel=document.getElementById('dobDay');
 const monthSel=document.getElementById('dobMonth');
 const yearSel=document.getElementById('dobYear');
 if(!daySel)return;
-
 const maxDays=getDaysInMonth(yearSel?.value||'',monthSel?.value||'');
 const previousDay=preserveSelected?String(daySel.value||''):'';
-
 const placeholderOpt=daySel.options[0];
 daySel.innerHTML='';
 if(placeholderOpt){
@@ -2517,7 +2464,6 @@ defOpt.value='';
 defOpt.textContent='Day';
 daySel.appendChild(defOpt);
 }
-
 for(let d=1;d<=maxDays;d++){
 const v=String(d).padStart(2,'0');
 const opt=document.createElement('option');
@@ -2525,17 +2471,14 @@ opt.value=v;
 opt.textContent=v;
 daySel.appendChild(opt);
 }
-
 if(previousDay&&Number(previousDay)<=maxDays){
 daySel.value=previousDay;
 }else{
 daySel.value='';
 }
-
 syncCustomPickerTrigger('dobDay');
 }
 
-/* POPULATE DOB DAY & YEAR OPTIONS */
 (function populateDobSelects(){
 try{
 const yearSel=document.getElementById('dobYear');
@@ -2552,7 +2495,6 @@ updateDobDayOptions(false);
 }catch(e){console.error('DOB populate error:',e)}
 })();
 
-/* CUSTOM APP-MATCHED PICKER FOR SELECT ELEMENTS (DAY, MONTH, YEAR, GENDER) */
 const PICKER_CONFIG={
 dobDay:{titleBn:'দিন নির্বাচন করুন',titleEn:'Select Day'},
 dobMonth:{titleBn:'মাস নির্বাচন করুন',titleEn:'Select Month'},
@@ -2574,11 +2516,9 @@ function syncCustomPickerTrigger(selectId){
 const select=document.getElementById(selectId);
 const trigger=document.getElementById(selectId+'PickerBtn')||pickerTriggers.get(selectId);
 if(!select||!trigger)return;
-
 select.classList.add('native-select-hidden');
 select.setAttribute('tabindex','-1');
 select.setAttribute('aria-hidden','true');
-
 const selectedOpt=Array.from(select.options).find(o=>o.value===select.value)||select.options[select.selectedIndex]||select.options[0];
 const value=select.value||'';
 const label=selectedOpt?getSelectOptionLabel(selectedOpt):'';
@@ -2605,27 +2545,21 @@ const modal=document.getElementById('customPickerModal');
 const list=document.getElementById('pickerOptionsList');
 const titleEl=document.getElementById('pickerModalTitle');
 if(!select||!modal||!list||!titleEl)return;
-
 activePickerSelectId=selectId;
 const cfg=PICKER_CONFIG[selectId]||{};
 titleEl.textContent=currentLanguage==='bn'?(cfg.titleBn||'নির্বাচন করুন'):(cfg.titleEn||'Select');
-
 list.innerHTML='';
 list.scrollTop=0;
-
 Array.from(select.options).forEach(opt=>{
 const btn=document.createElement('button');
 btn.type='button';
 const isSelected=opt.value===select.value;
 btn.className='picker-option-card'+(isSelected?' selected':'');
-
 const txt=document.createElement('span');
 txt.textContent=getSelectOptionLabel(opt);
-
 const radio=document.createElement('span');
 radio.className='picker-radio';
 radio.setAttribute('aria-hidden','true');
-
 btn.append(txt,radio);
 btn.onclick=()=>{
 select.value=opt.value;
@@ -2642,10 +2576,8 @@ closeCustomPicker();
 };
 list.appendChild(btn);
 });
-
 const trigger=document.getElementById(selectId+'PickerBtn')||pickerTriggers.get(selectId);
 if(trigger)trigger.classList.add('open');
-
 modal.classList.add('open');
 if(!pickerPushedHistory){
 try{
@@ -2653,7 +2585,6 @@ history.pushState({flinkoPickerOpen:true,flinkoAuthPage:currentAuthPage},'',loca
 pickerPushedHistory=true;
 }catch(e){pickerPushedHistory=false;}
 }
-
 requestAnimationFrame(()=>{
 const selectedCard=list.querySelector('.picker-option-card.selected');
 if(selectedCard){
@@ -2671,12 +2602,10 @@ const trigger=document.getElementById(activePickerSelectId+'PickerBtn')||pickerT
 if(trigger)trigger.classList.remove('open');
 activePickerSelectId=null;
 }
-
 if(fromPopstate){
 pickerPushedHistory=false;
 return;
 }
-
 if(pickerPushedHistory){
 pickerPushedHistory=false;
 closingPickerFromHistory=true;
@@ -2695,27 +2624,22 @@ closeCustomPicker();
 const modal=document.getElementById('customPickerModal');
 const list=document.getElementById('pickerOptionsList');
 if(!modal||!list)return;
-
 let listTouchStartY=0;
-
 list.addEventListener('touchstart',e=>{
 if(e.touches.length===1){
 listTouchStartY=e.touches[0].clientY;
 }
 },{passive:true});
-
 list.addEventListener('touchmove',e=>{
 if(e.touches.length!==1)return;
 e.stopPropagation();
 const deltaY=e.touches[0].clientY-listTouchStartY;
 const atTop=list.scrollTop<=0;
 const atBottom=list.scrollTop+list.clientHeight>=list.scrollHeight-1;
-
 if((atTop&&deltaY>0)||(atBottom&&deltaY<0)){
 if(e.cancelable)e.preventDefault();
 }
 },{passive:false});
-
 modal.addEventListener('touchmove',e=>{
 if(!e.target.closest('#pickerOptionsList')&&e.cancelable){
 e.preventDefault();
@@ -2772,7 +2696,6 @@ syncAllCustomPickers();
 
 const ADMIN_EMAIL = 'rakib782007@gmail.com';
 
-/* AUTH PAGE REFRESH PROTECTION */
 const AUTH_PAGE_KEY='flinko_auth_page';
 const AUTH_DRAFT_KEY='flinko_auth_drafts';
 const AUTH_REG_STEP_KEY='flinko_reg_step';
@@ -2797,7 +2720,6 @@ return (s>=1&&s<=5)?s:1;
 }catch(e){return 1}
 }
 
-/* AUTH INPUT REFRESH SAVE SYSTEM */
 const AUTH_PAGE_INPUTS={
 login:['loginEmail','loginPassword'],
 register:['registerFirstName','registerLastName','registerDob','dobDay','dobMonth','dobYear','registerGender','registerEmail','registerPassword','confirmPassword'],
@@ -2914,7 +2836,6 @@ function clearAllAuthInputs(){
 Object.keys(AUTH_PAGE_INPUTS).forEach(clearAuthFormInputs);
 }
 
-/* EMAIL CHARACTER FILTER (ENGLISH LETTERS, 0-9, DOT & @ ONLY) */
 const EMAIL_INPUT_IDS=new Set(['loginEmail','registerEmail','forgotEmail']);
 const EMAIL_FILTER_REGEX=/[^A-Za-z0-9.@]/g;
 
@@ -2931,7 +2852,6 @@ if(!input)return;
 const raw=input.value;
 const filtered=filterFn(raw);
 if(raw===filtered)return;
-
 const selStart=typeof input.selectionStart==='number'?input.selectionStart:raw.length;
 const removedBeforeCursor=filterFn(raw.slice(0,selStart)).length;
 input.value=filtered;
@@ -2963,7 +2883,6 @@ saveAuthDraft(page);
 });
 });
 
-/* CENTRAL FULL-APP LANGUAGE SYSTEM (EN <-> BN, USER CONTENT EXCLUDED) */
 const APP_LANGUAGE_STORAGE_KEY='flinko_language';
 
 function readInitialAppLanguage(){
@@ -3172,17 +3091,9 @@ function replaceTrimmedToken(fullValue, lookupMap) {
   return mapped ? `${lead}${mapped}${trail}` : str;
 }
 
-function translateToEnglish(value) {
-  return replaceTrimmedToken(value, bnToEnMap);
-}
-
-function translateToBangla(value) {
-  return replaceTrimmedToken(value, enToBnMap);
-}
-
-function translateByCurrentLanguage(value) {
-  return currentLanguage === 'bn' ? translateToBangla(value) : translateToEnglish(value);
-}
+function translateToEnglish(value) { return replaceTrimmedToken(value, bnToEnMap); }
+function translateToBangla(value) { return replaceTrimmedToken(value, enToBnMap); }
+function translateByCurrentLanguage(value) { return currentLanguage === 'bn' ? translateToBangla(value) : translateToEnglish(value); }
 
 const originalTextNodes = new WeakMap();
 const originalAttributes = new WeakMap();
@@ -3211,7 +3122,6 @@ function syncTopRightHeaderButtonForPage(pageId) {
   const btn = document.getElementById('headerRightActionBtn');
   const svg = document.getElementById('headerRightActionSvg');
   if (!btn || !svg) return;
-
   const isMePage = (pageId === 'profilePage');
   if (isMePage) {
     const settingsLabel = translateByCurrentLanguage('Settings');
@@ -3328,7 +3238,6 @@ setAppLanguage(nextLang,{skipConfirm:true});
 toast(currentLanguage==='bn'?'ভাষা: বাংলা':'Language: English','success');
 }
 
-/* FIREBASE CONFIG & ISOLATED INSTANCE */
 const firebaseConfig = {
   apiKey: "AIzaSyDYX-oMwIGjTUUBS0pUjsqPBGrdQTS3I7E",
   authDomain: "flinko-network.firebaseapp.com",
@@ -3354,7 +3263,6 @@ let currentAppPage='homePage';
 let userData={};
 let hasHandledInitialAuthState=false;
 
-/* ME HUB RENDERING & ACCOUNT DETAILS */
 function getCurrentUserHandle(){
 const rawName=getCurrentUserDisplayName().replace(/[^A-Za-z0-9_]/g,'');
 const emailPrefix=currentUser?.email?String(currentUser.email).split('@')[0].replace(/[^A-Za-z0-9_]/g,''):'';
@@ -3375,14 +3283,12 @@ card.scrollIntoView({behavior:'smooth',block:'nearest'});
 function renderMeHistory(){
 const row=document.getElementById('meHistoryRow');
 if(!row)return;
-
 let localPosts=[];
 try{
 const key=currentUser?('flinko_posts_'+currentUser.uid):'flinko_posts_guest';
 const parsed=JSON.parse(localStorage.getItem(key)||'[]');
 if(Array.isArray(parsed))localPosts=parsed;
 }catch(e){}
-
 const items=[];
 userStoriesList.slice(0,4).forEach(s=>{
 items.push({
@@ -3393,7 +3299,6 @@ kind:'story',
 onClick:()=>openStoryViewer(userStoriesList,0)
 });
 });
-
 localPosts.slice(0,4).forEach(p=>{
 const firstImg=(Array.isArray(p.mediaList)&&p.mediaList[0]?.dataUrl)||p.mediaUrl||'';
 items.push({
@@ -3404,7 +3309,6 @@ kind:'post',
 onClick:()=>openUploadAction('Create Post')
 });
 });
-
 row.innerHTML='';
 if(!items.length){
 const empty=document.createElement('div');
@@ -3414,13 +3318,11 @@ empty.textContent=currentLanguage==='bn'?'কোনো হিস্ট্রি 
 row.appendChild(empty);
 return;
 }
-
 items.forEach(item=>{
 const card=document.createElement('button');
 card.type='button';
 card.className='me-history-card';
 card.onclick=item.onClick;
-
 const thumb=document.createElement('div');
 thumb.className='me-history-thumb';
 if(item.img){
@@ -3435,7 +3337,6 @@ ph.setAttribute('data-user-content','true');
 ph.textContent=item.title;
 thumb.appendChild(ph);
 }
-
 const badge=document.createElement('span');
 badge.className='me-history-badge';
 badge.innerHTML=item.kind==='story'
@@ -3443,7 +3344,6 @@ badge.innerHTML=item.kind==='story'
 :'<svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M8 6.5v11l9-5.5-9-5.5z"/></svg>';
 thumb.appendChild(badge);
 card.appendChild(thumb);
-
 const meta=document.createElement('div');
 meta.className='me-history-meta-row';
 const titleEl=document.createElement('div');
@@ -3452,12 +3352,10 @@ titleEl.setAttribute('data-user-content','true');
 titleEl.textContent=item.title;
 meta.appendChild(titleEl);
 card.appendChild(meta);
-
 const subEl=document.createElement('div');
 subEl.className='me-history-sub';
 subEl.textContent=item.sub;
 card.appendChild(subEl);
-
 row.appendChild(card);
 });
 }
@@ -3487,7 +3385,6 @@ langSub.textContent=currentLanguage==='bn'?'বাংলা':'English';
 renderMeHistory();
 }
 
-/* CREATE POST STATE & ACTIONS */
 const POST_AUDIENCES=['Friends','Public','Only me'];
 let postAudienceIndex=0;
 let postMediaItems=[];
@@ -3503,7 +3400,6 @@ function syncPostMediaComposerLayout(){
 const hasMedia=hasPostMedia();
 const canvasBox=document.getElementById('postCanvasBox');
 const bgStrip=document.getElementById('postBgStrip');
-
 if(canvasBox){
 canvasBox.classList.toggle('has-media',hasMedia);
 if(hasMedia){
@@ -3615,10 +3511,8 @@ reader.readAsDataURL(file);
 async function handlePostMediaFile(event){
 const files=Array.from(event?.target?.files||[]);
 if(!files.length)return;
-
 let oversizedCount=0;
 const newItems=[];
-
 for(const file of files){
 if(file.size>2.5*1024*1024){
 oversizedCount+=1;
@@ -3636,19 +3530,15 @@ kind:file.type.startsWith('video/')?'video':'image'
 console.error('Media read error:',e);
 }
 }
-
 if(oversizedCount>0){
 toast(currentLanguage==='bn'?'২.৫ MB-এর কম ফাইল নির্বাচন করুন।':'Please select a file under 2.5 MB.','warning');
 }
-
 if(newItems.length){
 postMediaItems=postMediaItems.concat(newItems);
 resetPostBackground();
 }
-
 const inp=document.getElementById('postMediaInput');
 if(inp)inp.value='';
-
 syncPostMediaComposerLayout();
 renderPostMediaPreview();
 updatePostSubmitState();
@@ -3670,7 +3560,7 @@ wrap.style.display='grid';
 wrap.innerHTML=visibleItems.map((item,idx)=>{
 const isFourthWithExtra=(idx===3 && extraCount>0);
 const overlayHtml=isFourthWithExtra
-?`<div class="post-media-more-overlay">+${extraCount}</div>`
+?`<div class="post-media-more-overlay"><span class="post-media-more-badge">+${extraCount}</span></div>`
 :'';
 return `<div class="post-media-item"><img src="${item.dataUrl}" alt="">${overlayHtml}<button type="button" class="post-media-remove" onclick="removePostMediaItem('${item.id}')" aria-label="Remove">✕</button></div>`;
 }).join('');
@@ -3744,18 +3634,15 @@ async function submitNewPost(){
 const ta=document.getElementById('postTextarea');
 const text=String(ta?.value||'').trim();
 if(!text && !hasPostMedia() && !postExtraTags.length)return;
-
 const topBtn=document.getElementById('postHeaderSubmitBtn');
 const botBtn=document.getElementById('postBottomSubmitBtn');
 if(topBtn)topBtn.disabled=true;
 if(botBtn)botBtn.disabled=true;
-
 const mediaListSnapshot=postMediaItems.map(item=>({
 dataUrl:item.dataUrl,
 kind:item.kind||'image'
 }));
 const firstMedia=mediaListSnapshot[0]||null;
-
 const payload={
 uid:currentUser?.uid||'guest',
 authorName:getCurrentUserDisplayName(),
@@ -3769,7 +3656,6 @@ mediaList:mediaListSnapshot,
 tags:[...postExtraTags],
 createdAtMs:Date.now()
 };
-
 try{
 if(currentUser && db){
 await withTimeout(db.collection('posts').add({
@@ -3780,21 +3666,18 @@ createdAt:firebase.firestore.FieldValue.serverTimestamp()
 }catch(e){
 console.warn('Firestore post save fallback:',e);
 }
-
 try{
 const key=currentUser?('flinko_posts_'+currentUser.uid):'flinko_posts_guest';
 const existing=JSON.parse(localStorage.getItem(key)||'[]');
 existing.unshift(payload);
 localStorage.setItem(key,JSON.stringify(existing.slice(0,40)));
 }catch(e){}
-
 resetPostComposer();
 renderMeHistory();
 toast('Post published!','success');
 openPage('homePage');
 }
 
-/* STORIES STATE, FIRESTORE SYNC, DEDICATED STORY PAGE & VIEWER */
 const STORY_TTL_MS=24*60*60*1000;
 let userStoriesList=[];
 let seenStoryIds=new Set();
@@ -3832,13 +3715,8 @@ img.src=getCurrentUserAvatar();
 img.alt=getCurrentUserDisplayName();
 }
 
-function getLocalStoriesKey(){
-return currentUser?('flinko_stories_'+currentUser.uid):'flinko_stories_guest';
-}
-
-function getSeenStoriesKey(){
-return currentUser?('flinko_seen_stories_'+currentUser.uid):'flinko_seen_stories_guest';
-}
+function getLocalStoriesKey(){ return currentUser?('flinko_stories_'+currentUser.uid):'flinko_stories_guest'; }
+function getSeenStoriesKey(){ return currentUser?('flinko_seen_stories_'+currentUser.uid):'flinko_seen_stories_guest'; }
 
 function loadSeenStoryIds(){
 seenStoryIds=new Set();
@@ -3851,9 +3729,7 @@ if(Array.isArray(raw))raw.forEach(id=>seenStoryIds.add(String(id)));
 function markStorySeen(storyId){
 if(!storyId)return;
 seenStoryIds.add(String(storyId));
-try{
-localStorage.setItem(getSeenStoriesKey(),JSON.stringify(Array.from(seenStoryIds)));
-}catch(e){}
+try{ localStorage.setItem(getSeenStoriesKey(),JSON.stringify(Array.from(seenStoryIds))); }catch(e){}
 renderStoriesRow();
 }
 
@@ -3876,12 +3752,8 @@ localStorage.setItem(getLocalStoriesKey(),JSON.stringify(valid));
 
 function mergeAndSortStories(cloudItems,localItems){
 const map=new Map();
-(localItems||[]).forEach(item=>{
-if(item&&item.id)map.set(String(item.id),item);
-});
-(cloudItems||[]).forEach(item=>{
-if(item&&item.id)map.set(String(item.id),item);
-});
+(localItems||[]).forEach(item=>{ if(item&&item.id)map.set(String(item.id),item); });
+(cloudItems||[]).forEach(item=>{ if(item&&item.id)map.set(String(item.id),item); });
 return Array.from(map.values()).sort((a,b)=>Number(b.createdAtMs||0)-Number(a.createdAtMs||0));
 }
 
@@ -3905,9 +3777,7 @@ userStoriesList=mergeAndSortStories([],localList);
 syncQuickComposerAvatar();
 renderMeHub();
 renderStoriesRow();
-
 if(!currentUser||!db)return;
-
 try{
 storiesUnsubscribe=db.collection('stories')
 .where('uid','==',currentUser.uid)
@@ -3954,7 +3824,6 @@ console.warn('Stories subscribe error:',e);
 function renderStoriesRow(){
 const row=document.getElementById('storiesRow');
 if(!row)return;
-
 const myName=getCurrentUserDisplayName();
 const hasProfilePic=hasCustomUserPhoto();
 const myAvatar=getCurrentUserAvatar();
@@ -3962,25 +3831,19 @@ const createLabel=currentLanguage==='bn'?'স্টোরি তৈরি কর
 const yourStoryLabel=currentLanguage==='bn'?'আপনার স্টোরি':'Your Story';
 const latestStory=userStoriesList[0]||null;
 const hasUnseen=userStoriesList.some(s=>!seenStoryIds.has(String(s.id)));
-
 row.innerHTML='';
 
-/* 1. CREATE STORY CARD (PROFILE PIC ABOVE + WHEN ADDED, USER NAME WHEN NOT ADDED) */
 const createCard=document.createElement('button');
 createCard.type='button';
 createCard.className='story-tile is-create-card'+(latestStory?(' has-story'+(hasUnseen?'':' seen')):'');
 createCard.setAttribute('aria-label',createLabel);
 createCard.onclick=()=>{
-if(userStoriesList.length>0){
-openStoryViewer(userStoriesList,0);
-}else{
-openStoryCreatePage('text');
-}
+if(userStoriesList.length>0){ openStoryViewer(userStoriesList,0); }
+else{ openStoryCreatePage('text'); }
 };
 
 const topMedia=document.createElement('div');
 topMedia.className='story-top-media';
-
 if(hasProfilePic){
 const avImg=document.createElement('img');
 avImg.src=myAvatar;
@@ -4001,7 +3864,6 @@ nameBg.setAttribute('data-user-content','true');
 nameBg.textContent=myName;
 topMedia.appendChild(nameBg);
 }
-
 const topScrim=document.createElement('div');
 topScrim.className='story-top-scrim';
 topMedia.appendChild(topScrim);
@@ -4011,10 +3873,7 @@ const plusBtn=document.createElement('span');
 plusBtn.className='story-center-plus';
 plusBtn.title=createLabel;
 plusBtn.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>`;
-plusBtn.onclick=(ev)=>{
-ev.stopPropagation();
-openStoryCreatePage('text');
-};
+plusBtn.onclick=(ev)=>{ ev.stopPropagation(); openStoryCreatePage('text'); };
 createCard.appendChild(plusBtn);
 
 const bottomBar=document.createElement('div');
@@ -4024,10 +3883,8 @@ lbl.className='story-tile-label';
 lbl.textContent=latestStory?yourStoryLabel:createLabel;
 bottomBar.appendChild(lbl);
 createCard.appendChild(bottomBar);
-
 row.appendChild(createCard);
 
-/* 2. PUBLISHED STORY CARDS RIGHT BESIDE CREATE CARD */
 userStoriesList.forEach((story,idx)=>{
 const tile=document.createElement('button');
 tile.type='button';
@@ -4038,7 +3895,6 @@ tile.onclick=()=>openStoryViewer(userStoriesList,idx);
 
 const mediaBox=document.createElement('div');
 mediaBox.className='story-top-media';
-
 if(story.type==='media'&&story.mediaUrl&&story.mediaKind!=='video'){
 const img=document.createElement('img');
 img.src=story.mediaUrl;
@@ -4051,7 +3907,6 @@ txtBg.setAttribute('data-user-content','true');
 txtBg.textContent=story.caption||story.authorName||myName;
 mediaBox.appendChild(txtBg);
 }
-
 const tileScrim=document.createElement('div');
 tileScrim.className='story-top-scrim';
 mediaBox.appendChild(tileScrim);
@@ -4073,7 +3928,6 @@ tileLbl.setAttribute('data-user-content','true');
 tileLbl.textContent=story.caption||story.authorName||myName;
 tileBottom.appendChild(tileLbl);
 tile.appendChild(tileBottom);
-
 row.appendChild(tile);
 });
 }
@@ -4091,17 +3945,12 @@ document.getElementById('storyFileInput')?.click();
 
 function handleStoryFileChange(event){
 const file=event?.target?.files?.[0];
-if(!file){
-storyUploadedDataUrl='';
-return;
-}
+if(!file){ storyUploadedDataUrl=''; return; }
 if(file.size>1.8*1024*1024){
 toast(currentLanguage==='bn'?'১.৮ MB-এর কম ফাইল নির্বাচন করুন।':'Please choose a file under 1.8 MB.','warning');
 }
 const reader=new FileReader();
-reader.onload=()=>{
-storyUploadedDataUrl=String(reader.result||'');
-};
+reader.onload=()=>{ storyUploadedDataUrl=String(reader.result||''); };
 reader.readAsDataURL(file);
 }
 
@@ -4136,7 +3985,6 @@ function renderViewerStory(){
 const story=viewerQueue[viewerIndex];
 if(!story)return;
 markStorySeen(story.id);
-
 const bars=document.getElementById('storyProgressBars');
 if(bars){
 bars.innerHTML='';
@@ -4150,16 +3998,13 @@ track.appendChild(fill);
 bars.appendChild(track);
 });
 }
-
 const avatarEl=document.getElementById('viewerAvatar');
 const nameEl=document.getElementById('viewerName');
 const timeEl=document.getElementById('viewerTime');
 const stageEl=document.getElementById('storyViewerStage');
-
 if(avatarEl)avatarEl.src=story.authorPhoto||getCurrentUserAvatar();
 if(nameEl)nameEl.textContent=story.authorName||getCurrentUserDisplayName();
 if(timeEl)timeEl.textContent=formatStoryTime(story.createdAtMs);
-
 if(stageEl){
 stageEl.innerHTML='';
 if(story.type==='media'&&story.mediaUrl){
@@ -4187,43 +4032,29 @@ stageEl.appendChild(cap);
 }
 
 function prevViewerStory(){
-if(viewerIndex>0){
-viewerIndex-=1;
-renderViewerStory();
-}else{
-closeStoryViewer();
-}
+if(viewerIndex>0){ viewerIndex-=1; renderViewerStory(); }
+else{ closeStoryViewer(); }
 }
 
 function nextViewerStory(){
-if(viewerIndex<viewerQueue.length-1){
-viewerIndex+=1;
-renderViewerStory();
-}else{
-closeStoryViewer();
-}
+if(viewerIndex<viewerQueue.length-1){ viewerIndex+=1; renderViewerStory(); }
+else{ closeStoryViewer(); }
 }
 
-/* SINGLE-STEP APP NAVIGATION & HOME-ONLY EXIT */
 const ALLOWED_APP_PAGES=['homePage','postCreatePage','storyCreatePage','searchPage','notificationPage','inboxPage','shortPage','uploadPage','friendPage','profilePage'];
 const FULLSCREEN_APP_PAGES=['uploadPage','storyCreatePage','postCreatePage'];
 let appPageStack=['homePage'];
 let uploadOriginPage='homePage';
 let historyDepthAdded=0;
 
-function getPageStackStorageKey(uid){
-return uid?('flinko_page_stack_'+uid):'';
-}
+function getPageStackStorageKey(uid){ return uid?('flinko_page_stack_'+uid):''; }
 
 function saveAppPageStack(){
 if(!currentUser)return;
 try{
 const key=getPageStackStorageKey(currentUser.uid);
 if(key){
-sessionStorage.setItem(key,JSON.stringify({
-stack:appPageStack,
-uploadOrigin:uploadOriginPage
-}));
+sessionStorage.setItem(key,JSON.stringify({ stack:appPageStack, uploadOrigin:uploadOriginPage }));
 }
 sessionStorage.setItem('flinko_page_'+currentUser.uid,currentAppPage);
 }catch(e){}
@@ -4278,57 +4109,33 @@ pushBackTrapState();
 }
 
 function getPreviousAppPage(){
-if(appPageStack.length>1){
-return appPageStack[appPageStack.length-2];
-}
+if(appPageStack.length>1){ return appPageStack[appPageStack.length-2]; }
 return 'homePage';
 }
 
 function handleBackAction(){
 if(!currentUser)return;
-
-if(currentAppPage==='homePage'){
-ensureHomeBackGuard();
-return;
-}
-
+if(currentAppPage==='homePage'){ ensureHomeBackGuard(); return; }
 const targetPage=getPreviousAppPage();
-if(appPageStack.length>1){
-appPageStack.pop();
-}else{
-appPageStack=['homePage'];
-}
+if(appPageStack.length>1){ appPageStack.pop(); }
+else{ appPageStack=['homePage']; }
 openPage(targetPage,{recordHistory:false});
 }
 
 window.addEventListener('popstate',()=>{
-if(isPickerOpen()){
-closeCustomPicker(true);
-return;
-}
-if(closingPickerFromHistory){
-closingPickerFromHistory=false;
-return;
-}
-
+if(isPickerOpen()){ closeCustomPicker(true); return; }
+if(closingPickerFromHistory){ closingPickerFromHistory=false; return; }
 if(!currentUser){
 const restoredAuth=getSavedAuthPage();
 displayAuthForm(restoredAuth,true);
 try{history.pushState({flinkoAuthGuard:true},'',location.href);}catch(e){}
 return;
 }
-
-if(historyDepthAdded>0){
-historyDepthAdded-=1;
-}
-
+if(historyDepthAdded>0){ historyDepthAdded-=1; }
 if(currentAppPage!=='homePage'){
 const targetPage=getPreviousAppPage();
-if(appPageStack.length>1){
-appPageStack.pop();
-}else{
-appPageStack=['homePage'];
-}
+if(appPageStack.length>1){ appPageStack.pop(); }
+else{ appPageStack=['homePage']; }
 openPage(targetPage,{recordHistory:false});
 ensureHomeBackGuard();
 }else{
@@ -4338,20 +4145,16 @@ ensureHomeBackGuard();
 }
 });
 
-/* CUSTOM PULL-TO-REFRESH */
 (function initCustomPullToRefresh(){
 const indicator=document.getElementById('ptrIndicator');
 const circle=document.getElementById('ptrCircle');
 const content=document.getElementById('appContent');
 if(!indicator||!circle||!content)return;
-
 const circumference=2*Math.PI*10.5;
 circle.style.strokeDasharray=circumference;
 circle.style.strokeDashoffset=circumference;
-
 let startY=0,pullDistance=0,isPulling=false,isRefreshing=false;
 const threshold=75,maxPull=115;
-
 function setVisualPull(dist){
 const progress=Math.min(dist/threshold,1);
 const offset=circumference-(circumference*progress);
@@ -4361,7 +4164,6 @@ indicator.style.top=topPos+'px';
 indicator.style.opacity=Math.min(progress*1.3,1);
 content.style.transform=dist>0?`translateY(${dist*0.45}px)`:'translateY(0)';
 }
-
 function resetVisual(animated=true){
 if(animated){
 indicator.style.transition='top .25s ease, opacity .2s ease';
@@ -4376,10 +4178,8 @@ indicator.style.transition='opacity .15s ease';
 content.style.transition='';
 },260);
 }
-
 window.addEventListener('touchstart',e=>{
-if(isPickerOpen())return;
-if(isRefreshing||!currentUser)return;
+if(isPickerOpen()||isRefreshing||!currentUser)return;
 if(FULLSCREEN_APP_PAGES.includes(currentAppPage))return;
 if(window.scrollY<=0&&e.touches.length===1){
 startY=e.touches[0].clientY;
@@ -4388,15 +4188,9 @@ pullDistance=0;
 indicator.classList.remove('ptr-refreshing');
 }
 },{passive:true});
-
 window.addEventListener('touchmove',e=>{
-if(isPickerOpen())return;
-if(!isPulling||isRefreshing)return;
-if(FULLSCREEN_APP_PAGES.includes(currentAppPage)){
-isPulling=false;
-pullDistance=0;
-return;
-}
+if(isPickerOpen()||!isPulling||isRefreshing)return;
+if(FULLSCREEN_APP_PAGES.includes(currentAppPage)){ isPulling=false; pullDistance=0; return; }
 if(window.scrollY>0){isPulling=false;pullDistance=0;resetVisual(false);return;}
 const currentY=e.touches[0].clientY;
 const diff=currentY-startY;
@@ -4405,7 +4199,6 @@ pullDistance=Math.min(diff*0.55,maxPull);
 setVisualPull(pullDistance);
 }else{pullDistance=0;resetVisual(false);}
 },{passive:true});
-
 window.addEventListener('touchend',async()=>{
 if(!isPulling||isRefreshing)return;
 isPulling=false;
@@ -4416,14 +4209,10 @@ indicator.style.opacity='1';
 content.style.transform='translateY(34px)';
 indicator.classList.add('ptr-refreshing');
 try{
-if(currentUser){
-await loadUserData(currentUser);
-subscribeUserStories();
-}
+if(currentUser){ await loadUserData(currentUser); subscribeUserStories(); }
 toast('Refreshed','success');
-}catch(err){
-console.error(err);
-}finally{
+}catch(err){ console.error(err); }
+finally{
 setTimeout(()=>{
 indicator.classList.remove('ptr-refreshing');
 resetVisual(true);
@@ -4435,7 +4224,6 @@ pullDistance=0;
 },{passive:true});
 })();
 
-/* TOAST */
 let toastTimer;
 function toast(msg, type='info'){
 const translatedMsg=translateByCurrentLanguage(msg);
@@ -4458,7 +4246,6 @@ clearTimeout(toastTimer);
 toastTimer=setTimeout(()=>el.style.display='none',2900);
 }
 
-/* PASSWORD VISIBILITY TOGGLE */
 const EYE_OPEN_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>';
 const EYE_CLOSED_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"></path><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"></path><path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a15.5 15.5 0 0 1-3.1 3.8"></path><path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.4 0 2.7-.3 3.8-.8"></path></svg>';
 
@@ -4485,7 +4272,6 @@ btn.setAttribute('aria-label',translateByCurrentLanguage('Show password'));
 }
 }
 
-/* AUTH VIEWS & 5-STEP REGISTRATION WIZARD */
 let currentAuthPage='login';
 let currentRegStep=1;
 const completedRegSteps=new Set();
@@ -4504,19 +4290,14 @@ saveRegStep(step);
 document.querySelectorAll('#regStepper .step-dot').forEach(dot=>{
 const n=Number(dot.getAttribute('data-step-dot'));
 dot.classList.remove('active','completed');
-if(n===step){
-dot.classList.add('active');
-}else if(completedRegSteps.has(n)||n<step){
-dot.classList.add('completed');
-}
+if(n===step){ dot.classList.add('active'); }
+else if(completedRegSteps.has(n)||n<step){ dot.classList.add('completed'); }
 });
 for(let i=1;i<=5;i++){
 const panel=document.getElementById('regStep'+i);
 if(panel)panel.style.display=(i===step)?'block':'none';
 }
-if(step===5){
-populateReviewSummary();
-}
+if(step===5){ populateReviewSummary(); }
 }
 
 function goToRegStep(step){
@@ -4527,9 +4308,7 @@ updateRegStepperUI(step);
 
 function prevRegStep(fromStep){
 clearRegStepInputs(fromStep);
-if(fromStep>1){
-updateRegStepperUI(fromStep-1);
-}
+if(fromStep>1){ updateRegStepperUI(fromStep-1); }
 }
 
 function validateRegStep(step){
@@ -4542,47 +4321,25 @@ const firstEl=document.getElementById('registerFirstName');
 const lastEl=document.getElementById('registerLastName');
 if(firstEl&&firstEl.value!==cleanFirst)firstEl.value=cleanFirst;
 if(lastEl&&lastEl.value!==cleanLast)lastEl.value=cleanLast;
-
 const first=cleanFirst.trim();
 const last=cleanLast.trim();
-if(!first){
-toast('Please enter your first name.','warning');
-return false;
-}
-if(first.length<2){
-toast('First name must be at least 2 characters.','warning');
-return false;
-}
-if(!last){
-toast('Please enter your last name.','warning');
-return false;
-}
-if(last.length<2){
-toast('Last name must be at least 2 characters.','warning');
-return false;
-}
-if(!isValidPersonName(`${first} ${last}`)){
-toast('Only Bangla letters, English letters, and spaces are allowed in the name.','warning');
-return false;
-}
+if(!first){ toast('Please enter your first name.','warning'); return false; }
+if(first.length<2){ toast('First name must be at least 2 characters.','warning'); return false; }
+if(!last){ toast('Please enter your last name.','warning'); return false; }
+if(last.length<2){ toast('Last name must be at least 2 characters.','warning'); return false; }
+if(!isValidPersonName(`${first} ${last}`)){ toast('Only Bangla letters, English letters, and spaces are allowed in the name.','warning'); return false; }
 return true;
 }
-
 if(step===2){
 const day=document.getElementById('dobDay')?.value||'';
 const month=document.getElementById('dobMonth')?.value||'';
 const year=document.getElementById('dobYear')?.value||'';
 const gender=document.getElementById('registerGender')?.value||'';
-
 const missingParts=[];
 if(!day)missingParts.push('day');
 if(!month)missingParts.push('month');
 if(!year)missingParts.push('year');
-
-if(missingParts.length===3){
-toast('Please select your date of birth.','warning');
-return false;
-}
+if(missingParts.length===3){ toast('Please select your date of birth.','warning'); return false; }
 if(missingParts.length===1){
 if(missingParts[0]==='day')toast('Please select your birth day.','warning');
 else if(missingParts[0]==='month')toast('Please select your birth month.','warning');
@@ -4595,59 +4352,30 @@ else if(!day&&!year)toast('Please select your birth day and year.','warning');
 else toast('Please select your birth month and year.','warning');
 return false;
 }
-
 const dob=`${year}-${month}-${day}`;
 const hiddenDob=document.getElementById('registerDob');
 if(hiddenDob)hiddenDob.value=dob;
-
-if(!gender){
-toast('Please select your gender.','warning');
-return false;
-}
+if(!gender){ toast('Please select your gender.','warning'); return false; }
 return true;
 }
-
 if(step===3){
 const emailEl=document.getElementById('registerEmail');
 if(emailEl)sanitizeInputWithCursor(emailEl,filterEmailCharacters);
 const email=String(emailEl?.value||'').trim().toLowerCase();
-if(!email){
-toast('Please enter your email address.','warning');
-return false;
-}
-if(!isValidEmailFormat(email)){
-toast('Please enter a valid email address.','warning');
-return false;
-}
-if(!isGmailAddress(email)){
-toast('Please enter a valid Email address. Email must end with @gmail.com.','warning');
-return false;
-}
+if(!email){ toast('Please enter your email address.','warning'); return false; }
+if(!isValidEmailFormat(email)){ toast('Please enter a valid email address.','warning'); return false; }
+if(!isGmailAddress(email)){ toast('Please enter a valid Email address. Email must end with @gmail.com.','warning'); return false; }
 return true;
 }
-
 if(step===4){
 const pass=document.getElementById('registerPassword')?.value||'';
 const confirmPass=document.getElementById('confirmPassword')?.value||'';
-if(!pass){
-toast('Please create a password.','warning');
-return false;
-}
-if(pass.length<6){
-toast('Your password must be at least 6 characters long.','warning');
-return false;
-}
-if(!confirmPass){
-toast('Please re-type your password.','warning');
-return false;
-}
-if(pass!==confirmPass){
-toast('The passwords do not match. Please try again.','warning');
-return false;
-}
+if(!pass){ toast('Please create a password.','warning'); return false; }
+if(pass.length<6){ toast('Your password must be at least 6 characters long.','warning'); return false; }
+if(!confirmPass){ toast('Please re-type your password.','warning'); return false; }
+if(pass!==confirmPass){ toast('The passwords do not match. Please try again.','warning'); return false; }
 return true;
 }
-
 return true;
 }
 
@@ -4655,559 +4383,361 @@ function nextRegStep(step){
 if(!validateRegStep(step))return;
 completedRegSteps.add(step);
 saveAuthDraft('register');
-if(step<5){
-updateRegStepperUI(step+1);
-}
+if(step<5){ updateRegStepperUI(step+1); }
 }
 
 function populateReviewSummary(){
 const first=filterNameCharacters(document.getElementById('registerFirstName')?.value||'').trim();
 const last=filterNameCharacters(document.getElementById('registerLastName')?.value||'').trim();
 const fullName=`${first} ${last}`.trim()||'-';
-
 const day=document.getElementById('dobDay')?.value||'';
 const month=document.getElementById('dobMonth')?.value||'';
 const year=document.getElementById('dobYear')?.value||'';
 const dobText=(day&&month&&year)?`${day}/${month}/${year}`:(document.getElementById('registerDob')?.value||'-');
-
 const genderRaw=document.getElementById('registerGender')?.value||'';
 const genderText=genderRaw?translateByCurrentLanguage(genderRaw):'-';
-
 const emailText=String(document.getElementById('registerEmail')?.value||'').trim().toLowerCase()||'-';
 const passVal=document.getElementById('registerPassword')?.value||'';
 const maskedPass=passVal?'•'.repeat(Math.min(passVal.length,12)):'••••••••';
-
-const revName=document.getElementById('revValName');
-const revDob=document.getElementById('revValDob');
-const revGender=document.getElementById('revValGender');
-const revEmail=document.getElementById('revValEmail');
-const revPass=document.getElementById('revValPass');
-
-if(revName)revName.textContent=fullName;
-if(revDob)revDob.textContent=dobText;
-if(revGender)revGender.textContent=genderText;
-if(revEmail)revEmail.textContent=emailText;
-if(revPass)revPass.textContent=maskedPass;
+document.getElementById('revValName').textContent=fullName;
+document.getElementById('revValDob').textContent=dobText;
+document.getElementById('revValGender').textContent=genderText;
+document.getElementById('revValEmail').textContent=emailText;
+document.getElementById('revValPass').textContent=maskedPass;
 }
 
 function displayAuthForm(page, isRestore=false){
 currentAuthPage=page;
 saveAuthPage(page);
 setAuthRefreshProtection(true);
-
 const isWizard=(page==='register');
 const brandHeader=document.getElementById('authBrandHeader');
 const authCard=document.getElementById('authCard');
 const titleEl=document.getElementById('authTitle');
 const subEl=document.getElementById('authSubtitle');
-
 if(brandHeader)brandHeader.style.display=isWizard?'none':'block';
 if(authCard)authCard.classList.toggle('wizard-mode',isWizard);
 if(titleEl)titleEl.style.display=isWizard?'none':'block';
 if(subEl)subEl.style.display=isWizard?'none':'block';
-
-document.getElementById('loginForm').style.display=page==='login'?'block':'none';
-document.getElementById('registerForm').style.display=page==='register'?'block':'none';
-document.getElementById('forgotForm').style.display=page==='forgot'?'block':'none';
-
-if(isRestore){
-restoreAuthDraft(page);
-}else{
-clearAuthFormInputs(page);
-}
+document.getElementById('loginForm').style.display=(page==='login')?'block':'none';
+document.getElementById('registerForm').style.display=(page==='register')?'block':'none';
+document.getElementById('forgotForm').style.display=(page==='forgot')?'block':'none';
 
 if(page==='login'){
-if(titleEl)titleEl.textContent='Welcome Flinko!';
-if(subEl)subEl.textContent='Log in to your account';
+if(titleEl)titleEl.textContent=translateByCurrentLanguage('Welcome Flinko!');
+if(subEl)subEl.textContent=translateByCurrentLanguage('Log in to your account');
 resetPasswordVisibility('loginPassword','loginPasswordEye');
 }else if(page==='register'){
+completedRegSteps.clear();
+const startStep=isRestore?getSavedRegStep():1;
+updateRegStepperUI(startStep);
 resetPasswordVisibility('registerPassword','registerPasswordEye');
 resetPasswordVisibility('confirmPassword','confirmPasswordEye');
-if(isRestore){
-updateRegStepperUI(getSavedRegStep());
-}else{
-completedRegSteps.clear();
-updateRegStepperUI(1);
-}
 }else if(page==='forgot'){
-if(titleEl)titleEl.textContent='Forgot Password';
-if(subEl)subEl.textContent='Enter your email to receive a reset link';
+if(titleEl)titleEl.textContent=translateByCurrentLanguage('Forgot Password');
+if(subEl)subEl.textContent=translateByCurrentLanguage('Email Address');
 }
-
-const st=document.getElementById('status');
-if(st)st.style.display='none';
+restoreAuthDraft(page);
 }
 
 function showRegisterForm(){
+clearAuthFormInputs('register');
+saveRegStep(1);
 displayAuthForm('register',false);
 }
 
-function showForgotForm(){
-displayAuthForm('forgot',false);
-}
-
 function showLoginForm(){
+clearAllAuthInputs();
 displayAuthForm('login',false);
 }
 
-/* ACCOUNT VALIDATION HELPERS */
-const NAME_ALLOWED_REGEX=/^[\u0980-\u09FFA-Za-z ]+$/;
-const NAME_STRIP_REGEX=/[^\u0980-\u09FFA-Za-z ]/g;
-const EMAIL_FORMAT_REGEX=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+function showForgotForm(){
+clearAuthFormInputs('forgot');
+displayAuthForm('forgot',false);
+}
+
+function isValidEmailFormat(email){
+return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(email||'').trim());
+}
+
+function isGmailAddress(email){
+return /^[a-z0-9._%+-]+@gmail\.com$/i.test(String(email||'').trim());
+}
+
+const PERSON_NAME_ALLOWED_REGEX=/[^A-Za-z\u0980-\u09FF\s]/g;
+const PERSON_NAME_STRICT_REGEX=/^[A-Za-z\u0980-\u09FF\s]+$/;
 
 function filterNameCharacters(value){
-return String(value||'').replace(NAME_STRIP_REGEX,'');
+return String(value||'').replace(PERSON_NAME_ALLOWED_REGEX,'');
 }
 
 function isValidPersonName(name){
 const cleaned=String(name||'').trim();
 if(!cleaned)return false;
-return NAME_ALLOWED_REGEX.test(cleaned);
+return PERSON_NAME_STRICT_REGEX.test(cleaned);
 }
 
-function isValidEmailFormat(email){
-const cleaned=String(email||'').trim().toLowerCase();
-if(!cleaned)return false;
-return EMAIL_FORMAT_REGEX.test(cleaned);
-}
-
-function isGmailAddress(email){
-const cleaned=String(email||'').trim().toLowerCase();
-return cleaned.endsWith('@gmail.com') && isValidEmailFormat(cleaned);
-}
-
-function mapFirebaseAuthError(err){
-const code=String(err?.code||'');
-if(code==='auth/invalid-credential'||code==='auth/wrong-password'){
-return {msg:'Incorrect email address or password.',type:'error'};
-}
-if(code==='auth/user-not-found'){
-return {msg:'No account was found with this email. Please create an account first.',type:'error'};
-}
-if(code==='auth/invalid-email'){
-return {msg:'Please enter a valid email address.',type:'error'};
-}
-if(code==='auth/email-already-in-use'){
-return {msg:'An account already exists with this email address. Please log in.',type:'warning'};
-}
-if(code==='auth/weak-password'){
-return {msg:'Your password must be at least 6 characters long.',type:'warning'};
-}
-if(code==='auth/network-request-failed'){
-return {msg:'Please check your internet connection and try again.',type:'error'};
-}
-if(code==='auth/too-many-requests'){
-return {msg:'Too many attempts. Try again later.',type:'warning'};
-}
-return {msg:'Incorrect email address or password.',type:'error'};
-}
-
-/* EMAIL LOGIN */
 async function emailLogin(){
 const emailEl=document.getElementById('loginEmail');
 if(emailEl)sanitizeInputWithCursor(emailEl,filterEmailCharacters);
 const email=String(emailEl?.value||'').trim().toLowerCase();
-const pass=document.getElementById('loginPassword').value;
-
-if(!email){
-toast('Please enter your email address.','warning');
-return;
-}
-if(!isValidEmailFormat(email)){
-toast('Please enter a valid email address.','warning');
-return;
-}
-if(!isGmailAddress(email)){
-toast('Please enter a valid Email address. Email must end with @gmail.com.','warning');
-return;
-}
-if(!pass){
-toast('Please enter a valid password.','warning');
-return;
-}
-
-if(!auth){
-toast('Database connection problem','error');
-return;
-}
-
-const btn=document.querySelector('#loginForm .auth-main-btn');
-const oldText=btn.textContent;
-btn.disabled=true;
-btn.textContent=translateByCurrentLanguage('Logging in...');
-
+const pass=document.getElementById('loginPassword')?.value||'';
+if(!email){ toast('Please enter your email address.','warning'); return; }
+if(!isValidEmailFormat(email)){ toast('Please enter a valid email address.','warning'); return; }
+if(!isGmailAddress(email)){ toast('Please enter a valid Email address. Email must end with @gmail.com.','warning'); return; }
+if(!pass){ toast('Please enter a valid password.','warning'); return; }
+toast('Logging in...','info');
 try{
-await auth.signInWithEmailAndPassword(email,pass);
+const cred=await auth.signInWithEmailAndPassword(email,pass);
 clearAuthDrafts();
-toast('Login successful!','success');
+setAuthRefreshProtection(false);
+if(cred&&cred.user){ await handleAuthenticatedUser(cred.user); }
 }catch(e){
-const mapped=mapFirebaseAuthError(e);
-toast(mapped.msg,mapped.type);
-}finally{
-btn.disabled=false;
-btn.textContent=oldText;
+const code=e?.code||'';
+if(code==='auth/wrong-password'||code==='auth/invalid-credential'){ toast('Incorrect password. Please enter the correct password.','error'); }
+else if(code==='auth/user-not-found'||code==='auth/invalid-email'){ toast('Incorrect email address or password.','error'); }
+else if(code==='auth/too-many-requests'){ toast('Too many attempts. Try again later.','warning'); }
+else if(code==='auth/network-request-failed'){ toast('Please check your internet connection and try again.','error'); }
+else{ toast('Incorrect email address or password.','error'); }
 }
 }
 
-/* REGISTER ACCOUNT (5-STEP WIZARD) */
 async function registerAccount(){
-if(!validateRegStep(1)){goToRegStep(1);return;}
-if(!validateRegStep(2)){goToRegStep(2);return;}
-if(!validateRegStep(3)){goToRegStep(3);return;}
-if(!validateRegStep(4)){goToRegStep(4);return;}
-
-const first=filterNameCharacters(document.getElementById('registerFirstName')?.value||'').trim();
-const last=filterNameCharacters(document.getElementById('registerLastName')?.value||'').trim();
-const name=`${first} ${last}`.trim();
-
+for(let s=1;s<=4;s++){
+if(!validateRegStep(s)){ goToRegStep(s); return; }
+}
+const firstName=filterNameCharacters(document.getElementById('registerFirstName')?.value||'').trim();
+const lastName=filterNameCharacters(document.getElementById('registerLastName')?.value||'').trim();
+const name=`${firstName} ${lastName}`.trim();
 const day=document.getElementById('dobDay')?.value||'';
 const month=document.getElementById('dobMonth')?.value||'';
 const year=document.getElementById('dobYear')?.value||'';
 const dob=`${year}-${month}-${day}`;
 const gender=document.getElementById('registerGender')?.value||'';
-
-const emailEl=document.getElementById('registerEmail');
-if(emailEl)sanitizeInputWithCursor(emailEl,filterEmailCharacters);
-const email=String(emailEl?.value||'').trim().toLowerCase();
+const email=String(document.getElementById('registerEmail')?.value||'').trim().toLowerCase();
 const pass=document.getElementById('registerPassword')?.value||'';
+const confirmPass=document.getElementById('confirmPassword')?.value||'';
+if(pass!==confirmPass){ goToRegStep(4); toast('The passwords do not match. Please try again.','warning'); return; }
 
-if(!auth||!db){
-toast('Database connection problem','error');
-return;
-}
-
-const btn=document.getElementById('createAccountSubmitBtn');
-const oldText=btn?btn.textContent:'Create Account';
-if(btn){
-btn.disabled=true;
-btn.textContent=translateByCurrentLanguage('Creating account...');
-}
-
+const submitBtn=document.getElementById('createAccountSubmitBtn');
+if(submitBtn)submitBtn.disabled=true;
+toast('Creating account...','info');
 let createdUser=null;
 try{
 const cred=await auth.createUserWithEmailAndPassword(email,pass);
 createdUser=cred.user;
-
-await createdUser.updateProfile({displayName:name});
-await db.collection('users').doc(createdUser.uid).set({
-uid:createdUser.uid,
-name:name,
-firstName:first,
-lastName:last,
-dob:dob,
-gender:gender,
-email:email,
+try{ await cred.user.updateProfile({displayName:name}); }catch(profileErr){}
+const profilePayload={
+uid:cred.user.uid, name:name, firstName:firstName, lastName:lastName,
+dob:dob, gender:gender, email:email,
+photoURL:cred.user.photoURL||'',
 createdAt:firebase.firestore.FieldValue.serverTimestamp(),
-role:email.toLowerCase()===ADMIN_EMAIL.toLowerCase()?'admin':'user',
-active:true
-},{merge:true});
-
-userData={
-uid:createdUser.uid,
-name:name,
-firstName:first,
-lastName:last,
-dob:dob,
-gender:gender,
-email:email,
-role:email.toLowerCase()===ADMIN_EMAIL.toLowerCase()?'admin':'user',
-active:true
+role:(email.toLowerCase()===ADMIN_EMAIL.toLowerCase())?'admin':'user'
 };
-
+try{ await withTimeout(db.collection('users').doc(cred.user.uid).set(profilePayload,{merge:true}),3500); }catch(dbErr){}
+userData={...profilePayload};
 clearAuthDrafts();
-completedRegSteps.clear();
-showApp(createdUser);
+setAuthRefreshProtection(false);
 toast('Congratulations! Your account has been created successfully.','success');
+await handleAuthenticatedUser(cred.user);
 }catch(e){
+const code=e?.code||'';
+if(code==='auth/email-already-in-use'){
 if(createdUser){
-try{await createdUser.delete();}catch(delErr){console.error('Rollback delete failed:',delErr);}
+try{ await createdUser.delete(); }catch(delErr){}
+try{ await auth.signOut(); }catch(soErr){}
 }
-const mapped=mapFirebaseAuthError(e);
-toast(mapped.msg,mapped.type);
+goToRegStep(3);
+toast('An account already exists with this email address. Please log in.','warning');
+}else if(code==='auth/invalid-email'){ goToRegStep(3); toast('Please enter a valid email address.','warning'); }
+else if(code==='auth/weak-password'){ goToRegStep(4); toast('Your password must be at least 6 characters long.','warning'); }
+else if(code==='auth/network-request-failed'){ toast('Please check your internet connection and try again.','error'); }
+else{ toast('Unable to create your account. Please try again.','error'); }
 }finally{
-if(btn){
-btn.disabled=false;
-btn.textContent=oldText;
-}
+if(submitBtn)submitBtn.disabled=false;
 }
 }
 
-/* FORGOT PASSWORD */
 async function resetPassword(){
 const emailEl=document.getElementById('forgotEmail');
 if(emailEl)sanitizeInputWithCursor(emailEl,filterEmailCharacters);
 const email=String(emailEl?.value||'').trim().toLowerCase();
-if(!email){
-toast('Please enter your email address.','warning');
-return;
-}
-if(!isValidEmailFormat(email)){
-toast('Please enter a valid email address.','warning');
-return;
-}
-if(!isGmailAddress(email)){
-toast('Please enter a valid Email address. Email must end with @gmail.com.','warning');
-return;
-}
-if(!auth){
-toast('Database connection problem','error');
-return;
-}
-
-const btn=document.getElementById('forgotContinueBtn');
-const oldText=btn.textContent;
-btn.disabled=true;
-btn.textContent=translateByCurrentLanguage('Sending reset link...');
-
+const continueBtn=document.getElementById('forgotContinueBtn');
+if(!email){ toast('Please enter your email address.','warning'); return; }
+if(!isValidEmailFormat(email)){ toast('Please enter a valid email address.','warning'); return; }
+if(!isGmailAddress(email)){ toast('Please enter a valid Email address. Email must end with @gmail.com.','warning'); return; }
+if(continueBtn)continueBtn.disabled=true;
+toast('Sending reset link...','info');
 try{
 await auth.sendPasswordResetEmail(email);
 toast('Reset link sent. Check your Email inbox.','success');
-showLoginForm();
+setTimeout(()=>showLoginForm(),1500);
 }catch(e){
-if(e?.code==='auth/user-not-found'){
-toast('No account was found with this email. Please create an account first.','error');
-}else if(e?.code==='auth/network-request-failed'){
-toast('Please check your internet connection and try again.','error');
-}else if(e?.code==='auth/invalid-email'){
-toast('Please enter a valid email address.','error');
-}else{
-toast('Could not send reset link. Try again.','error');
-}
+const code=e?.code||'';
+if(code==='auth/user-not-found'){ toast('No account was found with this email. Please create an account first.','warning'); }
+else if(code==='auth/invalid-email'){ toast('Please enter a valid email address.','warning'); }
+else if(code==='auth/network-request-failed'){ toast('Please check your internet connection and try again.','error'); }
+else{ toast('Could not send reset link. Try again.','error'); }
 }finally{
-btn.disabled=false;
-btn.textContent=oldText;
+if(continueBtn)continueBtn.disabled=false;
 }
 }
 
-/* AUTH STATE LISTENER */
-if(auth){
-auth.onAuthStateChanged(async user=>{
+async function handleAuthenticatedUser(user){
+if(!user)return;
 currentUser=user;
-document.getElementById('authLoading').style.display='none';
-syncAuthLoadingVisibility();
-if(user){
 setAuthRefreshProtection(false);
-let targetPage='homePage';
-if(!hasHandledInitialAuthState){
-hasHandledInitialAuthState=true;
-targetPage=restoreAppPageStack(user.uid);
-}
-await showApp(user,targetPage);
-try{await loadUserData(user);}catch(err){console.error(err);}
+document.body.classList.add('in-dashboard');
+document.getElementById('loginScreen').style.display='none';
+document.getElementById('appScreen').style.display='block';
+document.getElementById('bottomNav').style.display='grid';
+const loadingEl=document.getElementById('authLoading');
+if(loadingEl)loadingEl.style.display='none';
+syncAuthLoadingVisibility();
+await loadUserData(user);
 subscribeUserStories();
+const targetPage=restoreAppPageStack(user.uid);
+openPage(targetPage,{recordHistory:false});
+ensureHomeBackGuard();
+}
+
+auth.onAuthStateChanged(async user=>{
+try{
+if(user){
+await handleAuthenticatedUser(user);
+hasHandledInitialAuthState=true;
 }else{
 if(storiesUnsubscribe){
 try{storiesUnsubscribe();}catch(e){}
 storiesUnsubscribe=null;
 }
 userStoriesList=[];
+seenStoryIds=new Set();
+currentUser=null;
 userData={};
-hasHandledInitialAuthState=false;
 appPageStack=['homePage'];
 uploadOriginPage='homePage';
 historyDepthAdded=0;
-showLogin();
-}
-});
-}else{
-document.getElementById('authLoading').style.display='none';
-syncAuthLoadingVisibility();
-showLogin();
-}
-
-function showLogin(){
-currentUser=null;
-userData={};
-historyDepthAdded=0;
-document.documentElement.classList.remove('upload-ptr-locked');
-document.body.classList.remove('in-dashboard','upload-ptr-locked');
-document.getElementById('loginScreen').style.display='flex';
+document.body.classList.remove('in-dashboard');
 document.getElementById('appScreen').style.display='none';
 document.getElementById('bottomNav').style.display='none';
+document.getElementById('loginScreen').style.display='flex';
+const loadingEl=document.getElementById('authLoading');
+if(loadingEl)loadingEl.style.display='none';
+syncAuthLoadingVisibility();
+if(!hasHandledInitialAuthState){
+displayAuthForm(getSavedAuthPage(),true);
+try{history.pushState({flinkoAuthGuard:true},'',location.href);}catch(e){}
+}else if(!currentAuthPage){
+displayAuthForm('login',false);
+}
+hasHandledInitialAuthState=true;
+}
+}catch(e){
+console.error('Auth state error:',e);
+document.body.classList.remove('in-dashboard');
+const loadingEl=document.getElementById('authLoading');
+if(loadingEl)loadingEl.style.display='none';
+syncAuthLoadingVisibility();
+document.getElementById('loginScreen').style.display='flex';
 displayAuthForm(getSavedAuthPage(),true);
 }
-
-async function showApp(user, initialPage=null){
-setAuthRefreshProtection(false);
-document.body.classList.add('in-dashboard');
-document.getElementById('loginScreen').style.display='none';
-document.getElementById('appScreen').style.display='block';
-document.getElementById('bottomNav').style.display='grid';
-const displayName=user.displayName||user.email.split('@')[0];
-document.getElementById('profileName').textContent=displayName;
-document.getElementById('profileEmail').textContent=user.email;
-document.getElementById('profileUid').textContent=user.uid;
-const avatar=getCurrentUserAvatar();
-document.getElementById('profilePhoto').src=avatar;
-document.getElementById('accountType').textContent='Email & Password';
-syncQuickComposerAvatar();
-syncPostComposerUser();
-renderMeHub();
-renderStoriesRow();
-
-const pageToOpen=(initialPage&&ALLOWED_APP_PAGES.includes(initialPage))?initialPage:currentAppPage;
-openPage(pageToOpen,{recordHistory:false});
-ensureHomeBackGuard();
-}
+});
 
 async function loadUserData(user){
-if(!db)return;
+let d={};
 try{
-const ref=db.collection('users').doc(user.uid);
-const snap=await withTimeout(ref.get(),4500);
-if(snap.exists){
-userData=snap.data()||{};
-}else{
-userData={
-uid:user.uid,
-name:user.displayName||user.email.split('@')[0],
-email:user.email,
-createdAt:firebase.firestore.FieldValue.serverTimestamp(),
-role:user.email.toLowerCase()===ADMIN_EMAIL.toLowerCase()?'admin':'user',
-active:true
-};
-await withTimeout(ref.set(userData,{merge:true}),4500);
-}
-const finalName=userData.name||user.displayName||user.email.split('@')[0];
-document.getElementById('profileName').textContent=finalName;
-const finalPhoto=getCurrentUserAvatar();
-document.getElementById('profilePhoto').src=finalPhoto;
-document.getElementById('accountType').textContent='Email & Password';
-syncQuickComposerAvatar();
-syncPostComposerUser();
-renderMeHub();
-renderStoriesRow();
-}catch(e){
-console.error('Load user data error:',e);
+const doc=await withTimeout(db.collection('users').doc(user.uid).get(),4000);
+d=doc.exists?(doc.data()||{}):{};
+}catch(e){}
+userData=d;
+const displayName=d.name||user.displayName||user.email.split('@')[0];
+const photo=d.photoURL||user.photoURL||'https://via.placeholder.com/100';
+document.getElementById('profilePhoto').src=photo;
+document.getElementById('profileName').textContent=displayName;
+document.getElementById('profileEmail').textContent=d.email||user.email;
+document.getElementById('profileUid').textContent=user.uid;
+document.getElementById('accountType').textContent=translateByCurrentLanguage('Email & Password');
 syncQuickComposerAvatar();
 syncPostComposerUser();
 renderMeHub();
 renderStoriesRow();
 }
+
+function syncUploadFullscreenMode(pageId){
+const isFullscreen=FULLSCREEN_APP_PAGES.includes(pageId);
+const shell=document.getElementById('appScreen');
+if(shell)shell.classList.toggle('upload-fullscreen-mode',isFullscreen);
+document.documentElement.classList.toggle('upload-ptr-locked',isFullscreen);
+document.body.classList.toggle('upload-ptr-locked',isFullscreen);
 }
 
-/* PAGE SWITCHING */
-function openPage(pageId, options={}){
-if(!ALLOWED_APP_PAGES.includes(pageId))pageId='homePage';
-const {recordHistory=true}=options;
-const prevPage=currentAppPage;
-
-if(pageId==='uploadPage'){
-if(!FULLSCREEN_APP_PAGES.includes(prevPage)){
-uploadOriginPage=prevPage;
-}
-}
-
-currentAppPage=pageId;
+function openPage(id, options={}){
+const recordHistory=(options.recordHistory!==false);
+if(!ALLOWED_APP_PAGES.includes(id))id='homePage';
+const previousPage=currentAppPage;
+if(id==='uploadPage'&&!FULLSCREEN_APP_PAGES.includes(previousPage)){ uploadOriginPage=previousPage; }
+currentAppPage=id;
 document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-const target=document.getElementById(pageId);
-if(target)target.classList.add('active');
+const activePage=document.getElementById(id);
+if(activePage)activePage.classList.add('active');
+syncUploadFullscreenMode(id);
+syncTopRightHeaderButtonForPage(id);
+if(id==='profilePage'){ renderMeHub(); }
 
-const isFullscreenMode=FULLSCREEN_APP_PAGES.includes(pageId);
-const appShell=document.getElementById('appScreen');
-if(appShell)appShell.classList.toggle('upload-fullscreen-mode',isFullscreenMode);
-document.documentElement.classList.toggle('upload-ptr-locked',isFullscreenMode);
-document.body.classList.toggle('upload-ptr-locked',isFullscreenMode);
+if(recordHistory){
+if(id==='homePage'){ appPageStack=['homePage']; }
+else if(appPageStack[appPageStack.length-1]!==id){ appPageStack.push(id); }
+if(id!=='homePage'&&previousPage!==id){ pushBackTrapState(); }
+}else if(id==='homePage'){ appPageStack=['homePage']; }
 
-if(recordHistory && prevPage!==pageId){
-if(pageId==='homePage'){
-appPageStack=['homePage'];
-}else{
-if(appPageStack[appPageStack.length-1]!==pageId){
-appPageStack.push(pageId);
-}
-}
-if(currentUser){
-pushBackTrapState();
-}
-}else if(pageId==='homePage'){
-appPageStack=['homePage'];
-}
-
+saveAppPageStack();
 const navMap={
-homePage:'home',
-shortPage:'short',
-uploadPage:'upload',
-storyCreatePage:'upload',
-postCreatePage:'upload',
-friendPage:'friend',
-profilePage:'me'
+homePage:'home', postCreatePage:'upload', storyCreatePage:'upload',
+searchPage:'home', notificationPage:'home', inboxPage:'home',
+shortPage:'short', uploadPage:'upload', friendPage:'friend', profilePage:'me'
 };
 document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
-if(navMap[pageId]){
-const activeNavBtn=document.querySelector(`.nav-btn[data-nav="${navMap[pageId]}"]`);
-if(activeNavBtn)activeNavBtn.classList.add('active');
-}
-
-document.querySelectorAll('.header-icon-btn').forEach(b=>b.classList.remove('active'));
-const topBtnMap={
-searchPage:'search',
-notificationPage:'notification',
-inboxPage:'inbox'
-};
-if(topBtnMap[pageId]){
-document.querySelector(`.header-icon-btn[data-top-btn="${topBtnMap[pageId]}"]`)?.classList.add('active');
-}else if(pageId==='profilePage'){
-document.querySelector('.header-icon-btn[data-top-btn="settings"]')?.classList.add('active');
-}
-
-syncTopRightHeaderButtonForPage(pageId);
-
-if(pageId==='profilePage'){
-renderMeHub();
-}
-if(pageId==='homePage'){
-syncQuickComposerAvatar();
-renderStoriesRow();
-}
-if(pageId==='postCreatePage'){
-syncPostComposerUser();
-updatePostSubmitState();
-}
-
+document.querySelector(`.nav-btn[data-nav="${navMap[id]||'home'}"]`)?.classList.add('active');
 window.scrollTo({top:0,behavior:'instant'});
-saveAppPageStack();
 }
 
-/* UPLOAD ACTION ROUTER */
 function openUploadAction(actionName){
-if(actionName==='Add Story'){
-openStoryCreatePage('text');
-return;
-}
-if(actionName==='Create Post'){
-openCreatePostPage();
-return;
-}
-if(actionName==='Short Video'){
-openPage('shortPage');
-return;
-}
-if(actionName==='Long Video'){
-openPage('shortPage');
-return;
-}
+if(actionName==='Create Post'){ openCreatePostPage(); return; }
+if(actionName==='Add Story'){ openStoryCreatePage('text'); return; }
 toast(actionName,'info');
 }
 
-/* LOGOUT */
 async function logout(){
-if(!auth)return;
-const uidToClear=currentUser?.uid;
-try{
-if(uidToClear){
-sessionStorage.removeItem('flinko_page_'+uidToClear);
-sessionStorage.removeItem(getPageStackStorageKey(uidToClear));
+if(storiesUnsubscribe){
+try{storiesUnsubscribe();}catch(e){}
+storiesUnsubscribe=null;
 }
-sessionStorage.removeItem(AUTH_PAGE_KEY);
+if(currentUser){
+try{ sessionStorage.removeItem('flinko_page_'+currentUser.uid); }catch(e){}
+try{ sessionStorage.removeItem(getPageStackStorageKey(currentUser.uid)); }catch(e){}
+}
+userStoriesList=[];
+seenStoryIds=new Set();
+appPageStack=['homePage'];
+uploadOriginPage='homePage';
+historyDepthAdded=0;
+clearAllAuthInputs();
 clearAuthDrafts();
-await auth.signOut();
-}catch(e){
-toast('Error signing out','error');
-}
+setAuthRefreshProtection(true);
+try{ await auth.signOut(); }catch(e){}
+currentUser=null;
+userData={};
+document.body.classList.remove('in-dashboard');
+document.getElementById('appScreen').style.display='none';
+document.getElementById('bottomNav').style.display='none';
+const loadingEl=document.getElementById('authLoading');
+if(loadingEl)loadingEl.style.display='none';
+syncAuthLoadingVisibility();
+document.getElementById('loginScreen').style.display='flex';
+displayAuthForm('login',false);
 }
 
-/* INITIALIZE LANGUAGE ON LOAD */
 applyLanguage();
 </script>
 </body>
