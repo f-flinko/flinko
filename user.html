@@ -1302,6 +1302,10 @@ filter:drop-shadow(0 0 7px rgba(255,140,165,0.42)) drop-shadow(0 0 9px rgba(189,
 width:30px;height:30px;border-radius:50%;border:0;background:transparent;
 color:#ffd45a;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
 }
+/* Ensure Language button exists exclusively inside Me page */
+#profilePage .me-language-item{display:flex}
+body > .me-language-item,
+.page:not(#profilePage) .me-language-item{display:none !important}
 
 .me-account-details-card{
 margin-top:2px;
@@ -1498,7 +1502,7 @@ header .logo .flinko-wordmark{font-size:29px}
 <div class="story-viewer-user">
 <img id="viewerAvatar" src="https://via.placeholder.com/100" alt="">
 <div>
-<strong id="viewerName">User</strong>
+<strong id="viewerName" data-user-content="true">User</strong>
 <small id="viewerTime">Just now</small>
 </div>
 </div>
@@ -1707,7 +1711,7 @@ header .logo .flinko-wordmark{font-size:29px}
 <div class="review-row">
 <div class="review-meta">
 <small id="revLblName">First Name &amp; Last Name</small>
-<strong id="revValName">-</strong>
+<strong id="revValName" data-user-content="true">-</strong>
 </div>
 <button type="button" class="review-edit-btn" onclick="goToRegStep(1)">Edit</button>
 </div>
@@ -1715,7 +1719,7 @@ header .logo .flinko-wordmark{font-size:29px}
 <div class="review-row">
 <div class="review-meta">
 <small id="revLblDob">Date of Birth</small>
-<strong id="revValDob">-</strong>
+<strong id="revValDob" data-user-content="true">-</strong>
 </div>
 <button type="button" class="review-edit-btn" onclick="goToRegStep(2)">Edit</button>
 </div>
@@ -1731,7 +1735,7 @@ header .logo .flinko-wordmark{font-size:29px}
 <div class="review-row">
 <div class="review-meta">
 <small id="revLblEmail">Email Address</small>
-<strong id="revValEmail">-</strong>
+<strong id="revValEmail" data-user-content="true">-</strong>
 </div>
 <button type="button" class="review-edit-btn" onclick="goToRegStep(3)">Edit</button>
 </div>
@@ -1860,7 +1864,7 @@ What's on your mind?
 <div class="post-author-row">
 <img id="postComposerAvatar" class="post-author-avatar" src="https://via.placeholder.com/100" alt="">
 <div class="post-author-meta">
-<div class="post-author-name" id="postComposerName">User</div>
+<div class="post-author-name" id="postComposerName" data-user-content="true">User</div>
 <button type="button" class="post-audience-btn" id="postAudienceBtn" onclick="cyclePostAudience()">
 <svg viewBox="0 0 20 20" width="13" height="13" fill="currentColor" aria-hidden="true">
 <path d="M7.5 8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM13 9.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM2.5 14.5c0-2 2.4-3.3 5-3.3s5 1.3 5 3.3v1H2.5v-1ZM11.8 15.5v-.8c0-1.1-.5-2-1.3-2.6.8-.2 1.7-.3 2.6-.3 2.1 0 3.9 1 3.9 2.7v1.2h-5.2Z"/>
@@ -1874,7 +1878,7 @@ What's on your mind?
 <div class="post-body-scroll">
 <div>
 <div class="post-canvas-box" id="postCanvasBox">
-<textarea id="postTextarea" class="post-textarea" placeholder="What's new in your world?" oninput="handlePostTextChange()"></textarea>
+<textarea id="postTextarea" class="post-textarea" data-user-content="true" placeholder="What's new in your world?" oninput="handlePostTextChange()"></textarea>
 </div>
 
 <div id="postMediaPreview" class="post-media-preview" style="display:none"></div>
@@ -2206,8 +2210,8 @@ What's on your mind?
 <img id="profilePhoto" src="https://via.placeholder.com/100" alt="">
 </div>
 <div class="me-user-meta">
-<div class="me-display-name" id="profileName">User</div>
-<div class="me-handle-text" id="meHandle">@user</div>
+<div class="me-display-name" id="profileName" data-user-content="true">User</div>
+<div class="me-handle-text" id="meHandle" data-user-content="true">@user</div>
 </div>
 </div>
 
@@ -2264,11 +2268,30 @@ What's on your mind?
 </span>
 <span class="me-library-more" aria-hidden="true">•••</span>
 </button>
+
+<button type="button" class="me-library-item me-language-item" id="meLanguageItem" onclick="toggleMeLanguage()">
+<span class="me-library-left">
+<span class="me-library-thumb" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="url(#meTopIconsGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="12" cy="12" r="9"/>
+<path d="M3.6 9h16.8"/>
+<path d="M3.6 15h16.8"/>
+<path d="M12 3a14.5 14.5 0 0 1 0 18"/>
+<path d="M12 3a14.5 14.5 0 0 0 0 18"/>
+</svg>
+</span>
+<span>
+<div class="me-library-title" id="meLanguageTitle">Language</div>
+<div class="me-library-sub" id="meLanguageSub">English</div>
+</span>
+</span>
+<span class="me-library-more" aria-hidden="true">•••</span>
+</button>
 </div>
 
 <div class="card me-account-details-card" id="meAccountDetailsCard">
-<div class="list-item"><span class="muted">Email</span><p id="profileEmail" style="font-size:12px;overflow-wrap:anywhere"></p></div>
-<div class="list-item"><span class="muted">User ID</span><p id="profileUid" style="font-size:11px;overflow-wrap:anywhere"></p></div>
+<div class="list-item"><span class="muted">Email</span><p id="profileEmail" data-user-content="true" style="font-size:12px;overflow-wrap:anywhere"></p></div>
+<div class="list-item"><span class="muted">User ID</span><p id="profileUid" data-user-content="true" style="font-size:11px;overflow-wrap:anywhere"></p></div>
 <div class="list-item"><div class="row"><strong>Account</strong><span class="pill" id="accountType">Email &amp; Password</span></div></div>
 <div class="list-item"><div class="row"><strong>App Version</strong><span class="muted">Flinko</span></div></div>
 <button class="logout" onclick="logout()">Log Out</button>
@@ -2504,7 +2527,7 @@ let closingPickerFromHistory=false;
 function getSelectOptionLabel(option){
 if(!option)return '';
 const raw=String(option.textContent||'').trim();
-return currentLanguage==='en'?translateText(raw):restoreBangla(raw);
+return translateByCurrentLanguage(raw);
 }
 
 function syncCustomPickerTrigger(selectId){
@@ -2545,7 +2568,7 @@ if(!select||!modal||!list||!titleEl)return;
 
 activePickerSelectId=selectId;
 const cfg=PICKER_CONFIG[selectId]||{};
-titleEl.textContent=currentLanguage==='en'?(cfg.titleEn||'Select'):(cfg.titleBn||'নির্বাচন করুন');
+titleEl.textContent=currentLanguage==='bn'?(cfg.titleBn||'নির্বাচন করুন'):(cfg.titleEn||'Select');
 
 list.innerHTML='';
 list.scrollTop=0;
@@ -2900,280 +2923,331 @@ saveAuthDraft(page);
 });
 });
 
-/* LANGUAGE SYSTEM - DEFAULT TO ENGLISH ON FIRST VISIT */
-let currentLanguage = 'en';
+/* CENTRAL FULL-APP LANGUAGE SYSTEM (EN <-> BN, USER CONTENT EXCLUDED) */
+const APP_LANGUAGE_STORAGE_KEY='flinko_language';
+
+function readInitialAppLanguage(){
 try{
-const storedLang = localStorage.getItem('flinko_language');
-if (storedLang === 'bn' || storedLang === 'en') {
-currentLanguage = storedLang;
-} else {
-localStorage.setItem('flinko_language', 'en');
-}
+const storedLang=localStorage.getItem(APP_LANGUAGE_STORAGE_KEY);
+if(storedLang==='bn'||storedLang==='en')return storedLang;
+localStorage.setItem(APP_LANGUAGE_STORAGE_KEY,'en');
 }catch(e){}
+return 'en';
+}
+
+let currentLanguage=readInitialAppLanguage();
 let pendingLanguage=null;
 
-const translations={
-'ভাষা পরিবর্তন':'Change Language',
-'আপনি কি অ্যাপের ভাষা পরিবর্তন করতে চান?':'Would you like to change the app language?',
-'না':'No','হ্যাঁ':'Yes',
-'Flinko-তে স্বাগতম!':'Welcome Flinko!',
-'আপনার একাউন্ট লগইন করুন':'Log in to your account',
-'নতুন অ্যাকাউন্ট তৈরি করুন':'Create New Account',
-'পাসওয়ার্ড ভুলে গেছেন?':'Forgot Password?',
-'পাসওয়ার্ড ভুলে গেছেন':'Forgot Password',
-'রিসেট লিংক পাঠান':'Send Reset Link',
-'চালিয়ে যান':'Continue',
-'আপনার ইমেইল ঠিকানা লিখুন':'Enter your Email Address',
-'আপনার Email Address':'Your Email Address',
+/* Canonical English -> Bangla map for all static UI strings, messages, labels & options */
+const EN_TO_BN_PAIRS = [
+  ['Select', 'নির্বাচন করুন'],
+  ['Close', 'বন্ধ করুন'],
+  ['Language Change', 'ভাষা পরিবর্তন'],
+  ['Would you like to change the app language?', 'আপনি কি অ্যাপের ভাষা পরিবর্তন করতে চান?'],
+  ['No', 'না'],
+  ['Yes', 'হ্যাঁ'],
+  ['Loading your account...', 'আপনার অ্যাকাউন্ট লোড হচ্ছে...'],
+  ['Welcome Flinko!', 'Flinko-তে স্বাগতম!'],
+  ['Log in to your account', 'আপনার অ্যাকাউন্টে লগইন করুন'],
+  ['Email Address', 'ইমেইল ঠিকানা'],
+  ['Password', 'পাসওয়ার্ড'],
+  ['Show password', 'পাসওয়ার্ড দেখুন'],
+  ['Hide password', 'পাসওয়ার্ড লুকান'],
+  ['Forgot Password?', 'পাসওয়ার্ড ভুলে গেছেন?'],
+  ['Forgot Password', 'পাসওয়ার্ড ভুলে গেছেন'],
+  ['Login', 'লগইন করুন'],
+  ['Create New Account', 'নতুন অ্যাকাউন্ট তৈরি করুন'],
+  ['Create Account', 'অ্যাকাউন্ট তৈরি করুন'],
+  ['Step 1: Personal Information', 'ধাপ ১: ব্যক্তিগত তথ্য'],
+  ['Step 2: Date of Birth & Gender', 'ধাপ ২: জন্মতারিখ ও লিঙ্গ'],
+  ['Step 3: Email Address', 'ধাপ ৩: ইমেইল ঠিকানা'],
+  ['Step 4: Password', 'ধাপ ৪: পাসওয়ার্ড'],
+  ['Step 5: Review your information', 'ধাপ ৫: আপনার তথ্য যাচাই করুন'],
+  ['First Name', 'প্রথম নাম'],
+  ['First name', 'প্রথম নাম লিখুন'],
+  ['Last Name', 'শেষ নাম'],
+  ['Last name', 'শেষ নাম লিখুন'],
+  ['Next →', 'পরবর্তী →'],
+  ['← Back', '← পিছনে'],
+  ['Already have an account? Login', 'ইতিমধ্যে অ্যাকাউন্ট আছে? লগইন করুন'],
+  ['Date of Birth', 'জন্মতারিখ'],
+  ['Day', 'দিন'],
+  ['Month', 'মাস'],
+  ['Year', 'বছর'],
+  ['January', 'জানুয়ারি'],
+  ['February', 'ফেব্রুয়ারি'],
+  ['March', 'মার্চ'],
+  ['April', 'এপ্রিল'],
+  ['May', 'মে'],
+  ['June', 'জুন'],
+  ['July', 'জুলাই'],
+  ['August', 'আগস্ট'],
+  ['September', 'সেপ্টেম্বর'],
+  ['October', 'অক্টোবর'],
+  ['November', 'নভেম্বর'],
+  ['December', 'ডিসেম্বর'],
+  ['Gender', 'লিঙ্গ'],
+  ['Select gender', 'লিঙ্গ নির্বাচন করুন'],
+  ['Male', 'পুরুষ'],
+  ['Female', 'মহিলা'],
+  ['Other', 'অন্যান্য'],
+  ['Create Password', 'পাসওয়ার্ড তৈরি করুন'],
+  ['Re-type Password', 'পাসওয়ার্ড পুনরায় লিখুন'],
+  ['First Name & Last Name', 'প্রথম নাম ও শেষ নাম'],
+  ['Edit', 'সম্পাদনা'],
+  ['Send Reset Link', 'রিসেট লিংক পাঠান'],
+  ['Back to Login', 'লগইন-এ ফিরে যান'],
+  ['Quick post', 'দ্রুত পোস্ট'],
+  ['Stories', 'স্টোরি'],
+  ['Back', 'পিছনে'],
+  ['Search', 'অনুসন্ধান'],
+  ['Notifications', 'নোটিফিকেশন'],
+  ['No notifications yet.', 'এখনও কোনো নোটিফিকেশন নেই।'],
+  ['Inbox', 'ইনবক্স'],
+  ['Search people, posts or shorts...', 'মানুষ, পোস্ট বা শর্টস খুঁজুন...'],
+  ['Search results will appear here.', 'অনুসন্ধানের ফলাফল এখানে দেখা যাবে।'],
+  ['No messages yet.', 'এখনও কোনো মেসেজ নেই।'],
+  ['Home', 'হোম'],
+  ['Short', 'শর্ট'],
+  ['Upload', 'আপলোড'],
+  ['Add Story', 'স্টোরি যোগ করুন'],
+  ['Create Post', 'পোস্ট তৈরি করুন'],
+  ['Create post', 'পোস্ট তৈরি করুন'],
+  ['Short Video', 'শর্ট ভিডিও'],
+  ['Long Video', 'লং ভিডিও'],
+  ['Friend', 'বন্ধু'],
+  ['Me', 'আমি'],
+  ['Settings', 'সেটিংস'],
+  ['Email', 'ইমেইল'],
+  ['User ID', 'ইউজার আইডি'],
+  ['Account', 'অ্যাকাউন্ট'],
+  ['App Version', 'অ্যাপ ভার্সন'],
+  ['Log Out', 'লগ আউট'],
+  ['Email & Password', 'ইমেইল ও পাসওয়ার্ড'],
+  ['Refreshed', 'রিফ্রেশ সম্পন্ন হয়েছে'],
+  ['Create story', 'স্টোরি তৈরি করুন'],
+  ['Your Story', 'আপনার স্টোরি'],
+  ['Text', 'টেক্সট'],
+  ['Gallery', 'গ্যালারি'],
+  ['Write a text story', 'টেক্সট স্টোরি লিখুন'],
+  ['Pick photo or video', 'ছবি বা ভিডিও বেছে নিন'],
+  ['Choose Text or Gallery to create your story.', 'আপনার স্টোরি তৈরি করতে টেক্সট বা গ্যালারি বেছে নিন।'],
+  ['Story added!', 'স্টোরি যোগ হয়েছে!'],
+  ['Just now', 'এইমাত্র'],
+  ['Previous', 'আগে'],
+  ['Next', 'পরবর্তী'],
+  ["What's on your mind?", 'মনে কী চলছে?'],
+  ["What's new in your world?", 'আপনার দুনিয়ায় নতুন কী?'],
+  ['Friends', 'বন্ধুরা'],
+  ['Public', 'পাবলিক'],
+  ['Only me', 'শুধুমাত্র আমি'],
+  ['Photos', 'ছবি'],
+  ['Music', 'মিউজিক'],
+  ['Tag people', 'ট্যাগ করুন'],
+  ['Add location', 'লোকেশন যোগ করুন'],
+  ['Feeling/activity', 'অনুভূতি/কার্যক্রম'],
+  ['Post', 'পোস্ট'],
+  ['Post published!', 'পোস্ট প্রকাশিত হয়েছে!'],
+  ['Account Info', 'অ্যাকাউন্ট তথ্য'],
+  ['History', 'হিস্ট্রি'],
+  ['Library', 'লাইব্রেরি'],
+  ['Watch later', 'পরে দেখুন'],
+  ['Saved posts & stories', 'সংরক্ষিত পোস্ট ও স্টোরি'],
+  ['Downloads', 'ডাউনলোড'],
+  ['Shorts & media', 'শর্টস ও মিডিয়া'],
+  ['Language', 'ভাষা'],
+  ['English', 'ইংরেজি'],
+  ['বাংলা', 'বাংলা'],
+  ['No history yet.', 'কোনো হিস্ট্রি নেই।'],
+  ['No friends list yet.', 'এখনও কোনো বন্ধুর তালিকা নেই।'],
+  ['No shorts yet.', 'এখনও কোনো শর্টস নেই।'],
+  ['Default background', 'ডিফল্ট ব্যাকগ্রাউন্ড'],
+  ['White background', 'সাদা ব্যাকগ্রাউন্ড'],
+  ['Purple background', 'পার্পল ব্যাকগ্রাউন্ড'],
+  ['Crimson background', 'ক্রিমসন ব্যাকগ্রাউন্ড'],
+  ['Dark background', 'ডার্ক ব্যাকগ্রাউন্ড'],
+  ['Rose violet gradient', 'রোজ ভায়োলেট গ্রেডিয়েন্ট'],
+  ['Orchid gradient', 'অর্কিড গ্রেডিয়েন্ট'],
+  ['Sunset gold gradient', 'সানসেট গোল্ড গ্রেডিয়েন্ট'],
+  ['Mention', 'মেনশন'],
+  ['Please enter your first name.', 'অনুগ্রহ করে আপনার প্রথম নাম লিখুন।'],
+  ['Please enter your last name.', 'অনুগ্রহ করে আপনার শেষ নাম লিখুন।'],
+  ['First name must be at least 2 characters.', 'প্রথম নাম কমপক্ষে ২ অক্ষরের হতে হবে।'],
+  ['Last name must be at least 2 characters.', 'শেষ নাম কমপক্ষে ২ অক্ষরের হতে হবে।'],
+  ['Only Bangla letters, English letters, and spaces are allowed in the name.', 'নামের ঘরে শুধুমাত্র বাংলা, ইংরেজি অক্ষর ও স্পেস ব্যবহার করুন।'],
+  ['Please select your date of birth.', 'অনুগ্রহ করে আপনার জন্মতারিখ নির্বাচন করুন।'],
+  ['Please select your birth day.', 'অনুগ্রহ করে আপনার জন্মতারিখের দিন নির্বাচন করুন।'],
+  ['Please select your birth month.', 'অনুগ্রহ করে আপনার জন্মতারিখের মাস নির্বাচন করুন।'],
+  ['Please select your birth year.', 'অনুগ্রহ করে আপনার জন্মতারিখের বছর নির্বাচন করুন।'],
+  ['Please select your birth day and month.', 'অনুগ্রহ করে আপনার জন্মতারিখের দিন ও মাস নির্বাচন করুন।'],
+  ['Please select your birth day and year.', 'অনুগ্রহ করে আপনার জন্মতারিখের দিন ও বছর নির্বাচন করুন।'],
+  ['Please select your birth month and year.', 'অনুগ্রহ করে আপনার জন্মতারিখের মাস ও বছর নির্বাচন করুন।'],
+  ['Please select your gender.', 'অনুগ্রহ করে আপনার লিঙ্গ নির্বাচন করুন।'],
+  ['Please enter your email address.', 'অনুগ্রহ করে আপনার ইমেইল ঠিকানা লিখুন।'],
+  ['Please enter a valid email address.', 'অনুগ্রহ করে সঠিক ইমেইল ঠিকানা লিখুন।'],
+  ['Please enter a valid Email address. Email must end with @gmail.com.', 'সঠিক ইমেইল ঠিকানা লিখুন। ইমেইল অবশ্যই @gmail.com দিয়ে শেষ হতে হবে।'],
+  ['Please enter a valid password.', 'অনুগ্রহ করে আপনার পাসওয়ার্ড লিখুন।'],
+  ['Incorrect password. Please enter the correct password.', 'আপনার পাসওয়ার্ড সঠিক নয়। অনুগ্রহ করে সঠিক পাসওয়ার্ড লিখুন।'],
+  ['Incorrect email address or password.', 'ইমেইল ঠিকানা অথবা পাসওয়ার্ড সঠিক নয়।'],
+  ['Please check your internet connection and try again.', 'আপনার ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।'],
+  ['Please create a password.', 'অনুগ্রহ করে একটি পাসওয়ার্ড তৈরি করুন।'],
+  ['Your password must be at least 6 characters long.', 'আপনার পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।'],
+  ['Please re-type your password.', 'অনুগ্রহ করে পাসওয়ার্ডটি আবার লিখুন।'],
+  ['The passwords do not match. Please try again.', 'দুটি পাসওয়ার্ড মিলছে না। অনুগ্রহ করে আবার লিখুন।'],
+  ['An account already exists with this email address. Please log in.', 'এই ইমেইল ঠিকানা দিয়ে ইতোমধ্যে একটি অ্যাকাউন্ট তৈরি করা হয়েছে। অনুগ্রহ করে লগইন করুন।'],
+  ['Congratulations! Your account has been created successfully.', 'অভিনন্দন! আপনার অ্যাকাউন্ট সফলভাবে তৈরি হয়েছে।'],
+  ['Unable to create your account. Please try again.', 'আপনার অ্যাকাউন্ট তৈরি করা সম্ভব হয়নি। অনুগ্রহ করে আবার চেষ্টা করুন।'],
+  ['Logging in...', 'লগইন হচ্ছে...'],
+  ['Login successful!', 'লগইন সফল হয়েছে!'],
+  ['Too many attempts. Try again later.', 'অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ পরে চেষ্টা করুন।'],
+  ['Creating account...', 'অ্যাকাউন্ট তৈরি হচ্ছে...'],
+  ['Sending reset link...', 'রিসেট লিংক পাঠানো হচ্ছে...'],
+  ['Reset link sent. Check your Email inbox.', 'রিসেট লিংক পাঠানো হয়েছে। ইমেইল ইনবক্স দেখুন।'],
+  ['No account was found with this email. Please create an account first.', 'এই ইমেইল দিয়ে কোনো অ্যাকাউন্ট পাওয়া যায়নি। প্রথমে অ্যাকাউন্ট তৈরি করুন।'],
+  ['Database connection problem', 'ডেটাবেস সংযোগে সমস্যা হয়েছে'],
+  ['Could not send reset link. Try again.', 'রিসেট লিংক পাঠানো যায়নি। আবার চেষ্টা করুন।'],
+  ['Remove media to use a post background.', 'ব্যাকগ্রাউন্ড ব্যবহার করতে মিডিয়া সরান।'],
+  ['Please select a file under 2.5 MB.', '২.৫ MB-এর কম ফাইল নির্বাচন করুন।'],
+  ['Please choose a file under 1.8 MB.', '১.৮ MB-এর কম ফাইল নির্বাচন করুন।'],
+  ['Language: English', 'ভাষা: ইংরেজি'],
+  ['ভাষা: বাংলা', 'ভাষা: বাংলা']
+];
 
-/* WIZARD LABELS & HEADINGS */
-'ধাপ ১: ব্যক্তিগত তথ্য':'Step 1: Personal Information',
-'ধাপ ২: জন্মতারিখ ও লিঙ্গ':'Step 2: Date of Birth & Gender',
-'ধাপ ৩: ইমেইল ঠিকানা':'Step 3: Email Address',
-'ধাপ ৪: পাসওয়ার্ড':'Step 4: Password',
-'ধাপ ৫: আপনার তথ্য যাচাই করুন':'Step 5: Review your information',
-'প্রথম নাম':'First Name',
-'শেষ নাম':'Last Name',
-'প্রথম নাম লিখুন':'First name',
-'শেষ নাম লিখুন':'Last name',
-'জন্মতারিখ':'Date of Birth',
-'দিন':'Day',
-'মাস':'Month',
-'বছর':'Year',
-'জানুয়ারি':'January',
-'ফেব্রুয়ারি':'February',
-'মার্চ':'March',
-'এপ্রিল':'April',
-'মে':'May',
-'জুন':'June',
-'জুলাই':'July',
-'আগস্ট':'August',
-'সেপ্টেম্বর':'September',
-'অক্টোবর':'October',
-'নভেম্বর':'November',
-'ডিসেম্বর':'December',
-'লিঙ্গ':'Gender',
-'লিঙ্গ নির্বাচন করুন':'Select gender',
-'পুরুষ':'Male',
-'মহিলা':'Female',
-'অন্যান্য':'Other',
-'পাসওয়ার্ড পুনরায় লিখুন':'Re-type Password',
-'পাসওয়ার্ড পুনরায় লিখুন...':'Re-type Password',
-'প্রথম নাম ও শেষ নাম':'First Name & Last Name',
-'পরবর্তী →':'Next →',
-'← পিছনে':'← Back',
-'সম্পাদনা':'Edit',
+const enToBnMap = new Map();
+const bnToEnMap = new Map();
 
-/* VALIDATION ALERTS */
-'অনুগ্রহ করে আপনার প্রথম নাম লিখুন।':'Please enter your first name.',
-'অনুগ্রহ করে আপনার শেষ নাম লিখুন।':'Please enter your last name.',
-'প্রথম নাম কমপক্ষে ২ অক্ষরের হতে হবে।':'First name must be at least 2 characters.',
-'শেষ নাম কমপক্ষে ২ অক্ষরের হতে হবে।':'Last name must be at least 2 characters.',
-'নামের ঘরে শুধুমাত্র বাংলা, ইংরেজি অক্ষর ও স্পেস ব্যবহার করুন।':'Only Bangla letters, English letters, and spaces are allowed in the name.',
-'অনুগ্রহ করে আপনার জন্মতারিখ নির্বাচন করুন।':'Please select your date of birth.',
-'অনুগ্রহ করে আপনার জন্মতারিখের দিন নির্বাচন করুন।':'Please select your birth day.',
-'অনুগ্রহ করে আপনার জন্মতারিখের মাস নির্বাচন করুন।':'Please select your birth month.',
-'অনুগ্রহ করে আপনার জন্মতারিখের বছর নির্বাচন করুন।':'Please select your birth year.',
-'অনুগ্রহ করে আপনার জন্মতারিখের দিন ও মাস নির্বাচন করুন।':'Please select your birth day and month.',
-'অনুগ্রহ করে আপনার জন্মতারিখের দিন ও বছর নির্বাচন করুন।':'Please select your birth day and year.',
-'অনুগ্রহ করে আপনার জন্মতারিখের মাস ও বছর নির্বাচন করুন।':'Please select your birth month and year.',
-'অনুগ্রহ করে আপনার লিঙ্গ নির্বাচন করুন।':'Please select your gender.',
-
-'অনুগ্রহ করে আপনার ইমেইল ঠিকানা লিখুন।':'Please enter your email address.',
-'অনুগ্রহ করে সঠিক ইমেইল ঠিকানা লিখুন।':'Please enter a valid email address.',
-'সঠিক ইমেইল ঠিকানা লিখুন। ইমেইল অবশ্যই @gmail.com দিয়ে শেষ হতে হবে।':'Please enter a valid Email address. Email must end with @gmail.com.',
-'শুধুমাত্র @gmail.com যুক্ত ইমেইল ঠিকানা ব্যবহার করুন।':'Please enter a valid Email address. Email must end with @gmail.com.',
-'অনুগ্রহ করে আপনার পাসওয়ার্ড লিখুন।':'Please enter your password.',
-'আপনার পাসওয়ার্ড সঠিক নয়। অনুগ্রহ করে সঠিক পাসওয়ার্ড লিখুন।':'Incorrect password. Please enter the correct password.',
-'ইমেইল ঠিকানা অথবা পাসওয়ার্ড সঠিক নয়।':'Incorrect email address or password.',
-'আপনার ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।':'Please check your internet connection and try again.',
-'অনুগ্রহ করে একটি পাসওয়ার্ড তৈরি করুন।':'Please create a password.',
-'আপনার পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।':'Your password must be at least 6 characters long.',
-'অনুগ্রহ করে পাসওয়ার্ডটি আবার লিখুন।':'Please re-type your password.',
-'দুটি পাসওয়ার্ড মিলছে না। অনুগ্রহ করে আবার লিখুন।':'The passwords do not match. Please try again.',
-'এই ইমেইল ঠিকানা দিয়ে ইতোমধ্যে একটি অ্যাকাউন্ট তৈরি করা হয়েছে। অনুগ্রহ করে লগইন করুন।':'An account already exists with this email address. Please log in.',
-'অভিনন্দন! আপনার অ্যাকাউন্ট সফলভাবে তৈরি হয়েছে।':'Congratulations! Your account has been created successfully.',
-'আপনার অ্যাকাউন্ট তৈরি করা সম্ভব হয়নি। অনুগ্রহ করে আবার চেষ্টা করুন।':'Unable to create your account. Please try again.',
-
-'আপনার পুরো নাম লিখুন।':'Enter your full name.',
-'অনুগ্রহ করে সঠিক Email Address দিন।':'Enter a valid Email Address.',
-'অনুগ্রহ করে Email Address ব্যবহার করুন।':'Enter an Email Address.',
-'অনুগ্রহ করে Password লিখুন।':'Enter your password.',
-'Password কমপক্ষে ৬ অক্ষরের হতে হবে.':'Password must be at least 6 characters.',
-'দুটি Password মিলছে না।':'The two passwords do not match.',
-'লগইন হচ্ছে...':'Logging in...',
-'Login সফল হয়েছে!':'Login successful!',
-'Email অথবা Password ভুল।':'Incorrect Email or password.',
-'Password ভুল হয়েছে।':'Incorrect password.',
-'অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ পরে চেষ্টা করুন।':'Too many attempts. Try again later.',
-'অ্যাকাউন্ট তৈরি হচ্ছে...':'Creating account...',
-'অ্যাকাউন্ট তৈরি হয়েছে! Dashboard খুলছে...':'Account created! Opening dashboard...',
-'এই Email দিয়ে আগে অ্যাকাউন্ট খোলা হয়েছে। Login করুন।':'An account already exists with this Email. Please log in.',
-'আরও শক্তিশালী Password ব্যবহার করুন।':'Choose a stronger password.',
-'Email Address সঠিক নয়।':'Invalid Email address.',
-'Firebase Console থেকে Email/Password Login চালু করুন।':'Enable Email/Password login in Firebase Console.',
-'যাচাই করা হচ্ছে...':'Verifying...',
-'রিসেট লিংক পাঠানো হচ্ছে...':'Sending reset link...',
-'রিসেট লিংক পাঠানো হয়েছে। ইমেইল ইনবক্স দেখুন।':'Reset link sent. Check your Email inbox.',
-'এই ইমেইল দিয়ে কোনো অ্যাকাউন্ট পাওয়া যায়নি। প্রথমে অ্যাকাউন্ট তৈরি করুন।':'No account was found with this email. Please create an account first.',
-'ডেটাবেস সংযোগে সমস্যা হয়েছে':'Database connection problem',
-'অ্যাকাউন্ট তৈরি করা যায়নি। আবার চেষ্টা করুন।':'Could not create account. Try again.',
-'Login করা যায়নি। আবার চেষ্টা করুন।':'Login failed. Please try again.',
-'রিসেট লিংক পাঠানো যায়নি। আবার চেষ্টা করুন।':'Could not send reset link. Try again.',
-'Settings':'Settings',
-'User ID':'User ID',
-'Account':'Account',
-'App Version':'App Version',
-'Log Out':'Log Out',
-'Email & Password':'Email & Password',
-'লগইন-এ ফিরে যান':'Back to Login',
-'ইতিমধ্যে অ্যাকাউন্ট আছে? লগইন করুন':'Already have an account? Login',
-'অ্যাকাউন্ট তৈরি করুন':'Create Account',
-'লগইন করুন':'Login',
-'সম্পূর্ণ নাম':'Full Name',
-'ইমেইল ঠিকানা':'Email Address',
-'পাসওয়ার্ড':'Password',
-'পাসওয়ার্ড তৈরি করুন':'Create Password',
-'পাসওয়ার্ড নিশ্চিত করুন':'Confirm Password',
-'Search':'Search',
-'Notifications':'Notifications',
-'No notifications yet.':'No notifications yet.',
-'Inbox':'Inbox',
-'Search people, posts or shorts...':'Search people, posts or shorts...',
-'Search results will appear here.':'Search results will appear here.',
-'No messages yet.':'No messages yet.',
-'Home':'Home',
-'Short':'Short',
-'Upload':'Upload',
-'Add Story':'Add Story',
-'Create Post':'Create Post',
-'Create post':'Create post',
-'Short Video':'Short Video',
-'Long Video':'Long Video',
-'Friend':'Friend',
-'Me':'Me',
-'আপনার অ্যাকাউন্ট লোড হচ্ছে...':'Loading your account...',
-'পাসওয়ার্ড লুকান':'Hide password',
-'পাসওয়ার্ড দেখুন':'Show password',
-'রিফ্রেশ সম্পন্ন হয়েছে':'Refreshed',
-'Create story':'Create story',
-'Your Story':'Your Story',
-'Text':'Text',
-'Gallery':'Gallery',
-'Write a text story':'Write a text story',
-'Pick photo or video':'Pick photo or video',
-'Choose Text or Gallery to create your story.':'Choose Text or Gallery to create your story.',
-'Story added!':'Story added!',
-'Just now':'Just now',
-'Previous':'Previous',
-'Next':'Next',
-"What's on your mind?":'মনে কী চলছে?',
-"What's new in your world?":'আপনার দুনিয়ায় নতুন কী?',
-'Friends':'Friends',
-'Public':'Public',
-'Only me':'Only me',
-'Photos':'Photos',
-'Music':'Music',
-'Tag people':'Tag people',
-'Add location':'Add location',
-'Feeling/activity':'Feeling/activity',
-'Post':'Post',
-'Post published!':'Post published!',
-'Account Info':'Account Info',
-'History':'History',
-'Library':'Library',
-'Watch later':'Watch later',
-'Saved posts & stories':'Saved posts & stories',
-'Downloads':'Downloads',
-'Shorts & media':'Shorts & media',
-'No history yet.':'No history yet.'
-};
-
-function getTranslation(value,target){
-const trimmed=String(value).trim();
-if(!trimmed)return value;
-if(target==='en'){
-if(translations[trimmed])return value.replace(trimmed,translations[trimmed]);
-}else{
-for(const [bn,en] of Object.entries(translations)){
-if(en===trimmed)return value.replace(trimmed,bn);
-}
-}
-return value;
+for (const [enRaw, bnRaw] of EN_TO_BN_PAIRS) {
+  const en = String(enRaw).trim();
+  const bn = String(bnRaw).trim();
+  if (!en || !bn) continue;
+  if (!enToBnMap.has(en)) enToBnMap.set(en, bn);
+  if (!bnToEnMap.has(bn)) bnToEnMap.set(bn, en);
 }
 
-const originalTextNodes=new WeakMap();
-const originalAttributes=new WeakMap();
-
-function translateText(value){return getTranslation(value,'en')}
-function restoreBangla(value){return getTranslation(value,'bn')}
-
-function syncTopRightHeaderButtonForPage(pageId){
-const btn=document.getElementById('headerRightActionBtn');
-const svg=document.getElementById('headerRightActionSvg');
-if(!btn||!svg)return;
-
-const isMePage=(pageId==='profilePage');
-if(isMePage){
-btn.setAttribute('data-top-btn','settings');
-btn.setAttribute('aria-label',currentLanguage==='en'?'Settings':'Settings');
-btn.setAttribute('title',currentLanguage==='en'?'Settings':'Settings');
-btn.onclick=()=>{
-openPage('profilePage');
-const card=document.getElementById('meAccountDetailsCard');
-if(card){
-card.style.display='block';
-card.scrollIntoView({behavior:'smooth',block:'nearest'});
-}
-};
-svg.innerHTML=`<defs><linearGradient id="topSettingsGrad" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffd45a"/><stop offset="52%" stop-color="#ff7b93"/><stop offset="100%" stop-color="#bd75ff"/></linearGradient></defs><circle cx="12" cy="12" r="3" stroke="url(#topSettingsGrad)" stroke-width="2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" stroke="url(#topSettingsGrad)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>`;
-}else{
-btn.setAttribute('data-top-btn','inbox');
-btn.setAttribute('aria-label',currentLanguage==='en'?'Inbox':restoreBangla('Inbox'));
-btn.setAttribute('title',currentLanguage==='en'?'Inbox':restoreBangla('Inbox'));
-btn.onclick=()=>openPage('inboxPage');
-svg.innerHTML=`<defs><linearGradient id="topInboxGrad" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffd45a"/><stop offset="52%" stop-color="#ff7b93"/><stop offset="100%" stop-color="#bd75ff"/></linearGradient><linearGradient id="topInboxDotsGrad" x1="8" y1="11.5" x2="16" y2="11.5" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#ffd45a"/></linearGradient></defs><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" stroke="url(#topInboxGrad)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.2" cy="11.5" r="1.15" fill="url(#topInboxDotsGrad)"/><circle cx="12.5" cy="11.5" r="1.15" fill="url(#topInboxDotsGrad)"/><circle cx="15.8" cy="11.5" r="1.15" fill="url(#topInboxDotsGrad)"/>`;
-}
+function replaceTrimmedToken(fullValue, lookupMap) {
+  const str = String(fullValue ?? '');
+  const match = str.match(/^(\s*)([\s\S]*?)(\s*)$/);
+  if (!match) return str;
+  const [, lead, core, trail] = match;
+  if (!core) return str;
+  const mapped = lookupMap.get(core);
+  return mapped ? `${lead}${mapped}${trail}` : str;
 }
 
-function applyLanguage(){
-try{
-document.documentElement.lang=currentLanguage;
-document.getElementById('langBn')?.classList.toggle('active',currentLanguage==='bn');
-document.getElementById('langEn')?.classList.toggle('active',currentLanguage==='en');
-
-const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
-let node;
-while(node=walker.nextNode()){
-if(!node.parentElement||node.parentElement.closest('script,style,.language-selector,#languageConfirm,#customPickerModal'))continue;
-if(!originalTextNodes.has(node))originalTextNodes.set(node,node.nodeValue);
-const original=originalTextNodes.get(node);
-node.nodeValue=currentLanguage==='en'?translateText(original):restoreBangla(original);
+function translateToEnglish(value) {
+  return replaceTrimmedToken(value, bnToEnMap);
 }
 
-document.querySelectorAll('input,button,select,option,textarea').forEach(el=>{
-['placeholder','aria-label','title'].forEach(attr=>{
-if(!el.hasAttribute(attr))return;
-let store=originalAttributes.get(el);
-if(!store){store={};originalAttributes.set(el,store)}
-if(store[attr]===undefined)store[attr]=el.getAttribute(attr);
-const original=store[attr];
-el.setAttribute(attr,currentLanguage==='en'?translateText(original):restoreBangla(original));
-});
-});
+function translateToBangla(value) {
+  return replaceTrimmedToken(value, enToBnMap);
+}
 
-const continueBtn=document.getElementById('forgotContinueBtn');
-if(continueBtn)continueBtn.textContent=currentLanguage==='en'?'Send Reset Link':'রিসেট লিংক পাঠান';
+function translateByCurrentLanguage(value) {
+  return currentLanguage === 'bn' ? translateToBangla(value) : translateToEnglish(value);
+}
 
-updateDobDayOptions(true);
-syncAllCustomPickers();
-applyConfirmLanguage();
-syncTopRightHeaderButtonForPage(currentAppPage);
-syncQuickComposerAvatar();
-syncPostComposerUser();
-renderMeHub();
-renderStoriesRow();
-}catch(e){console.error('Language apply error:',e)}
+const originalTextNodes = new WeakMap();
+const originalAttributes = new WeakMap();
+
+function translateText(value) { return translateToEnglish(value); }
+function restoreBangla(value) { return translateToBangla(value); }
+
+function isUserContentElement(el) {
+  if (!el) return false;
+  return Boolean(el.closest('[data-user-content="true"], #profileName, #profileEmail, #profileUid, #meHandle, #postTextarea, #viewerName, #viewerTime, #storyViewerStage, #meHistoryRow, #storiesRow'));
+}
+
+function setAppLanguage(lang, { skipConfirm = false } = {}) {
+  const normalized = lang === 'bn' ? 'bn' : 'en';
+  currentLanguage = normalized;
+  try { localStorage.setItem(APP_LANGUAGE_STORAGE_KEY, currentLanguage); } catch (e) {}
+  if (skipConfirm) {
+    pendingLanguage = null;
+    const confirmEl = document.getElementById('languageConfirm');
+    if (confirmEl) confirmEl.style.display = 'none';
+  }
+  applyLanguage();
+}
+
+function syncTopRightHeaderButtonForPage(pageId) {
+  const btn = document.getElementById('headerRightActionBtn');
+  const svg = document.getElementById('headerRightActionSvg');
+  if (!btn || !svg) return;
+
+  const isMePage = (pageId === 'profilePage');
+  if (isMePage) {
+    const settingsLabel = translateByCurrentLanguage('Settings');
+    btn.setAttribute('data-top-btn', 'settings');
+    btn.setAttribute('aria-label', settingsLabel);
+    btn.setAttribute('title', settingsLabel);
+    btn.onclick = () => {
+      openPage('profilePage');
+      const card = document.getElementById('meAccountDetailsCard');
+      if (card) {
+        card.style.display = 'block';
+        card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    };
+    svg.innerHTML = `<defs><linearGradient id="topSettingsGrad" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffd45a"/><stop offset="52%" stop-color="#ff7b93"/><stop offset="100%" stop-color="#bd75ff"/></linearGradient></defs><circle cx="12" cy="12" r="3" stroke="url(#topSettingsGrad)" stroke-width="2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" stroke="url(#topSettingsGrad)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>`;
+  } else {
+    const inboxLabel = translateByCurrentLanguage('Inbox');
+    btn.setAttribute('data-top-btn', 'inbox');
+    btn.setAttribute('aria-label', inboxLabel);
+    btn.setAttribute('title', inboxLabel);
+    btn.onclick = () => openPage('inboxPage');
+    svg.innerHTML = `<defs><linearGradient id="topInboxGrad" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffd45a"/><stop offset="52%" stop-color="#ff7b93"/><stop offset="100%" stop-color="#bd75ff"/></linearGradient><linearGradient id="topInboxDotsGrad" x1="8" y1="11.5" x2="16" y2="11.5" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#ffd45a"/></linearGradient></defs><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" stroke="url(#topInboxGrad)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.2" cy="11.5" r="1.15" fill="url(#topInboxDotsGrad)"/><circle cx="12.5" cy="11.5" r="1.15" fill="url(#topInboxDotsGrad)"/><circle cx="15.8" cy="11.5" r="1.15" fill="url(#topInboxDotsGrad)"/>`;
+  }
+}
+
+function applyLanguage() {
+  try {
+    document.documentElement.lang = currentLanguage;
+    document.getElementById('langBn')?.classList.toggle('active', currentLanguage === 'bn');
+    document.getElementById('langEn')?.classList.toggle('active', currentLanguage === 'en');
+
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      const parent = node.parentElement;
+      if (!parent) continue;
+      if (parent.closest('script,style,.language-selector,#languageConfirm,#customPickerModal')) continue;
+      if (isUserContentElement(parent)) continue;
+      if (!originalTextNodes.has(node)) originalTextNodes.set(node, node.nodeValue);
+      const original = originalTextNodes.get(node);
+      node.nodeValue = translateByCurrentLanguage(original);
+    }
+
+    document.querySelectorAll('input,button,select,option,textarea').forEach(el => {
+      const isUserField = el.hasAttribute('data-user-content') || el.id === 'postTextarea';
+      ['placeholder', 'aria-label', 'title'].forEach(attr => {
+        if (attr === 'placeholder' && isUserField) return;
+        if (!el.hasAttribute(attr)) return;
+        let store = originalAttributes.get(el);
+        if (!store) { store = {}; originalAttributes.set(el, store); }
+        if (store[attr] === undefined) store[attr] = el.getAttribute(attr);
+        const original = store[attr];
+        el.setAttribute(attr, translateByCurrentLanguage(original));
+      });
+    });
+
+    const continueBtn = document.getElementById('forgotContinueBtn');
+    if (continueBtn) continueBtn.textContent = currentLanguage === 'bn' ? 'রিসেট লিংক পাঠান' : 'Send Reset Link';
+
+    const audLbl = document.getElementById('postAudienceLabel');
+    if (audLbl) {
+      const currentAud = POST_AUDIENCES[postAudienceIndex] || 'Friends';
+      audLbl.textContent = translateByCurrentLanguage(currentAud);
+    }
+
+    updateDobDayOptions(true);
+    syncAllCustomPickers();
+    applyConfirmLanguage();
+    syncTopRightHeaderButtonForPage(currentAppPage);
+    syncQuickComposerAvatar();
+    syncPostComposerUser();
+    renderMeHub();
+    renderStoriesRow();
+  } catch (e) { console.error('Language apply error:', e); }
 }
 
 function requestLanguage(lang){
@@ -3188,12 +3262,12 @@ const title=document.getElementById('confirmTitle');
 const message=document.getElementById('confirmMessage');
 const buttons=document.querySelectorAll('.language-confirm-actions button');
 if(!title||!message||buttons.length<2)return;
-title.textContent=currentLanguage==='en'?'Change Language':'ভাষা পরিবর্তন';
-message.textContent=currentLanguage==='en'
-?'Would you like to change the app language?'
-:'আপনি কি অ্যাপের ভাষা পরিবর্তন করতে চান?';
-buttons[0].textContent=currentLanguage==='en'?'No':'না';
-buttons[1].textContent=currentLanguage==='en'?'Yes':'হ্যাঁ';
+title.textContent=currentLanguage==='bn'?'ভাষা পরিবর্তন':'Change Language';
+message.textContent=currentLanguage==='bn'
+?'আপনি কি অ্যাপের ভাষা পরিবর্তন করতে চান?'
+:'Would you like to change the app language?';
+buttons[0].textContent=currentLanguage==='bn'?'না':'No';
+buttons[1].textContent=currentLanguage==='bn'?'হ্যাঁ':'Yes';
 }
 
 function cancelLanguage(){
@@ -3203,12 +3277,17 @@ document.getElementById('languageConfirm').style.display='none';
 
 function confirmLanguage(){
 if(!pendingLanguage)return;
-currentLanguage=pendingLanguage;
-try{localStorage.setItem('flinko_language',currentLanguage)}catch(e){}
+const chosen=pendingLanguage;
 pendingLanguage=null;
-document.getElementById('languageConfirm').style.display='none';
-displayAuthForm(currentAuthPage);
-applyLanguage();
+setAppLanguage(chosen,{skipConfirm:true});
+displayAuthForm(currentAuthPage,true);
+}
+
+function toggleMeLanguage(){
+if(currentAppPage!=='profilePage')return;
+const nextLang=currentLanguage==='bn'?'en':'bn';
+setAppLanguage(nextLang,{skipConfirm:true});
+toast(currentLanguage==='bn'?'ভাষা: বাংলা':'Language: English','success');
 }
 
 /* FIREBASE CONFIG & ISOLATED INSTANCE */
@@ -3269,7 +3348,7 @@ if(Array.isArray(parsed))localPosts=parsed;
 const items=[];
 userStoriesList.slice(0,4).forEach(s=>{
 items.push({
-title:s.caption||s.authorName||(currentLanguage==='en'?'Story':'স্টোরি'),
+title:s.caption||s.authorName||(currentLanguage==='bn'?'স্টোরি':'Story'),
 sub:formatStoryTime(s.createdAtMs),
 img:s.type==='media'&&s.mediaUrl&&s.mediaKind!=='video'?s.mediaUrl:'',
 kind:'story',
@@ -3279,7 +3358,7 @@ onClick:()=>openStoryViewer(userStoriesList,0)
 
 localPosts.slice(0,4).forEach(p=>{
 items.push({
-title:p.text||(p.tags&&p.tags.join(' '))||(currentLanguage==='en'?'Post':'পোস্ট'),
+title:p.text||(p.tags&&p.tags.join(' '))||(currentLanguage==='bn'?'পোস্ট':'Post'),
 sub:formatStoryTime(p.createdAtMs),
 img:p.mediaKind!=='video'&&p.mediaUrl?p.mediaUrl:'',
 kind:'post',
@@ -3292,7 +3371,7 @@ if(!items.length){
 const empty=document.createElement('div');
 empty.className='empty';
 empty.style.width='100%';
-empty.textContent=currentLanguage==='en'?'No history yet.':'কোনো হিস্ট্রি নেই।';
+empty.textContent=currentLanguage==='bn'?'কোনো হিস্ট্রি নেই।':'No history yet.';
 row.appendChild(empty);
 return;
 }
@@ -3313,6 +3392,7 @@ thumb.appendChild(img);
 }else{
 const ph=document.createElement('div');
 ph.className='me-history-thumb-placeholder';
+ph.setAttribute('data-user-content','true');
 ph.textContent=item.title;
 thumb.appendChild(ph);
 }
@@ -3329,6 +3409,7 @@ const meta=document.createElement('div');
 meta.className='me-history-meta-row';
 const titleEl=document.createElement('div');
 titleEl.className='me-history-title';
+titleEl.setAttribute('data-user-content','true');
 titleEl.textContent=item.title;
 meta.appendChild(titleEl);
 card.appendChild(meta);
@@ -3346,6 +3427,8 @@ function renderMeHub(){
 const photo=document.getElementById('profilePhoto');
 const nameEl=document.getElementById('profileName');
 const handleEl=document.getElementById('meHandle');
+const langTitle=document.getElementById('meLanguageTitle');
+const langSub=document.getElementById('meLanguageSub');
 if(photo){
 photo.src=getCurrentUserAvatar();
 photo.alt=getCurrentUserDisplayName();
@@ -3355,6 +3438,12 @@ nameEl.textContent=getCurrentUserDisplayName();
 }
 if(handleEl){
 handleEl.textContent=getCurrentUserHandle();
+}
+if(langTitle){
+langTitle.textContent=currentLanguage==='bn'?'ভাষা':'Language';
+}
+if(langSub){
+langSub.textContent=currentLanguage==='bn'?'বাংলা':'English';
 }
 renderMeHistory();
 }
@@ -3406,7 +3495,7 @@ postAudienceIndex=(postAudienceIndex+1)%POST_AUDIENCES.length;
 const lbl=document.getElementById('postAudienceLabel');
 const chosen=POST_AUDIENCES[postAudienceIndex];
 if(lbl){
-lbl.textContent=currentLanguage==='en'?chosen:restoreBangla(chosen);
+lbl.textContent=translateByCurrentLanguage(chosen);
 }
 }
 
@@ -3423,7 +3512,7 @@ document.querySelectorAll('#postBgStrip .post-bg-swatch').forEach(s=>s.classList
 
 function selectPostBackground(btn,bgVal,isLight){
 if(postMediaDataUrl){
-toast(currentLanguage==='en'?'Remove media to use a post background.':'ব্যাকগ্রাউন্ড ব্যবহার করতে মিডিয়া সরান।','info');
+toast(currentLanguage==='bn'?'ব্যাকগ্রাউন্ড ব্যবহার করতে মিডিয়া সরান।':'Remove media to use a post background.','info');
 return;
 }
 if(postBgStyle===bgVal){
@@ -3459,7 +3548,7 @@ function handlePostMediaFile(event){
 const file=event?.target?.files?.[0];
 if(!file)return;
 if(file.size>2.5*1024*1024){
-toast(currentLanguage==='en'?'Please select a file under 2.5 MB.':'২.৫ MB-এর কম ফাইল নির্বাচন করুন।','warning');
+toast(currentLanguage==='bn'?'২.৫ MB-এর কম ফাইল নির্বাচন করুন।':'Please select a file under 2.5 MB.','warning');
 }
 const kind=file.type.startsWith('video/')?'video':'image';
 const reader=new FileReader();
@@ -3518,12 +3607,12 @@ updatePostSubmitState();
 
 function selectPostOption(optName){
 const labelMap={
-'Music':currentLanguage==='en'?'🎵 Music':'🎵 মিউজিক',
-'Tag people':currentLanguage==='en'?'👤 Tag people':'👤 ট্যাগ',
-'Add location':currentLanguage==='en'?'📍 Location':'📍 লোকেশন',
-'Feeling/activity':currentLanguage==='en'?'😊 Feeling':'😊 অনুভূতি'
+'Music':currentLanguage==='bn'?'🎵 মিউজিক':'🎵 Music',
+'Tag people':currentLanguage==='bn'?'👤 ট্যাগ':'👤 Tag people',
+'Add location':currentLanguage==='bn'?'📍 লোকেশন':'📍 Location',
+'Feeling/activity':currentLanguage==='bn'?'😊 অনুভূতি':'😊 Feeling'
 };
-const chipText=labelMap[optName]||optName;
+const chipText=labelMap[optName]||translateByCurrentLanguage(optName);
 if(!postExtraTags.includes(chipText)){
 postExtraTags.push(chipText);
 renderPostMetaTags();
@@ -3541,7 +3630,7 @@ clearPostMedia();
 resetPostBackground();
 postAudienceIndex=0;
 const lbl=document.getElementById('postAudienceLabel');
-if(lbl)lbl.textContent=currentLanguage==='en'?'Friends':restoreBangla('Friends');
+if(lbl)lbl.textContent=translateByCurrentLanguage('Friends');
 updatePostSubmitState();
 }
 
@@ -3685,11 +3774,11 @@ return Array.from(map.values()).sort((a,b)=>Number(b.createdAtMs||0)-Number(a.cr
 
 function formatStoryTime(createdAtMs){
 const diffSec=Math.max(0,Math.floor((Date.now()-Number(createdAtMs||Date.now()))/1000));
-if(diffSec<60)return currentLanguage==='en'?'Just now':'এইমাত্র';
+if(diffSec<60)return currentLanguage==='bn'?'এইমাত্র':'Just now';
 const mins=Math.floor(diffSec/60);
-if(mins<60)return currentLanguage==='en'?`${mins}m ago`:`${mins} মিনিট আগে`;
+if(mins<60)return currentLanguage==='bn'?`${mins} মিনিট আগে`:`${mins}m ago`;
 const hrs=Math.floor(mins/60);
-return currentLanguage==='en'?`${hrs}h ago`:`${hrs} ঘণ্টা আগে`;
+return currentLanguage==='bn'?`${hrs} ঘণ্টা আগে`:`${hrs}h ago`;
 }
 
 function subscribeUserStories(){
@@ -3756,8 +3845,8 @@ if(!row)return;
 const myName=getCurrentUserDisplayName();
 const hasProfilePic=hasCustomUserPhoto();
 const myAvatar=getCurrentUserAvatar();
-const createLabel=currentLanguage==='en'?'Create story':'স্টোরি তৈরি করুন';
-const yourStoryLabel=currentLanguage==='en'?'Your Story':'আপনার স্টোরি';
+const createLabel=currentLanguage==='bn'?'স্টোরি তৈরি করুন':'Create story';
+const yourStoryLabel=currentLanguage==='bn'?'আপনার স্টোরি':'Your Story';
 const latestStory=userStoriesList[0]||null;
 const hasUnseen=userStoriesList.some(s=>!seenStoryIds.has(String(s.id)));
 
@@ -3787,6 +3876,7 @@ avImg.onerror=()=>{
 avImg.remove();
 const fallbackTxt=document.createElement('div');
 fallbackTxt.className='story-top-text-bg';
+fallbackTxt.setAttribute('data-user-content','true');
 fallbackTxt.textContent=myName;
 topMedia.prepend(fallbackTxt);
 };
@@ -3794,6 +3884,7 @@ topMedia.appendChild(avImg);
 }else{
 const nameBg=document.createElement('div');
 nameBg.className='story-top-text-bg';
+nameBg.setAttribute('data-user-content','true');
 nameBg.textContent=myName;
 topMedia.appendChild(nameBg);
 }
@@ -3843,6 +3934,7 @@ mediaBox.appendChild(img);
 }else{
 const txtBg=document.createElement('div');
 txtBg.className='story-top-text-bg';
+txtBg.setAttribute('data-user-content','true');
 txtBg.textContent=story.caption||story.authorName||myName;
 mediaBox.appendChild(txtBg);
 }
@@ -3864,6 +3956,7 @@ const tileBottom=document.createElement('div');
 tileBottom.className='story-bottom-bar';
 const tileLbl=document.createElement('div');
 tileLbl.className='story-tile-label';
+tileLbl.setAttribute('data-user-content','true');
 tileLbl.textContent=story.caption||story.authorName||myName;
 tileBottom.appendChild(tileLbl);
 tile.appendChild(tileBottom);
@@ -3890,7 +3983,7 @@ storyUploadedDataUrl='';
 return;
 }
 if(file.size>1.8*1024*1024){
-toast(currentLanguage==='en'?'Please choose a file under 1.8 MB.':'১.৮ MB-এর কম ফাইল নির্বাচন করুন।','warning');
+toast(currentLanguage==='bn'?'১.৮ MB-এর কম ফাইল নির্বাচন করুন।':'Please choose a file under 1.8 MB.','warning');
 }
 const reader=new FileReader();
 reader.onload=()=>{
@@ -3973,6 +4066,7 @@ stageEl.appendChild(img);
 if(story.caption){
 const cap=document.createElement('div');
 cap.className='story-viewer-caption';
+cap.setAttribute('data-user-content','true');
 cap.textContent=story.caption;
 stageEl.appendChild(cap);
 }
@@ -4272,7 +4366,7 @@ text.includes('কপি হয়েছে')||text.includes('সম্পন্ন
 text.includes('Congratulations')||text.includes('successfully')||
 text.includes('submitted')||text.includes('copied')||
 text.includes('Refreshed')||text.includes('Story added')||
-text.includes('Post published')
+text.includes('Post published')||text.includes('Language:')||text.includes('ভাষা:')
 )return 'success';
 
 if(
@@ -4295,7 +4389,7 @@ if(!t)return;
 const alertType=type||detectAlertType(message);
 t.classList.remove('toast-error','toast-success','toast-warning','toast-info');
 t.classList.add('toast-'+alertType);
-t.textContent=currentLanguage==='en'?translateText(message):restoreBangla(message);
+t.textContent=translateByCurrentLanguage(message);
 t.style.display='block';
 clearTimeout(window.toastTimer);
 window.toastTimer=setTimeout(()=>t.style.display='none',3000);
@@ -4324,11 +4418,11 @@ if(!icon)return;
 if(input.type==='password'){
 input.type='text';
 icon.innerHTML=`<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle>`;
-button.setAttribute('aria-label',currentLanguage==='en'?'Hide password':'পাসওয়ার্ড লুকান');
+button.setAttribute('aria-label',currentLanguage==='bn'?'পাসওয়ার্ড লুকান':'Hide password');
 }else{
 input.type='password';
 icon.innerHTML=`<path d="M3 3l18 18"></path><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"></path><path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a15.5 15.5 0 0 1-3.1 3.8"></path><path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.4 0 2.7-.3 3.8-.8"></path>`;
-button.setAttribute('aria-label',currentLanguage==='en'?'Show password':'পাসওয়ার্ড দেখুন');
+button.setAttribute('aria-label',currentLanguage==='bn'?'পাসওয়ার্ড দেখুন':'Show password');
 }
 }
 
@@ -4350,7 +4444,7 @@ return;
 if(typeof type==='boolean')type=type?'error':'info';
 if(!['error','success','warning','info'].includes(type))type='info';
 
-s.textContent=currentLanguage==='en'?translateText(message):restoreBangla(message);
+s.textContent=translateByCurrentLanguage(message);
 s.classList.remove('auth-error','auth-success','auth-warning','auth-info');
 s.classList.add('auth-'+type);
 s.style.display='block';
@@ -4432,7 +4526,7 @@ const pw=document.getElementById('registerPassword').value;
 
 document.getElementById('revValName').textContent=(fn+' '+ln).trim()||'-';
 document.getElementById('revValDob').textContent=dob||'-';
-document.getElementById('revValGender').textContent=currentLanguage==='en'?gender:restoreBangla(gender)||'-';
+document.getElementById('revValGender').textContent=gender?translateByCurrentLanguage(gender):'-';
 document.getElementById('revValEmail').textContent=email||'-';
 document.getElementById('revValPass').textContent='•'.repeat(Math.max(pw.length,6));
 }
@@ -4499,10 +4593,10 @@ return true;
 if(step===4){
 const pw=document.getElementById('registerPassword').value;
 const cpw=document.getElementById('confirmPassword').value;
-if(!pw){authStatus('অনুগ্রহ করে একটি পাসওয়ার্ড তৈরি করুন।','error');return false;}
-if(pw.length<6){authStatus('আপনার পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।','error');return false;}
-if(!cpw){authStatus('অনুগ্রহ করে পাসওয়ার্ডটি আবার লিখুন।','error');return false;}
-if(pw!==cpw){authStatus('দুটি পাসওয়ার্ড মিলছে না। অনুগ্রহ করে আবার লিখুন।','error');return false;}
+if(!pw){authStatus('অনুগ্রহ করে একটি পাসওয়ার্ড তৈরি করুন।','error');return false;}
+if(pw.length<6){authStatus('আপনার পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।','error');return false;}
+if(!cpw){authStatus('অনুগ্রহ করে পাসওয়ার্ডটি আবার লিখুন।','error');return false;}
+if(pw!==cpw){authStatus('দুটি পাসওয়ার্ড মিলছে না। অনুগ্রহ করে আবার লিখুন।','error');return false;}
 return true;
 }
 
@@ -4552,165 +4646,80 @@ function resetRegWizardState(step=1){
 currentRegStep=step;
 completedRegSteps=new Set();
 for(let s=1;s<step;s++){
-if(isStepDataValid(s))completedRegSteps.add(s);
+if(isStepDataValid(s)){
+completedRegSteps.add(s);
+}
 }
 saveRegStep(currentRegStep);
 updateStepperUI();
 }
 
-/* AUTH FORM DISPLAY */
+/* FORM SWITCHING */
 let currentAuthPage='login';
 
-function displayAuthForm(page,skipSave=false){
-if(!skipSave && currentAuthPage){
-saveAuthDraft(currentAuthPage);
-}
-currentAuthPage=page;
-saveAuthPage(page);
-
-const isReg=page==='register';
-document.getElementById('loginForm').style.display=page==='login'?'block':'none';
-document.getElementById('registerForm').style.display=isReg?'block':'none';
-document.getElementById('forgotForm').style.display=page==='forgot'?'block':'none';
-
+function applyAuthPageVisibility(page){
+const isWizard=(page==='register');
 const brandHeader=document.getElementById('authBrandHeader');
 const authCard=document.getElementById('authCard');
-const titleEl=document.getElementById('authTitle');
-const subEl=document.getElementById('authSubtitle');
+const authTitle=document.getElementById('authTitle');
+const authSubtitle=document.getElementById('authSubtitle');
 
-if(brandHeader)brandHeader.style.display=isReg?'none':'block';
-if(authCard)authCard.classList.toggle('wizard-mode',isReg);
-if(titleEl)titleEl.style.display=isReg?'none':'block';
-if(subEl)subEl.style.display=isReg?'none':'block';
+if(brandHeader)brandHeader.style.display=isWizard?'none':'block';
+if(authCard)authCard.classList.toggle('wizard-mode',isWizard);
 
-if(page==='login'){
-titleEl.textContent=currentLanguage==='en'?'Welcome Flinko!':'Flinko-তে স্বাগতম!';
-subEl.textContent=currentLanguage==='en'?'Log in to your account':'আপনার একাউন্ট লগইন করুন';
-restoreAuthDraft('login');
-}else if(page==='register'){
+if(authTitle){
+authTitle.style.display=isWizard?'none':'block';
+authTitle.textContent=(page==='forgot')
+?(currentLanguage==='bn'?'পাসওয়ার্ড ভুলে গেছেন':'Forgot Password')
+:(currentLanguage==='bn'?'Flinko-তে স্বাগতম!':'Welcome Flinko!');
+}
+if(authSubtitle){
+authSubtitle.style.display=isWizard?'none':'block';
+authSubtitle.textContent=(page==='forgot')
+?(currentLanguage==='bn'?'আপনার অ্যাকাউন্টের ইমেইল দিন':'Enter your account email')
+:(currentLanguage==='bn'?'আপনার অ্যাকাউন্টে লগইন করুন':'Log in to your account');
+}
+
+document.getElementById('loginForm').style.display=(page==='login')?'block':'none';
+document.getElementById('registerForm').style.display=(page==='register')?'block':'none';
+document.getElementById('forgotForm').style.display=(page==='forgot')?'block':'none';
+}
+
+function displayAuthForm(page,fromHistory=false){
+currentAuthPage=page;
+saveAuthPage(page);
+authStatus('');
+applyAuthPageVisibility(page);
+
+if(page==='register'){
 restoreAuthDraft('register');
-resetRegWizardState(getSavedRegStep());
-}else{
-titleEl.textContent=currentLanguage==='en'?'Forgot Password':'পাসওয়ার্ড ভুলে গেছেন';
-subEl.textContent=currentLanguage==='en'?'Enter your Email Address':'আপনার ইমেইল ঠিকানা লিখুন';
+const stepToShow=fromHistory?getSavedRegStep():1;
+resetRegWizardState(stepToShow);
+}else if(page==='login'){
+restoreAuthDraft('login');
+}else if(page==='forgot'){
 restoreAuthDraft('forgot');
 }
 
-authStatus('');
-applyLanguage();
+if(!fromHistory){
+try{history.pushState({flinkoAuthPage:page,flinkoRegStep:(page==='register'?currentRegStep:1)},'',location.href);}catch(e){}
+}
 }
 
 function showLoginForm(){
-if(currentAuthPage==='register'){
-clearRegStepInputs(currentRegStep);
-if(currentRegStep>1){
-prevRegStep(currentRegStep);
-return;
-}
-clearAuthFormInputs('register');
-}else if(currentAuthPage){
-clearAuthFormInputs(currentAuthPage);
-}
-displayAuthForm('login',true);
+clearAllAuthInputs();
+resetRegWizardState(1);
+displayAuthForm('login',false);
 }
 
 function showRegisterForm(){
-if(currentAuthPage==='login'){
-clearAuthFormInputs('login');
-}else if(currentAuthPage){
-saveAuthDraft(currentAuthPage);
-}
-if(currentAuthPage==='register')return;
-saveRegStep(1);
-try{history.pushState({flinkoAuthPage:'register',flinkoRegStep:1},'',location.href)}catch(e){}
-displayAuthForm('register',true);
+clearAllAuthInputs();
+displayAuthForm('register',false);
 }
 
 function showForgotForm(){
-if(currentAuthPage==='login'){
-clearAuthFormInputs('login');
-}else if(currentAuthPage){
-saveAuthDraft(currentAuthPage);
-}
-if(currentAuthPage==='forgot')return;
-try{history.pushState({flinkoAuthPage:'forgot'},'',location.href)}catch(e){}
-displayAuthForm('forgot',true);
-}
-
-window.addEventListener('popstate',function(){
-if(document.getElementById('storyViewerModal')?.classList.contains('open')){
-closeStoryViewer();
-if(currentUser && currentAppPage!=='homePage'){
-pushAppHistoryEntry(currentAppPage);
-}
-return;
-}
-
-if(closingPickerFromHistory){
-closingPickerFromHistory=false;
-return;
-}
-
-if(isPickerOpen()){
-closeCustomPicker(true);
-return;
-}
-
-if(currentUser){
-if(historyDepthAdded>0){
-historyDepthAdded=Math.max(0,historyDepthAdded-1);
-}
-stepBackInApp(true);
-return;
-}
-
-const loginVisible=document.getElementById('loginScreen').style.display!=='none';
-if(!loginVisible)return;
-
-if(currentAuthPage==='register'){
-clearRegStepInputs(currentRegStep);
-if(currentRegStep>1){
-currentRegStep=currentRegStep-1;
-saveRegStep(currentRegStep);
-restoreAuthDraft('register');
-updateStepperUI();
-authStatus('');
-return;
-}
-clearAuthFormInputs('register');
-displayAuthForm('login',true);
-return;
-}
-
-if(currentAuthPage==='forgot'){
-clearAuthFormInputs('forgot');
-displayAuthForm('login',true);
-return;
-}
-});
-
-/* BLOCK ADMIN / MODERATOR ACCOUNTS IN USER APP */
-async function checkAndBlockAdminLogin(userObj){
-if(!userObj||!userObj.email||!auth||!db)return false;
-const email=String(userObj.email).toLowerCase();
-
-if(email===ADMIN_EMAIL){
-await auth.signOut();
-authStatus('🚫 Admin account cannot be used to login in User App!','error');
-return true;
-}
-
-try{
-const snap=await withTimeout(db.collection('admins').where('email','==',email).get(),3500);
-if(!snap.empty){
-await auth.signOut();
-authStatus('🚫 Admin/Moderator accounts are not allowed in the User App!','error');
-return true;
-}
-}catch(e){
-console.error(e);
-}
-return false;
+clearAllAuthInputs();
+displayAuthForm('forgot',false);
 }
 
 /* EMAIL LOGIN */
@@ -4719,59 +4728,51 @@ const emailInput=document.getElementById('loginEmail');
 sanitizeInputWithCursor(emailInput,filterEmailCharacters);
 const email=emailInput.value.trim().toLowerCase();
 const password=document.getElementById('loginPassword').value;
+
+if(!email){authStatus('অনুগ্রহ করে আপনার ইমেইল ঠিকানা লিখুন।','error');return;}
+if(!validEmail(email)||!email.endsWith('@gmail.com')){
+authStatus('সঠিক ইমেইল ঠিকানা লিখুন। ইমেইল অবশ্যই @gmail.com দিয়ে শেষ হতে হবে।','error');
+return;
+}
+if(!password){authStatus('অনুগ্রহ করে আপনার পাসওয়ার্ড লিখুন।','error');return;}
+
 const btn=document.querySelector('#loginForm .auth-main-btn');
-
-if(!email){
-authStatus('অনুগ্রহ করে আপনার ইমেইল ঠিকানা লিখুন।','error');
-return;
-}
-if(!validEmail(email)){
-authStatus('অনুগ্রহ করে সঠিক ইমেইল ঠিকানা লিখুন।','error');
-return;
-}
-if(!password){
-authStatus('অনুগ্রহ করে আপনার পাসওয়ার্ড লিখুন।','error');
-return;
-}
-
-btn.disabled=true;
-const loginLoadingText = currentLanguage === 'en' ? 'Logging in...' : 'লগইন হচ্ছে...';
-authStatus(loginLoadingText, 'info');
+if(btn)btn.disabled=true;
+authStatus('লগইন হচ্ছে...','info');
 
 try{
 const cred=await auth.signInWithEmailAndPassword(email,password);
-const isAdmin=await checkAndBlockAdminLogin(cred.user);
-if(isAdmin)return;
-
-clearAllAuthInputs();
-clearAuthDrafts();
-authStatus('Login সফল হয়েছে!','success');
-}catch(e){
-console.error(e);
-let msg='ইমেইল ঠিকানা অথবা পাসওয়ার্ড সঠিক নয়।';
-if(e.code==='auth/wrong-password'||e.code==='auth/invalid-credential'){
-msg='আপনার পাসওয়ার্ড সঠিক নয়। অনুগ্রহ করে সঠিক পাসওয়ার্ড লিখুন।';
-}
-else if(e.code==='auth/user-not-found')msg='এই ইমেইল দিয়ে কোনো অ্যাকাউন্ট পাওয়া যায়নি। প্রথমে অ্যাকাউন্ট তৈরি করুন।';
-else if(e.code==='auth/invalid-email')msg='অনুগ্রহ করে সঠিক ইমেইল ঠিকানা লিখুন।';
-else if(e.code==='auth/too-many-requests')msg='অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ পরে চেষ্টা করুন।';
-else if(e.code==='auth/network-request-failed')msg='আপনার ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।';
-authStatus(msg,'error');
-}finally{
-btn.disabled=false;
-}
-}
-
-/* ACCOUNT REGISTRATION (5-STEP WIZARD) */
-async function registerAccount(){
-for(let s=1;s<=4;s++){
-if(!validateRegStep(s)){
-goToRegStep(s);
+if(email===ADMIN_EMAIL){
+await auth.signOut();
+authStatus('🚫 Admin account cannot log in here!','error');
+if(btn)btn.disabled=false;
 return;
 }
+await ensureUserDocument(cred.user);
+clearAllAuthInputs();
+authStatus('লগইন সফল হয়েছে!','success');
+}catch(e){
+let msg='ইমেইল ঠিকানা অথবা পাসওয়ার্ড সঠিক নয়।';
+if(e.code==='auth/wrong-password'||e.code==='auth/invalid-credential'){
+msg='আপনার পাসওয়ার্ড সঠিক নয়। অনুগ্রহ করে সঠিক পাসওয়ার্ড লিখুন।';
+}else if(e.code==='auth/user-not-found'||e.code==='auth/invalid-email'){
+msg='ইমেইল ঠিকানা অথবা পাসওয়ার্ড সঠিক নয়।';
+}else if(e.code==='auth/too-many-requests'){
+msg='অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ পরে চেষ্টা করুন।';
+}else if(e.code==='auth/network-request-failed'){
+msg='আপনার ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।';
+}
+authStatus(msg,'error');
+if(btn)btn.disabled=false;
+}
 }
 
-syncDobFromParts();
+/* REGISTER ACCOUNT (FROM STEP 5) */
+async function registerAccount(){
+if(!validateRegStep(1)||!validateRegStep(2)||!validateRegStep(3)||!validateRegStep(4)){
+return;
+}
+
 const firstName=document.getElementById('registerFirstName').value.trim().normalize('NFC');
 const lastName=document.getElementById('registerLastName').value.trim().normalize('NFC');
 const name=(firstName+' '+lastName).trim();
@@ -4779,44 +4780,47 @@ const dob=document.getElementById('registerDob').value.trim();
 const gender=document.getElementById('registerGender').value.trim();
 const email=filterEmailCharacters(document.getElementById('registerEmail').value).trim().toLowerCase();
 const password=document.getElementById('registerPassword').value;
-const btn=document.getElementById('createAccountSubmitBtn');
 
-btn.disabled=true;
+const btn=document.getElementById('createAccountSubmitBtn');
+if(btn)btn.disabled=true;
 authStatus('অ্যাকাউন্ট তৈরি হচ্ছে...','info');
 
 try{
 const cred=await auth.createUserWithEmailAndPassword(email,password);
-await cred.user.updateProfile({displayName:name});
-
-try{
-await withTimeout(db.collection('users').doc(cred.user.uid).set({
+const u=cred.user;
+if(u.updateProfile){
+await u.updateProfile({displayName:name}).catch(()=>{});
+}
+await db.collection('users').doc(u.uid).set({
 name:name,
 firstName:firstName,
 lastName:lastName,
 dob:dob,
 gender:gender,
 email:email,
+role:'user',
+provider:'password',
+photoURL:u.photoURL||'',
 createdAt:firebase.firestore.FieldValue.serverTimestamp(),
-role:'user'
-}),3500);
-}catch(dbErr){
-console.error('Firestore write error:',dbErr);
-}
+lastLogin:firebase.firestore.FieldValue.serverTimestamp()
+},{merge:true});
 
 clearAllAuthInputs();
-clearAuthDrafts();
 resetRegWizardState(1);
 authStatus('অভিনন্দন! আপনার অ্যাকাউন্ট সফলভাবে তৈরি হয়েছে।','success');
 }catch(e){
-console.error(e);
 let msg='আপনার অ্যাকাউন্ট তৈরি করা সম্ভব হয়নি। অনুগ্রহ করে আবার চেষ্টা করুন।';
-if(e.code==='auth/email-already-in-use')msg='এই ইমেইল ঠিকানা দিয়ে ইতোমধ্যে একটি অ্যাকাউন্ট তৈরি করা হয়েছে। অনুগ্রহ করে লগইন করুন।';
-else if(e.code==='auth/weak-password')msg='আপনার পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।';
-else if(e.code==='auth/invalid-email')msg='অনুগ্রহ করে সঠিক ইমেইল ঠিকানা লিখুন।';
-else if(e.code==='auth/network-request-failed')msg='আপনার ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।';
+if(e.code==='auth/email-already-in-use'){
+msg='এই ইমেইল ঠিকানা দিয়ে ইতোমধ্যে একটি অ্যাকাউন্ট তৈরি করা হয়েছে। অনুগ্রহ করে লগইন করুন।';
+}else if(e.code==='auth/invalid-email'){
+msg='সঠিক ইমেইল ঠিকানা লিখুন। ইমেইল অবশ্যই @gmail.com দিয়ে শেষ হতে হবে।';
+}else if(e.code==='auth/weak-password'){
+msg='আপনার পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।';
+}else if(e.code==='auth/network-request-failed'){
+msg='আপনার ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।';
+}
 authStatus(msg,'error');
-}finally{
-btn.disabled=false;
+if(btn)btn.disabled=false;
 }
 }
 
@@ -4826,46 +4830,144 @@ const emailInput=document.getElementById('forgotEmail');
 sanitizeInputWithCursor(emailInput,filterEmailCharacters);
 const email=emailInput.value.trim().toLowerCase();
 const btn=document.getElementById('forgotContinueBtn');
-
-if(!email){
-authStatus('অনুগ্রহ করে আপনার ইমেইল ঠিকানা লিখুন।','error');
-return;
-}
+if(!email){authStatus('অনুগ্রহ করে আপনার ইমেইল ঠিকানা লিখুন।','error');return;}
 if(!validEmail(email)||!email.endsWith('@gmail.com')){
 authStatus('সঠিক ইমেইল ঠিকানা লিখুন। ইমেইল অবশ্যই @gmail.com দিয়ে শেষ হতে হবে।','error');
 return;
 }
 
-if(email===ADMIN_EMAIL){
-authStatus('🚫 Admin password reset is not allowed here!','error');
-return;
-}
-
-btn.disabled=true;
-authStatus('যাচাই করা হচ্ছে...','info');
+if(btn)btn.disabled=true;
+authStatus('রিসেট লিংক পাঠানো হচ্ছে...','info');
 
 try{
-const snap=await withTimeout(db.collection('users').where('email','==',email).limit(1).get(),4000);
+const snap=await withTimeout(db.collection('users').where('email','==',email).limit(1).get(),5000);
 if(snap.empty){
 authStatus('এই ইমেইল দিয়ে কোনো অ্যাকাউন্ট পাওয়া যায়নি। প্রথমে অ্যাকাউন্ট তৈরি করুন।','error');
+if(btn)btn.disabled=false;
 return;
 }
 
-authStatus('রিসেট লিংক পাঠানো হচ্ছে...','info');
-await auth.sendPasswordResetEmail(email);
-clearAuthFormInputs('forgot');
+await withTimeout(auth.sendPasswordResetEmail(email),5000);
 authStatus('রিসেট লিংক পাঠানো হয়েছে। ইমেইল ইনবক্স দেখুন।','success');
+if(btn)btn.disabled=false;
 }catch(e){
-console.error(e);
-let msg='রিসেট লিংক পাঠানো যায়নি। আবার চেষ্টা করুন।';
-if(e.code==='auth/user-not-found')msg='এই ইমেইল দিয়ে কোনো অ্যাকাউন্ট পাওয়া যায়নি। প্রথমে অ্যাকাউন্ট তৈরি করুন।';
-else if(e.code==='auth/invalid-email')msg='অনুগ্রহ করে সঠিক ইমেইল ঠিকানা লিখুন।';
-else if(e.code==='auth/network-request-failed')msg='আপনার ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।';
-else if(e.message&&e.message.includes('timeout'))msg='আপনার ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।';
-authStatus(msg,'error');
-}finally{
-btn.disabled=false;
+if(e.message==='Request timeout'||(e.code&&e.code.includes('unavailable'))){
+authStatus('ডেটাবেস সংযোগে সমস্যা হয়েছে','error');
+}else if(e.code==='auth/user-not-found'||e.code==='auth/invalid-email'){
+authStatus('এই ইমেইল দিয়ে কোনো অ্যাকাউন্ট পাওয়া যায়নি। প্রথমে অ্যাকাউন্ট তৈরি করুন।','error');
+}else if(e.code==='auth/network-request-failed'){
+authStatus('আপনার ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।','error');
+}else{
+authStatus('রিসেট লিংক পাঠানো যায়নি। আবার চেষ্টা করুন।','error');
 }
+if(btn)btn.disabled=false;
+}
+}
+
+/* ENSURE FIRESTORE USER DOC */
+async function ensureUserDocument(user){
+const ref=db.collection('users').doc(user.uid);
+let docSnap=null;
+try{
+docSnap=await withTimeout(ref.get(),4500);
+}catch(e){
+console.warn('Firestore read timeout, using auth profile fallback:',e);
+}
+
+const existingData=(docSnap&&docSnap.exists)?(docSnap.data()||{}):{};
+const fallbackName=user.displayName||(user.email?user.email.split('@')[0]:'User');
+
+const profilePayload={
+name:existingData.name||fallbackName,
+email:user.email||existingData.email||'',
+role:existingData.role||'user',
+provider:existingData.provider||(user.providerData&&user.providerData[0]&&user.providerData[0].providerId)||'password',
+photoURL:existingData.photoURL||user.photoURL||'',
+lastLogin:firebase.firestore.FieldValue.serverTimestamp()
+};
+if(!docSnap||!docSnap.exists){
+profilePayload.createdAt=firebase.firestore.FieldValue.serverTimestamp();
+}
+
+ref.set(profilePayload,{merge:true}).catch(err=>console.warn('Background user profile sync warning:',err));
+
+userData={...existingData,...profilePayload};
+renderProfile(user);
+}
+
+function renderProfile(user){
+const displayName=userData.name||user.displayName||(user.email?user.email.split('@')[0]:'User');
+document.getElementById('profileName').textContent=displayName;
+document.getElementById('profileEmail').textContent=user.email||userData.email||'';
+document.getElementById('profileUid').textContent=user.uid;
+document.getElementById('accountType').textContent=translateByCurrentLanguage('Email & Password');
+syncQuickComposerAvatar();
+renderMeHub();
+renderStoriesRow();
+}
+
+/* AUTH STATE LISTENER */
+if(auth){
+auth.onAuthStateChanged(async user=>{
+const loading=document.getElementById('authLoading');
+try{
+if(user){
+currentUser=user;
+document.body.classList.add('in-dashboard');
+setAuthRefreshProtection(false);
+if(loading)loading.style.display='none';
+syncAuthLoadingVisibility();
+document.getElementById('loginScreen').style.display='none';
+document.getElementById('appScreen').style.display='block';
+document.getElementById('bottomNav').style.display='grid';
+await ensureUserDocument(user);
+subscribeUserStories();
+
+const pageToOpen=restoreAppPageStack(user.uid);
+historyDepthAdded=0;
+openPage(pageToOpen,{fromRestore:!hasHandledInitialAuthState});
+hasHandledInitialAuthState=true;
+}else{
+currentUser=null;
+userData={};
+userStoriesList=[];
+seenStoryIds=new Set();
+appPageStack=['homePage'];
+uploadOriginPage='homePage';
+historyDepthAdded=0;
+if(storiesUnsubscribe){
+try{storiesUnsubscribe();}catch(e){}
+storiesUnsubscribe=null;
+}
+document.body.classList.remove('in-dashboard');
+syncUploadScrollLock(false);
+setAuthRefreshProtection(true);
+if(loading)loading.style.display='none';
+syncAuthLoadingVisibility();
+document.getElementById('appScreen').style.display='none';
+document.getElementById('bottomNav').style.display='none';
+document.getElementById('loginScreen').style.display='flex';
+
+const savedAuthPage=sessionStorage.getItem(AUTH_PAGE_KEY);
+const validAuthPage=(savedAuthPage==='register'||savedAuthPage==='forgot')?savedAuthPage:'login';
+displayAuthForm(validAuthPage,true);
+hasHandledInitialAuthState=true;
+}
+}catch(e){
+console.error('Auth state error:',e);
+if(loading)loading.style.display='none';
+syncAuthLoadingVisibility();
+}
+});
+}else{
+const loading=document.getElementById('authLoading');
+if(loading)loading.style.display='none';
+syncAuthLoadingVisibility();
+setAuthRefreshProtection(true);
+document.getElementById('loginScreen').style.display='flex';
+const savedAuthPage=sessionStorage.getItem(AUTH_PAGE_KEY);
+const validAuthPage=(savedAuthPage==='register'||savedAuthPage==='forgot')?savedAuthPage:'login';
+displayAuthForm(validAuthPage,true);
 }
 
 /* LOGOUT */
@@ -4874,231 +4976,234 @@ if(storiesUnsubscribe){
 try{storiesUnsubscribe();}catch(e){}
 storiesUnsubscribe=null;
 }
-try{
 if(currentUser){
+try{
 sessionStorage.removeItem('flinko_page_'+currentUser.uid);
 sessionStorage.removeItem(getPageStackStorageKey(currentUser.uid));
-}
 }catch(e){}
-historyDepthAdded=0;
+}
 appPageStack=['homePage'];
 uploadOriginPage='homePage';
-clearAllAuthInputs();
-clearAuthDrafts();
-resetRegWizardState(1);
-if(auth)await auth.signOut();
-}
-
-/* AUTH STATE LISTENER */
-if(auth){
-auth.onAuthStateChanged(async user=>{
-if(user){
-const isAdmin=await checkAndBlockAdminLogin(user);
-if(isAdmin){
-document.getElementById('authLoading').style.display='none';
-syncAuthLoadingVisibility();
-document.body.classList.remove('in-dashboard');
-setAuthRefreshProtection(true);
-document.getElementById('loginScreen').style.display='flex';
-document.getElementById('appScreen').style.display='none';
-document.getElementById('bottomNav').style.display='none';
-displayAuthForm('login');
-hasHandledInitialAuthState=true;
-return;
-}
-
-currentUser=user;
 historyDepthAdded=0;
-clearAllAuthInputs();
 clearAuthDrafts();
-setAuthRefreshProtection(false);
-document.getElementById('authLoading').style.display='none';
-syncAuthLoadingVisibility();
-document.body.classList.add('in-dashboard');
-document.getElementById('loginScreen').style.display='none';
-document.getElementById('appScreen').style.display='block';
-document.getElementById('bottomNav').style.display='grid';
-const savedPage=restoreAppPageStack(user.uid);
-openPage(savedPage,{fromRestore:true});
-loadUserProfile(user);
-subscribeUserStories();
-hasHandledInitialAuthState=true;
-}else{
-if(storiesUnsubscribe){
-try{storiesUnsubscribe();}catch(e){}
-storiesUnsubscribe=null;
-}
-userStoriesList=[];
-seenStoryIds=new Set();
-currentUser=null;
-userData={};
-historyDepthAdded=0;
-appPageStack=['homePage'];
-uploadOriginPage='homePage';
-document.getElementById('authLoading').style.display='none';
-syncAuthLoadingVisibility();
-document.body.classList.remove('in-dashboard');
-setAuthRefreshProtection(true);
-document.getElementById('loginScreen').style.display='flex';
-document.getElementById('appScreen').style.display='none';
-document.getElementById('bottomNav').style.display='none';
-syncUploadScrollLock(false);
-
-if(!hasHandledInitialAuthState){
-let restoredAuthPage='login';
-try{
-const p=sessionStorage.getItem(AUTH_PAGE_KEY);
-if(p==='login'||p==='register'||p==='forgot')restoredAuthPage=p;
-}catch(e){}
-displayAuthForm(restoredAuthPage);
-hasHandledInitialAuthState=true;
-}else{
-displayAuthForm('login');
-}
-}
-});
+if(auth)await auth.signOut().catch(()=>{});
+location.reload();
 }
 
-async function loadUserProfile(user){
-const fallbackName=user.displayName||user.email.split('@')[0];
-const fallbackPhoto=user.photoURL||'https://via.placeholder.com/100';
-userData={name:fallbackName,email:user.email,photoURL:fallbackPhoto};
+/* CUSTOM PULL TO REFRESH SYSTEM */
+let ptrStartY=0,ptrStartX=0,ptrPulling=false,ptrRefreshing=false,ptrReady=false;
+const PTR_THRESHOLD=78;
+const PTR_MAX_PULL=125;
 
-document.getElementById('profileName').textContent=fallbackName;
-document.getElementById('profileEmail').textContent=user.email;
-document.getElementById('profileUid').textContent=user.uid;
-document.getElementById('profilePhoto').src=fallbackPhoto;
-syncQuickComposerAvatar();
-syncPostComposerUser();
-renderMeHub();
-renderStoriesRow();
-
-try{
-const doc=await withTimeout(db.collection('users').doc(user.uid).get(),3500);
-if(doc.exists){
-userData={...userData,...doc.data()};
-const finalName=userData.name||fallbackName;
-const finalPhoto=userData.photoURL||fallbackPhoto;
-document.getElementById('profileName').textContent=finalName;
-document.getElementById('profilePhoto').src=finalPhoto;
-syncQuickComposerAvatar();
-syncPostComposerUser();
-renderMeHub();
-renderStoriesRow();
-}
-}catch(e){
-console.error(e);
-}
-}
-
-/* CUSTOM PULL TO REFRESH (ANDROID / CHROME / WEBVIEW SAFE) */
-(function initCustomPullToRefresh(){
+function resetPtrVisual(){
 const ptr=document.getElementById('ptrIndicator');
 const circle=document.getElementById('ptrCircle');
 const appContent=document.getElementById('appContent')||document.getElementById('appScreen');
-if(!ptr||!circle||!appContent)return;
-
-const circumference=2*Math.PI*10.5;
-circle.style.strokeDasharray=circumference;
-circle.style.strokeDashoffset=circumference;
-
-let startY=0;
-let startX=0;
-let pulling=false;
-let isRefreshing=false;
-let pullDistance=0;
-const threshold=74;
-const maxPull=115;
-
-function setVisualPull(dist){
-const clamped=Math.max(0,Math.min(dist,maxPull));
-const progress=Math.min(clamped/threshold,1);
-
-if(clamped>2){
-ptr.style.opacity='1';
-ptr.style.top=(8+clamped*0.42)+'px';
-circle.style.strokeDashoffset=circumference*(1-progress*0.78);
-appContent.style.transform=`translateY(${clamped*0.35}px)`;
-}else{
-ptr.style.opacity='0';
-ptr.style.top='-65px';
-circle.style.strokeDashoffset=circumference;
-appContent.style.transform='translateY(0px)';
-}
-}
-
-function resetVisualPull(){
-pulling=false;
-pullDistance=0;
+if(ptr){
 ptr.classList.remove('ptr-refreshing');
 ptr.style.opacity='0';
 ptr.style.top='-65px';
-circle.style.strokeDashoffset=circumference;
+}
+if(circle){
+circle.style.strokeDashoffset='66';
+}
+if(appContent){
+appContent.style.transition='transform .22s ease';
 appContent.style.transform='translateY(0px)';
 }
+ptrPulling=false;
+ptrReady=false;
+}
 
-window.addEventListener('touchstart',e=>{
-if(isRefreshing||e.touches.length!==1)return;
-if(FULLSCREEN_APP_PAGES.includes(currentAppPage))return;
-if(isPickerOpen()||document.getElementById('storyViewerModal')?.classList.contains('open'))return;
-const loginVisible=document.getElementById('loginScreen')&&getComputedStyle(document.getElementById('loginScreen')).display!=='none';
-if(loginVisible)return;
+function isPullToRefreshBlocked(){
+if(isPickerOpen())return true;
+if(document.getElementById('storyViewerModal')?.classList.contains('open'))return true;
+if(document.body.classList.contains('auth-refresh-locked'))return true;
+if(document.body.classList.contains('upload-ptr-locked'))return true;
+if(FULLSCREEN_APP_PAGES.includes(currentAppPage))return true;
+const appScreen=document.getElementById('appScreen');
+if(!appScreen||getComputedStyle(appScreen).display==='none')return true;
+return false;
+}
 
-const scrollTop=window.scrollY||document.documentElement.scrollTop||document.body.scrollTop||0;
+function triggerAppRefresh(){
+if(ptrRefreshing)return;
+ptrRefreshing=true;
+
+const ptr=document.getElementById('ptrIndicator');
+const circle=document.getElementById('ptrCircle');
+const appContent=document.getElementById('appContent')||document.getElementById('appScreen');
+
+if(ptr){
+ptr.style.opacity='1';
+ptr.style.top='66px';
+ptr.classList.add('ptr-refreshing');
+}
+if(circle){
+circle.style.strokeDashoffset='18';
+}
+if(appContent){
+appContent.style.transition='transform .2s ease';
+appContent.style.transform='translateY(42px)';
+}
+
+setTimeout(()=>{
+if(currentUser){
+if(db){
+db.collection('users').doc(currentUser.uid).get().then(doc=>{
+if(doc.exists){
+userData={...userData,...doc.data()};
+renderProfile(currentUser);
+}
+}).catch(()=>{});
+}
+subscribeUserStories();
+}
+openPage(currentAppPage);
+
+setTimeout(()=>{
+ptrRefreshing=false;
+resetPtrVisual();
+toast('Refreshed','success');
+},420);
+},550);
+}
+
+document.addEventListener('touchstart',e=>{
+if(isPullToRefreshBlocked())return;
+if(ptrRefreshing||e.touches.length!==1)return;
+const scrollTop=window.scrollY||document.documentElement.scrollTop||0;
 if(scrollTop<=0){
-startY=e.touches[0].clientY;
-startX=e.touches[0].clientX;
-pulling=true;
-pullDistance=0;
+ptrStartY=e.touches[0].clientY;
+ptrStartX=e.touches[0].clientX;
+ptrPulling=true;
+ptrReady=false;
+const appContent=document.getElementById('appContent')||document.getElementById('appScreen');
+if(appContent)appContent.style.transition='none';
 }
 },{passive:true});
 
-window.addEventListener('touchmove',e=>{
-if(!pulling||isRefreshing||e.touches.length!==1)return;
-const scrollTop=window.scrollY||document.documentElement.scrollTop||document.body.scrollTop||0;
-if(scrollTop>0){
-resetVisualPull();
+document.addEventListener('touchmove',e=>{
+if(!ptrPulling||ptrRefreshing)return;
+if(isPullToRefreshBlocked()){
+resetPtrVisual();
+return;
+}
+const scrollTop=window.scrollY||document.documentElement.scrollTop||0;
+const currentY=e.touches[0].clientY;
+const currentX=e.touches[0].clientX;
+const deltaY=currentY-ptrStartY;
+const deltaX=Math.abs(currentX-ptrStartX);
+
+if(scrollTop>0||deltaY<=0||deltaX>deltaY*1.2){
+resetPtrVisual();
 return;
 }
 
-const currentY=e.touches[0].clientY;
-const currentX=e.touches[0].clientX;
-const deltaY=currentY-startY;
-const deltaX=Math.abs(currentX-startX);
+if(e.cancelable)e.preventDefault();
 
-if(deltaY>8 && deltaY>deltaX){
-pullDistance=deltaY;
-setVisualPull(pullDistance);
-}else if(deltaY<-4){
-resetVisualPull();
+const damped=Math.min(deltaY*0.48,PTR_MAX_PULL);
+const progress=Math.min(damped/PTR_THRESHOLD,1);
+
+const ptr=document.getElementById('ptrIndicator');
+const circle=document.getElementById('ptrCircle');
+const appContent=document.getElementById('appContent')||document.getElementById('appScreen');
+
+if(ptr){
+ptr.style.opacity=String(Math.min(progress*1.25,1));
+ptr.style.top=(-52+(damped*0.95))+'px';
 }
-},{passive:true});
+if(circle){
+circle.style.strokeDashoffset=String(66-(progress*48));
+}
+if(appContent){
+appContent.style.transform=`translateY(${damped*0.45}px)`;
+}
 
-function finishTouchPull(){
-if(!pulling||isRefreshing)return;
+ptrReady=damped>=PTR_THRESHOLD;
+},{passive:false});
 
-if(pullDistance>=threshold){
-isRefreshing=true;
-pulling=false;
-ptr.classList.add('ptr-refreshing');
-ptr.style.opacity='1';
-ptr.style.top='28px';
-appContent.style.transform='translateY(26px)';
-
-setTimeout(()=>{
-toast('রিফ্রেশ সম্পন্ন হয়েছে','success');
-resetVisualPull();
-isRefreshing=false;
-},650);
+function handleTouchEndOrCancel(){
+if(!ptrPulling||ptrRefreshing)return;
+ptrPulling=false;
+if(ptrReady){
+triggerAppRefresh();
 }else{
-resetVisualPull();
+resetPtrVisual();
 }
 }
 
-window.addEventListener('touchend',finishTouchPull,{passive:true});
-window.addEventListener('touchcancel',finishTouchPull,{passive:true});
-})();
+document.addEventListener('touchend',handleTouchEndOrCancel,{passive:true});
+document.addEventListener('touchcancel',handleTouchEndOrCancel,{passive:true});
 
+/* BROWSER BACK BUTTON HANDLING */
+window.addEventListener('popstate',event=>{
+if(isPickerOpen()){
+closeCustomPicker(true);
+return;
+}
+
+if(document.getElementById('storyViewerModal')?.classList.contains('open')){
+closeStoryViewer();
+if(currentAppPage!=='homePage'){
+pushAppHistoryEntry(currentAppPage);
+}
+return;
+}
+
+const loginScreen=document.getElementById('loginScreen');
+const onAuthScreen=loginScreen && getComputedStyle(loginScreen).display!=='none';
+
+if(onAuthScreen){
+const state=event.state;
+if(state && state.flinkoAuthPage){
+const targetPage=state.flinkoAuthPage;
+if(targetPage==='register'){
+const step=Number(state.flinkoRegStep)||getSavedRegStep()||1;
+displayAuthForm('register',true);
+resetRegWizardState(step);
+}else{
+displayAuthForm(targetPage,true);
+}
+return;
+}
+
+if(currentAuthPage==='register'){
+if(currentRegStep>1){
+currentRegStep=currentRegStep-1;
+saveRegStep(currentRegStep);
+restoreAuthDraft('register');
+updateStepperUI();
+}else{
+clearAuthFormInputs('register');
+displayAuthForm('login',true);
+}
+return;
+}
+
+if(currentAuthPage==='forgot'){
+clearAuthFormInputs('forgot');
+displayAuthForm('login',true);
+return;
+}
+
+return;
+}
+
+if(currentUser){
+if(historyDepthAdded>0){
+historyDepthAdded=Math.max(0,historyDepthAdded-1);
+}
+if(currentAppPage==='homePage'){
+appPageStack=['homePage'];
+activatePageUI('homePage');
+return;
+}
+stepBackInApp(true);
+}
+});
+
+/* INITIAL LANGUAGE APPLY */
 applyLanguage();
 </script>
 </body>
