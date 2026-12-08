@@ -2245,7 +2245,7 @@ What's on your mind?
 </div>
 
 <div class="me-action-btns">
-<button type="button" class="me-btn-light" id="mePrimaryBtn" onclick="openUploadAction('Create Post')">Create Post</button>
+<button type="button" class="me-btn-light" id="mePrimaryBtn" onclick="openMeProfileView()">View Profile</button>
 <button type="button" class="me-btn-dark" id="meSecondaryBtn" onclick="toggleMeAccountDetails()">Account Info</button>
 </div>
 
@@ -3075,6 +3075,7 @@ const EN_TO_BN_PAIRS = [
   ['Feeling/activity', 'অনুভূতি/কার্যক্রম'],
   ['Post', 'পোস্ট'],
   ['Post published!', 'পোস্ট প্রকাশিত হয়েছে!'],
+  ['View Profile', 'প্রোফাইল দেখুন'],
   ['Account Info', 'অ্যাকাউন্ট তথ্য'],
   ['History', 'হিস্ট্রি'],
   ['Library', 'লাইব্রেরি'],
@@ -3347,6 +3348,14 @@ const rawName=getCurrentUserDisplayName().replace(/[^A-Za-z0-9_]/g,'');
 const emailPrefix=currentUser?.email?String(currentUser.email).split('@')[0].replace(/[^A-Za-z0-9_]/g,''):'';
 const base=rawName||emailPrefix||'user';
 return '@'+base.toLowerCase();
+}
+
+function openMeProfileView(){
+const card=document.getElementById('meAccountDetailsCard');
+if(card){
+card.style.display='block';
+card.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
 }
 
 function toggleMeAccountDetails(){
@@ -4670,24 +4679,20 @@ return true;
 return true;
 }
 
-function goToRegStep(step){
-if(step<1||step>5)return;
-currentRegStep=step;
-saveRegStep(currentRegStep);
-updateStepperUI();
-}
-
 function nextRegStep(step){
 if(!validateRegStep(step))return;
 completedRegSteps.add(step);
+saveAuthDraft('register');
 if(step<5){
 currentRegStep=step+1;
 saveRegStep(currentRegStep);
+authStatus('');
 updateStepperUI();
 }
 }
 
 function prevRegStep(step){
+authStatus('');
 if(step>1){
 currentRegStep=step-1;
 saveRegStep(currentRegStep);
@@ -4695,264 +4700,289 @@ updateStepperUI();
 }
 }
 
-function resetRegistrationWizard(preserveStep=false,clearInputs=true){
+function goToRegStep(targetStep){
+if(targetStep>=1 && targetStep<=5){
+currentRegStep=targetStep;
+saveRegStep(currentRegStep);
+authStatus('');
+updateStepperUI();
+}
+}
+
+function resetRegWizard(clearInputs=true){
+currentRegStep=1;
+completedRegSteps=new Set();
+saveRegStep(1);
 if(clearInputs){
 clearAuthFormInputs('register');
-completedRegSteps=new Set();
-}else{
-completedRegSteps=new Set();
-for(let s=1;s<=4;s++){
-if(isStepDataValid(s))completedRegSteps.add(s);
 }
-}
-currentRegStep=preserveStep?getSavedRegStep():1;
-saveRegStep(currentRegStep);
 updateStepperUI();
 }
 
+/* AUTH FORMS */
 let currentAuthPage='login';
-let authHistoryDepth=0;
 
-function syncAuthHeaderVisibility(page){
-const brandHeader=document.getElementById('authBrandHeader');
-const authCard=document.getElementById('authCard');
-const isReg=page==='register';
-if(brandHeader)brandHeader.style.display=isReg?'none':'block';
-if(authCard)authCard.classList.toggle('wizard-mode',isReg);
+function displayAuthForm(page,isRestore=false){
+currentAuthPage=page;
+if(!isRestore){
+saveAuthPage(page);
+}
+if(page==='login'){
+clearAuthFormInputs('register');
+clearAuthFormInputs('forgot');
+}else if(page==='register'){
+clearAuthFormInputs('login');
+clearAuthFormInputs('forgot');
+}else if(page==='forgot'){
+clearAuthFormInputs('login');
+clearAuthFormInputs('register');
 }
 
-function displayAuthForm(page,preserveStep=false){
-const validPages=['login','register','forgot'];
-currentAuthPage=validPages.includes(page)?page:'login';
-saveAuthPage(currentAuthPage);
-authStatus('');
+document.getElementById('loginForm').style.display=(page==='login')?'block':'none';
+document.getElementById('registerForm').style.display=(page==='register')?'block':'none';
+document.getElementById('forgotForm').style.display=(page==='forgot')?'block':'none';
 
-document.getElementById('loginForm').style.display=currentAuthPage==='login'?'block':'none';
-document.getElementById('registerForm').style.display=currentAuthPage==='register'?'block':'none';
-document.getElementById('forgotForm').style.display=currentAuthPage==='forgot'?'block':'none';
+const brandHeader=document.getElementById('authBrandHeader');
+const authCard=document.getElementById('authCard');
+const isWizard=(page==='register');
 
-syncAuthHeaderVisibility(currentAuthPage);
+if(brandHeader)brandHeader.style.display=isWizard?'none':'block';
+if(authCard)authCard.classList.toggle('wizard-mode',isWizard);
 
 const title=document.getElementById('authTitle');
 const sub=document.getElementById('authSubtitle');
-if(title && sub){
-if(currentAuthPage==='register'){
-title.textContent='';
-sub.textContent='';
-title.style.display='none';
-sub.style.display='none';
-}else if(currentAuthPage==='forgot'){
-title.style.display='';
-sub.style.display='';
-title.textContent=translateByCurrentLanguage('Forgot Password?');
-sub.textContent=translateByCurrentLanguage('Email Address');
-}else{
-title.style.display='';
-sub.style.display='';
+if(title)title.style.display=isWizard?'none':'block';
+if(sub)sub.style.display=isWizard?'none':'block';
+
+if(page==='login'){
 title.textContent=translateByCurrentLanguage('Welcome Flinko!');
 sub.textContent=translateByCurrentLanguage('Log in to your account');
+}else if(page==='forgot'){
+title.textContent=translateByCurrentLanguage('Forgot Password');
+sub.textContent='';
 }
-}
-
-if(currentAuthPage==='register'){
+if(page==='register'){
+if(isRestore){
 restoreAuthDraft('register');
-resetRegistrationWizard(preserveStep,false);
+currentRegStep=getSavedRegStep();
+completedRegSteps=new Set();
+for(let s=1;s<currentRegStep;s++){
+if(isStepDataValid(s))completedRegSteps.add(s);
+}
+updateStepperUI();
 }else{
-restoreAuthDraft(currentAuthPage);
+resetRegWizard(true);
 }
 }
-
-function navigateAuthPage(page,fromPopstate=false,preserveStep=false){
-const validPages=['login','register','forgot'];
-const target=validPages.includes(page)?page:'login';
-if(target===currentAuthPage&&!preserveStep)return;
-
-if(!fromPopstate){
-try{
-history.pushState({flinkoAuthPage:target},'',location.href);
-authHistoryDepth+=1;
-}catch(e){}
+if(isRestore){
+restoreAuthDraft(page);
 }
-displayAuthForm(target,preserveStep);
 }
 
 function showLoginForm(){
-clearAllAuthInputs();
-completedRegSteps=new Set();
-currentRegStep=1;
-saveRegStep(1);
-if(currentAuthPage!=='login'){
-navigateAuthPage('login',false,false);
-}else{
+authStatus('');
 displayAuthForm('login',false);
-}
 }
 
 function showRegisterForm(){
-clearAuthFormInputs('register');
-completedRegSteps=new Set();
-currentRegStep=1;
-saveRegStep(1);
-navigateAuthPage('register',false,false);
+authStatus('');
+displayAuthForm('register',false);
 }
 
 function showForgotForm(){
-const loginEmailVal=filterEmailCharacters(document.getElementById('loginEmail')?.value||'').trim().toLowerCase();
-navigateAuthPage('forgot',false,false);
-const forgotInput=document.getElementById('forgotEmail');
-if(forgotInput&&loginEmailVal&&!forgotInput.value){
-forgotInput.value=loginEmailVal;
-saveAuthDraft('forgot');
-}
+authStatus('');
+displayAuthForm('forgot',false);
 }
 
-/* LOGIN */
+/* EMAIL LOGIN */
 async function emailLogin(){
 const emailInput=document.getElementById('loginEmail');
 sanitizeInputWithCursor(emailInput,filterEmailCharacters);
 const email=emailInput.value.trim().toLowerCase();
-const pw=document.getElementById('loginPassword').value;
+const pass=document.getElementById('loginPassword').value;
 
 if(!email){authStatus('অনুগ্রহ করে আপনার ইমেইল ঠিকানা লিখুন।','error');return;}
 if(!validEmail(email)){authStatus('অনুগ্রহ করে সঠিক ইমেইল ঠিকানা লিখুন।','error');return;}
-if(!pw){authStatus('অনুগ্রহ করে আপনার পাসওয়ার্ড লিখুন।','error');return;}
+if(!pass){authStatus('অনুগ্রহ করে আপনার পাসওয়ার্ড লিখুন।','error');return;}
 
 const btn=document.querySelector('#loginForm .auth-main-btn');
-if(btn)btn.disabled=true;
+const oldText=btn.textContent;
+btn.disabled=true;
+btn.textContent=translateByCurrentLanguage('Logging in...');
 authStatus('Logging in...','info');
 
 try{
-if(!auth)throw new Error('Firebase Auth unavailable');
-const cred=await withTimeout(auth.signInWithEmailAndPassword(email,pw),12000);
-clearAllAuthInputs();
+const cred=await withTimeout(auth.signInWithEmailAndPassword(email,pass),6000);
+const user=cred.user;
+const snap=await withTimeout(db.collection('users').doc(user.uid).get(),4000);
+if(snap.exists){
+const data=snap.data();
+if(data.disabled===true||data.status==='blocked'){
+await auth.signOut();
+authStatus('🚫 Your account has been disabled by Admin.','error');
+btn.disabled=false;btn.textContent=oldText;
+return;
+}
+}
 clearAuthDrafts();
 authStatus('Login successful!','success');
-if(cred?.user){
-showApp(cred.user);
+}catch(err){
+console.error('Login error:',err);
+let msg='Incorrect email address or password.';
+if(err.code==='auth/wrong-password'||err.code==='auth/invalid-credential'||err.code==='auth/invalid-login-credentials'){
+msg='আপনার পাসওয়ার্ড সঠিক নয়। অনুগ্রহ করে সঠিক পাসওয়ার্ড লিখুন।';
+}else if(err.code==='auth/user-not-found'){
+msg='Incorrect email address or password.';
+}else if(err.code==='auth/invalid-email'){
+msg='অনুগ্রহ করে সঠিক ইমেইল ঠিকানা লিখুন।';
+}else if(err.code==='auth/too-many-requests'){
+msg='Too many attempts. Try again later.';
+}else if(err.code==='auth/network-request-failed'||String(err.message||'').toLowerCase().includes('timeout')){
+msg='Please check your internet connection and try again.';
 }
-}catch(e){
-const code=e.code||'';
-if(code==='auth/wrong-password'||code==='auth/invalid-credential'){
-authStatus('আপনার পাসওয়ার্ড সঠিক নয়। অনুগ্রহ করে সঠিক পাসওয়ার্ড লিখুন।','error');
-}else if(code==='auth/user-not-found'||code==='auth/invalid-email'){
-authStatus('ইমেইল ঠিকানা অথবা পাসওয়ার্ড সঠিক নয়।','error');
-}else if(code==='auth/too-many-requests'){
-authStatus('Too many attempts. Try again later.','error');
-}else if(code==='auth/network-request-failed'){
-authStatus('Please check your internet connection and try again.','error');
-}else{
-authStatus('ইমেইল ঠিকানা অথবা পাসওয়ার্ড সঠিক নয়।','error');
-}
-}finally{
-if(btn)btn.disabled=false;
+authStatus(msg,'error');
+btn.disabled=false;btn.textContent=oldText;
 }
 }
 
-/* REGISTER ACCOUNT (5-STEP WIZARD SUBMIT) */
+/* REGISTER ACCOUNT (5-STEP WIZARD SUBMISSION) */
 async function registerAccount(){
 for(let s=1;s<=4;s++){
 if(!validateRegStep(s)){
-goToRegStep(s);
+currentRegStep=s;
+saveRegStep(s);
+updateStepperUI();
 return;
 }
 }
 
-const fn=document.getElementById('registerFirstName').value.trim().normalize('NFC');
-const ln=document.getElementById('registerLastName').value.trim().normalize('NFC');
-const name=(fn+' '+ln).trim();
+const firstName=document.getElementById('registerFirstName').value.trim().normalize('NFC');
+const lastName=document.getElementById('registerLastName').value.trim().normalize('NFC');
+const fullName=(firstName+' '+lastName).trim();
 const dob=document.getElementById('registerDob').value.trim();
 const gender=document.getElementById('registerGender').value.trim();
-const email=filterEmailCharacters(document.getElementById('registerEmail').value).trim().toLowerCase();
-const pw=document.getElementById('registerPassword').value;
+const emailInput=document.getElementById('registerEmail');
+sanitizeInputWithCursor(emailInput,filterEmailCharacters);
+const email=emailInput.value.trim().toLowerCase();
+const pass=document.getElementById('registerPassword').value;
 
 const btn=document.getElementById('createAccountSubmitBtn');
-if(btn)btn.disabled=true;
+const oldText=btn.textContent;
+btn.disabled=true;
+btn.textContent=translateByCurrentLanguage('Creating account...');
 authStatus('Creating account...','info');
 
 try{
-if(!auth)throw new Error('Firebase Auth unavailable');
-const cred=await withTimeout(auth.createUserWithEmailAndPassword(email,pw),12000);
+const cred=await withTimeout(auth.createUserWithEmailAndPassword(email,pass),7000);
 const user=cred.user;
-const profilePayload={
-name,
-firstName:fn,
-lastName:ln,
-dob,
-gender,
-email,
-role:'user',
-createdAt:Date.now()
-};
+await withTimeout(user.updateProfile({displayName:fullName}),4000).catch(()=>{});
+await withTimeout(db.collection('users').doc(user.uid).set({
+uid:user.uid,
+name:fullName,
+firstName:firstName,
+lastName:lastName,
+dob:dob,
+gender:gender,
+email:email,
+photoURL:'',
+disabled:false,
+status:'active',
+createdAt:firebase.firestore.FieldValue.serverTimestamp(),
+lastActive:firebase.firestore.FieldValue.serverTimestamp()
+}),5000).catch(e=>console.warn('Firestore profile write delayed:',e));
 
-try{
-await user.updateProfile({displayName:name});
-}catch(profileErr){console.warn(profileErr)}
-
-if(db){
-try{
-await withTimeout(db.collection('users').doc(user.uid).set(profilePayload,{merge:true}),5000);
-}catch(dbErr){console.warn(dbErr)}
-}
-
-clearAllAuthInputs();
 clearAuthDrafts();
-completedRegSteps=new Set();
-currentRegStep=1;
+resetRegWizard(true);
 authStatus('অভিনন্দন! আপনার অ্যাকাউন্ট সফলভাবে তৈরি হয়েছে।','success');
-showApp(user,profilePayload);
-}catch(e){
-const code=e.code||'';
-if(code==='auth/email-already-in-use'){
-authStatus('এই ইমেইল ঠিকানা দিয়ে ইতোমধ্যে একটি অ্যাকাউন্ট তৈরি করা হয়েছে। অনুগ্রহ করে লগইন করুন।','error');
-}else if(code==='auth/weak-password'){
-authStatus('আপনার পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।','error');
-}else if(code==='auth/invalid-email'){
-authStatus('সঠিক ইমেইল ঠিকানা লিখুন। ইমেইল অবশ্যই @gmail.com দিয়ে শেষ হতে হবে।','error');
-}else if(code==='auth/network-request-failed'){
-authStatus('Please check your internet connection and try again.','error');
-}else{
-authStatus('আপনার অ্যাকাউন্ট তৈরি করা সম্ভব হয়নি। অনুগ্রহ করে আবার চেষ্টা করুন।','error');
+}catch(err){
+console.error('Register error:',err);
+let msg='আপনার অ্যাকাউন্ট তৈরি করা সম্ভব হয়নি। অনুগ্রহ করে আবার চেষ্টা করুন।';
+if(err.code==='auth/email-already-in-use'){
+msg='এই ইমেইল ঠিকানা দিয়ে ইতোমধ্যে একটি অ্যাকাউন্ট তৈরি করা হয়েছে। অনুগ্রহ করে লগইন করুন।';
+}else if(err.code==='auth/invalid-email'){
+msg='সঠিক ইমেইল ঠিকানা লিখুন। ইমেইল অবশ্যই @gmail.com দিয়ে শেষ হতে হবে।';
+}else if(err.code==='auth/weak-password'){
+msg='আপনার পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।';
+}else if(err.code==='auth/network-request-failed'||String(err.message||'').toLowerCase().includes('timeout')){
+msg='Please check your internet connection and try again.';
 }
-}finally{
-if(btn)btn.disabled=false;
+authStatus(msg,'error');
+btn.disabled=false;btn.textContent=oldText;
 }
 }
 
-/* RESET PASSWORD */
+/* FORGOT PASSWORD */
 async function resetPassword(){
 const emailInput=document.getElementById('forgotEmail');
 sanitizeInputWithCursor(emailInput,filterEmailCharacters);
 const email=emailInput.value.trim().toLowerCase();
-if(!email){authStatus('অনুগ্রহ করে আপনার ইমেইল ঠিকানা লিখুন।','error');return;}
-if(!validEmail(email)){authStatus('অনুগ্রহ করে সঠিক ইমেইল ঠিকানা লিখুন।','error');return;}
+
+if(!email){
+authStatus('অনুগ্রহ করে আপনার ইমেইল ঠিকানা লিখুন।','error');
+return;
+}
+if(!validEmail(email)||!email.endsWith('@gmail.com')){
+authStatus('সঠিক ইমেইল ঠিকানা লিখুন। ইমেইল অবশ্যই @gmail.com দিয়ে শেষ হতে হবে।','error');
+return;
+}
 
 const btn=document.getElementById('forgotContinueBtn');
-if(btn)btn.disabled=true;
+const oldText=btn.textContent;
+btn.disabled=true;
+btn.textContent=translateByCurrentLanguage('Sending reset link...');
 authStatus('Sending reset link...','info');
 
 try{
-if(!auth)throw new Error('Firebase Auth unavailable');
-await withTimeout(auth.sendPasswordResetEmail(email),10000);
+await withTimeout(auth.sendPasswordResetEmail(email),5000);
 clearAuthFormInputs('forgot');
 authStatus('Reset link sent. Check your Email inbox.','success');
-}catch(e){
-const code=e.code||'';
-if(code==='auth/user-not-found'){
-authStatus('এই ইমেইল দিয়ে কোনো অ্যাকাউন্ট পাওয়া যায়নি। প্রথমে অ্যাকাউন্ট তৈরি করুন।','error');
-}else if(code==='auth/network-request-failed'){
-authStatus('Please check your internet connection and try again.','error');
-}else{
-authStatus('Could not send reset link. Try again.','error');
+btn.disabled=false;
+btn.textContent=oldText;
+}catch(err){
+console.error('Reset error:',err);
+let msg='Could not send reset link. Try again.';
+if(err.code==='auth/user-not-found'||err.code==='auth/invalid-credential'){
+msg='No account was found with this email. Please create an account first.';
+}else if(err.code==='auth/invalid-email'){
+msg='সঠিক ইমেইল ঠিকানা লিখুন। ইমেইল অবশ্যই @gmail.com দিয়ে শেষ হতে হবে।';
+}else if(err.code==='auth/network-request-failed'||String(err.message||'').toLowerCase().includes('timeout')){
+msg='Please check your internet connection and try again.';
+}else if(err.code==='auth/too-many-requests'){
+msg='Too many attempts. Try again later.';
 }
-}finally{
-if(btn)btn.disabled=false;
+authStatus(msg,'error');
+btn.disabled=false;
+btn.textContent=oldText;
 }
 }
 
-/* SHOW APP */
-async function showApp(user,prefilledProfile=null){
+/* AUTH STATE LISTENER */
+auth.onAuthStateChanged(async user=>{
+if(user){
+try{
+const snap=await withTimeout(db.collection('users').doc(user.uid).get(),3500);
+if(snap.exists){
+const d=snap.data();
+if(d.disabled===true||d.status==='blocked'){
+await auth.signOut();
+currentUser=null;
+userData={};
+hasHandledInitialAuthState=true;
+setAuthRefreshProtection(true);
+document.body.classList.remove('in-dashboard');
+document.getElementById('authLoading').style.display='none';
+syncAuthLoadingVisibility();
+document.getElementById('appScreen').style.display='none';
+document.getElementById('bottomNav').style.display='none';
+document.getElementById('loginScreen').style.display='flex';
+displayAuthForm('login',true);
+authStatus('🚫 Your account has been disabled by Admin.','error');
+return;
+}
+}
+}catch(e){}
+
 currentUser=user;
-historyDepthAdded=0;
 setAuthRefreshProtection(false);
 document.body.classList.add('in-dashboard');
 document.getElementById('authLoading').style.display='none';
@@ -4960,46 +4990,24 @@ syncAuthLoadingVisibility();
 document.getElementById('loginScreen').style.display='none';
 document.getElementById('appScreen').style.display='block';
 document.getElementById('bottomNav').style.display='grid';
-
-userData=prefilledProfile||{name:user.displayName||user.email.split('@')[0],email:user.email};
-
-if(!prefilledProfile&&db){
-try{
-const doc=await withTimeout(db.collection('users').doc(user.uid).get(),4000);
-if(doc.exists)userData={...userData,...doc.data()};
-}catch(e){console.warn('Firestore profile fetch skipped:',e)}
-}
-
-const fallbackDisplayName=user.email?user.email.split('@')[0]:'User';
-const displayName=userData.name||user.displayName||fallbackDisplayName;
-userData.name=displayName;
-
-document.getElementById('profileName').textContent=displayName;
-document.getElementById('profileEmail').textContent=user.email;
-document.getElementById('profileUid').textContent=user.uid;
-document.getElementById('profilePhoto').src=getCurrentUserAvatar();
-
+historyDepthAdded=0;
 const restoredPage=restoreAppPageStack(user.uid);
 openPage(restoredPage,{fromRestore:true});
+loadUserProfile(user);
 subscribeUserStories();
-applyLanguage();
-}
 
-/* SHOW LOGIN */
-function showLogin(restoreFromSession=true){
+}else{
+currentUser=null;
+userData={};
 if(storiesUnsubscribe){
 try{storiesUnsubscribe();}catch(e){}
 storiesUnsubscribe=null;
 }
-currentUser=null;
-userData={};
 userStoriesList=[];
 seenStoryIds=new Set();
 appPageStack=['homePage'];
 uploadOriginPage='homePage';
 historyDepthAdded=0;
-closeStoryViewer();
-resetPostComposer();
 syncUploadScrollLock(false);
 setAuthRefreshProtection(true);
 document.body.classList.remove('in-dashboard');
@@ -5009,214 +5017,212 @@ document.getElementById('appScreen').style.display='none';
 document.getElementById('bottomNav').style.display='none';
 document.getElementById('loginScreen').style.display='flex';
 
+if(!hasHandledInitialAuthState){
+hasHandledInitialAuthState=true;
 let savedPage='login';
-if(restoreFromSession){
-try{
-const sp=sessionStorage.getItem(AUTH_PAGE_KEY);
-if(sp&&['login','register','forgot'].includes(sp))savedPage=sp;
-}catch(e){}
-}
+try{savedPage=sessionStorage.getItem(AUTH_PAGE_KEY)||'login'}catch(e){}
+if(!['login','register','forgot'].includes(savedPage))savedPage='login';
 displayAuthForm(savedPage,true);
-applyLanguage();
+}else{
+displayAuthForm('login',true);
+}
+}
+});
+
+/* LOAD USER PROFILE */
+async function loadUserProfile(user){
+try{
+const snap=await withTimeout(db.collection('users').doc(user.uid).get(),4000);
+userData=snap.exists?snap.data():{};
+}catch(e){userData={};}
+
+const name=userData.name||user.displayName||user.email.split('@')[0];
+const photo=userData.photoURL||user.photoURL||'https://via.placeholder.com/100';
+
+document.getElementById('profilePhoto').src=photo;
+document.getElementById('profileName').textContent=name;
+document.getElementById('meHandle').textContent=getCurrentUserHandle();
+document.getElementById('profileEmail').textContent=user.email;
+document.getElementById('profileUid').textContent=user.uid;
+document.getElementById('accountType').textContent=translateByCurrentLanguage('Email & Password');
+
+syncQuickComposerAvatar();
+syncPostComposerUser();
+renderMeHub();
+renderStoriesRow();
+
+db.collection('users').doc(user.uid).set({
+lastActive:firebase.firestore.FieldValue.serverTimestamp()
+},{merge:true}).catch(()=>{});
 }
 
 /* LOGOUT */
 async function logout(){
 try{
+if(storiesUnsubscribe){
+try{storiesUnsubscribe();}catch(e){}
+storiesUnsubscribe=null;
+}
+clearAuthDrafts();
 if(currentUser){
 try{
-sessionStorage.removeItem(getPageStackStorageKey(currentUser.uid));
 sessionStorage.removeItem('flinko_page_'+currentUser.uid);
+sessionStorage.removeItem(getPageStackStorageKey(currentUser.uid));
 }catch(e){}
 }
-clearAllAuthInputs();
-clearAuthDrafts();
-if(auth)await withTimeout(auth.signOut(),4000);
-}catch(e){}
-showLogin(false);
+appPageStack=['homePage'];
+uploadOriginPage='homePage';
+historyDepthAdded=0;
+syncUploadScrollLock(false);
+await auth.signOut();
+toast('Logged out','info');
+}catch(e){
+toast('Logout failed','error');
+}
 }
 
-/* AUTH STATE LISTENER */
-if(auth){
-auth.onAuthStateChanged(user=>{
-hasHandledInitialAuthState=true;
-if(user){
-showApp(user);
-}else{
-showLogin(true);
-}
-});
+/* CUSTOM PULL TO REFRESH (DISABLED ON STORY CREATE & POST CREATE PAGES) */
+let ptrStartY=0;
+let ptrPulling=false;
+let ptrRefreshing=false;
+const PTR_THRESHOLD=72;
+const PTR_MAX=105;
+const PTR_CIRCUMFERENCE=2 * Math.PI * 10.5;
 
-setTimeout(()=>{
-if(!hasHandledInitialAuthState){
-hasHandledInitialAuthState=true;
-const current=auth.currentUser;
-if(current){
-showApp(current);
-}else{
-showLogin(true);
-}
-}
-},4000);
-}else{
-hasHandledInitialAuthState=true;
-showLogin(true);
-}
-
-/* BROWSER / DEVICE BACK BUTTON HANDLER */
-window.addEventListener('popstate',event=>{
-if(isPickerOpen()){
-closeCustomPicker(true);
-return;
-}
-
-if(document.getElementById('storyViewerModal')?.classList.contains('open')){
-closeStoryViewer();
-return;
-}
-
-if(currentUser){
-stepBackInApp(true);
-return;
-}
-
-if(currentAuthPage!=='login'){
-if(authHistoryDepth>0)authHistoryDepth=Math.max(0,authHistoryDepth-1);
-displayAuthForm('login',false);
-}else{
-displayAuthForm('login',false);
-}
-});
-
-/* CUSTOM PULL TO REFRESH (DISABLED ON FULLSCREEN CREATE/UPLOAD PAGES) */
-(function initPullToRefresh(){
+function setPtrProgress(distance){
 const ptr=document.getElementById('ptrIndicator');
 const circle=document.getElementById('ptrCircle');
 const appContent=document.getElementById('appContent')||document.getElementById('appScreen');
 if(!ptr||!circle)return;
 
-const circumference=66;
-const threshold=82;
-const maxPull=125;
-
-let startY=0;
-let pulling=false;
-let refreshing=false;
-let currentPull=0;
-
-function isPullBlocked(){
-if(refreshing)return true;
-if(isPickerOpen())return true;
-if(document.getElementById('storyViewerModal')?.classList.contains('open'))return true;
-if(currentUser && FULLSCREEN_APP_PAGES.includes(currentAppPage))return true;
-if(document.documentElement.classList.contains('upload-ptr-locked')||document.body.classList.contains('upload-ptr-locked'))return true;
-const appShell=document.getElementById('appScreen');
-if(appShell && appShell.classList.contains('upload-fullscreen-mode'))return true;
-return false;
-}
-
-function setProgress(distance){
-const clamped=Math.max(0,Math.min(distance,maxPull));
-const ratio=Math.min(clamped/threshold,1);
-
-ptr.style.opacity=clamped>4?String(Math.min(0.25+ratio*0.75,1)):'0';
-ptr.style.top=(-56+clamped*0.72)+'px';
-circle.style.strokeDashoffset=String(circumference-(circumference*ratio*0.78));
-
-if(appContent){
-appContent.style.transition='none';
-appContent.style.transform=clamped>0?`translateY(${clamped*0.42}px)`:'translateY(0px)';
-}
-}
-
-function resetPull(animate=true){
-pulling=false;
-currentPull=0;
-ptr.classList.remove('ptr-refreshing');
-ptr.style.transition='top .25s ease,opacity .25s ease';
+if(FULLSCREEN_APP_PAGES.includes(currentAppPage)){
 ptr.style.opacity='0';
 ptr.style.top='-65px';
-circle.style.strokeDashoffset=String(circumference);
-
-if(appContent){
-appContent.style.transition=animate?'transform .25s ease':'none';
-appContent.style.transform='translateY(0px)';
+ptr.classList.remove('ptr-refreshing');
+if(appContent)appContent.style.transform='translateY(0px)';
+return;
 }
+
+const clamped=Math.max(0,Math.min(distance,PTR_MAX));
+const ratio=Math.min(clamped/PTR_THRESHOLD,1);
+
+if(clamped<=0&&!ptrRefreshing){
+ptr.style.opacity='0';
+ptr.style.top='-65px';
+ptr.classList.remove('ptr-refreshing');
+circle.style.strokeDashoffset=String(PTR_CIRCUMFERENCE);
+if(appContent)appContent.style.transform='translateY(0px)';
+return;
+}
+
+ptr.style.opacity=String(Math.min(ratio*1.25,1));
+ptr.style.top=(-65 + (clamped * 0.72))+'px';
+if(appContent)appContent.style.transform=`translateY(${clamped * 0.32}px)`;
+
+if(!ptrRefreshing){
+const offset=PTR_CIRCUMFERENCE - (ratio * (PTR_CIRCUMFERENCE * 0.75));
+circle.style.strokeDashoffset=String(offset);
+}
+}
+
+function triggerAppRefresh(){
+if(ptrRefreshing)return;
+ptrRefreshing=true;
+
+const ptr=document.getElementById('ptrIndicator');
+const appContent=document.getElementById('appContent')||document.getElementById('appScreen');
+if(ptr){
+ptr.style.opacity='1';
+ptr.style.top='14px';
+ptr.classList.add('ptr-refreshing');
+}
+if(appContent)appContent.style.transform='translateY(28px)';
+
+const tasks=[];
+if(currentUser){
+tasks.push(loadUserProfile(currentUser));
+subscribeUserStories();
+}
+
+Promise.allSettled(tasks).then(()=>{
+setTimeout(()=>{
+ptrRefreshing=false;
+ptrPulling=false;
+if(ptr)ptr.classList.remove('ptr-refreshing');
+setPtrProgress(0);
+toast('Refreshed','success');
+},450);
+});
 }
 
 document.addEventListener('touchstart',e=>{
-if(isPullBlocked())return;
+if(!currentUser||ptrRefreshing)return;
+if(FULLSCREEN_APP_PAGES.includes(currentAppPage))return;
 if(e.touches.length!==1)return;
 if(window.scrollY<=0){
-startY=e.touches[0].clientY;
-pulling=true;
-currentPull=0;
+ptrStartY=e.touches[0].clientY;
+ptrPulling=true;
 }
 },{passive:true});
 
 document.addEventListener('touchmove',e=>{
-if(!pulling||refreshing)return;
-if(isPullBlocked()){
-resetPull(false);
+if(!ptrPulling||ptrRefreshing)return;
+if(FULLSCREEN_APP_PAGES.includes(currentAppPage)){
+ptrPulling=false;
+setPtrProgress(0);
 return;
 }
 if(window.scrollY>0){
-resetPull(false);
+ptrPulling=false;
+setPtrProgress(0);
 return;
 }
-const deltaY=e.touches[0].clientY-startY;
-if(deltaY>0){
-currentPull=Math.min(deltaY*0.65,maxPull);
-setProgress(currentPull);
-if(currentPull>8&&e.cancelable){
-e.preventDefault();
-}
+const dy=e.touches[0].clientY-ptrStartY;
+if(dy>0){
+setPtrProgress(dy*0.65);
 }else{
-resetPull(false);
+setPtrProgress(0);
 }
-},{passive:false});
+},{passive:true});
 
 document.addEventListener('touchend',()=>{
-if(!pulling||refreshing)return;
-pulling=false;
+if(!ptrPulling||ptrRefreshing)return;
+ptrPulling=false;
 
-if(isPullBlocked()){
-resetPull(true);
+const ptr=document.getElementById('ptrIndicator');
+const currentTop=ptr?parseFloat(ptr.style.top||'-65'):-65;
+const pulledDistance=(currentTop+65)/0.72;
+
+if(pulledDistance>=PTR_THRESHOLD){
+triggerAppRefresh();
+}else{
+setPtrProgress(0);
+}
+},{passive:true});
+
+window.addEventListener('popstate',event=>{
+if(isPickerOpen()){
+if(closingPickerFromHistory){
+closingPickerFromHistory=false;
 return;
 }
-
-if(currentPull>=threshold){
-refreshing=true;
-ptr.classList.add('ptr-refreshing');
-ptr.style.transition='top .2s ease,opacity .2s ease';
-ptr.style.opacity='1';
-ptr.style.top='16px';
-if(appContent){
-appContent.style.transition='transform .2s ease';
-appContent.style.transform='translateY(42px)';
+closeCustomPicker(true);
+return;
 }
 
 if(currentUser){
-saveAppPageStack();
-}else{
-saveAuthPage(currentAuthPage);
-if(currentAuthPage==='register'){
-saveRegStep(currentRegStep);
+if(historyDepthAdded>0){
+historyDepthAdded=Math.max(0,historyDepthAdded-1);
 }
-saveAuthDraft(currentAuthPage);
+if(currentAppPage==='homePage'){
+return;
 }
+stepBackInApp(true);
+}
+});
 
-toast('Refreshed','success');
-
-setTimeout(()=>{
-resetPull(true);
-refreshing=false;
-},650);
-}else{
-resetPull(true);
-}
-},{passive:true});
-})();
+/* INITIAL LANGUAGE APPLY */
+applyLanguage();
 </script>
 </body>
 </html>
